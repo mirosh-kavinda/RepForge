@@ -3715,7 +3715,7 @@
   "@notifQuietSwitch": {
     "description": "Quiet hours switch."
   },
-  "notifQuietHint": "They arrive when quiet hours end. The rest timer still alerts.",
+  "notifQuietHint": "Held until quiet hours end; a nudge that would land the next day is skipped. The rest timer still alerts.",
   "@notifQuietHint": {
     "description": "Quiet hours hint."
   },

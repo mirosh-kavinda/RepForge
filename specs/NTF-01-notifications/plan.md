@@ -33,7 +33,7 @@ phone-only log. The centre is that log, shown once each entry's time has passed.
 | `lib/features/settings/data/local_workout_reminder.dart`, `domain/workout_reminder.dart` | removed | folded into the notifier; `reminderDays` and `ReminderPref` stay |
 | `lib/features/settings/data/providers.dart` | changed | drop `reminderScheduler`, `buildReminders` moves to the planner |
 | `lib/features/settings/presentation/profile_screen.dart` | changed | "Workout reminder" row becomes "Notifications" (summary of what's on) |
-| `lib/features/logger/data/local_rest_alarm.dart` + its provider | changed | no notification when the rest timer type is off; in-app timer unchanged (AC6) |
+| `lib/features/logger/presentation/rest_bar.dart` | changed | no notification when the rest timer type is off; in-app timer unchanged (AC6) |
 | `lib/features/home/presentation/home_screen.dart` | changed | bell in the app bar |
 | `lib/features/progress/presentation/progress_screen.dart` | changed | "This week" link to the report (AC3) |
 | `lib/app/router.dart`, `lib/main.dart` | changed | `/notifications`, `/profile/notifications`, `/report/:week`; tap payload routing; scheduler listened at start |

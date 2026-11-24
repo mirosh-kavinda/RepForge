@@ -21,7 +21,10 @@ class BellButton extends ConsumerWidget {
       tooltip: label,
       icon: Badge(
         isLabelVisible: count > 0,
-        label: Text('$count'),
+        label: Text(
+          '$count',
+          style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+        ),
         child: const Icon(Icons.notifications_outlined),
       ),
       onPressed: () => context.push(Routes.notifications),

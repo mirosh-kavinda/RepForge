@@ -42,8 +42,9 @@ summary shows the habit is paying off, and quiet hours keep the app from becomin
   marks them read. Tapping an entry opens what it's about (Home, Weekly report).
 - **AC8** — Given notifications are blocked on the phone, then the centre and Settings say
   so with Open settings; the centre still lists what would have been sent.
-- **AC9** — Given the phone is offline, restarted, or its time zone changes, then upcoming
-  notifications still fire at the local times set.
+- **AC9** — Given the phone is offline or restarted, then upcoming notifications still fire
+  at the local times set. Given its time zone changes, then from the next time the app is
+  opened they fire at the new zone's local times (until then, at the old zone's).
 
 ## Edge cases
 

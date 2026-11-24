@@ -63,6 +63,7 @@ final cycle = Cycle(
 
 late DateTime now;
 late FakeRestAlarm alarm;
+late FakeNotificationPrefs notifPrefs;
 late FakeSessionRepository sessions;
 var vibrations = 0;
 final announced = <String>[];
@@ -76,6 +77,7 @@ Future<void> open(
 }) async {
   now = DateTime.utc(2026, 11, 23, 10);
   alarm = withAlarm ?? FakeRestAlarm();
+  notifPrefs = FakeNotificationPrefs(notif);
   RestActions.resetAsked();
   vibrations = 0;
   announced.clear();
@@ -112,7 +114,7 @@ Future<void> open(
           days: days,
           sessions: sessions,
           alarm: alarm,
-          notificationPrefs: FakeNotificationPrefs(notif),
+          notificationPrefs: notifPrefs,
         ),
         exerciseCatalogProvider.overrideWith((ref) async => FakeCatalog()),
         clockProvider.overrideWithValue(() => now),
@@ -405,6 +407,18 @@ void main() {
       expect(find.byKey(RestBar.settingsKey), findsNothing);
       await wait(tester, 30);
       expect(find.text('Rest 1:30'), findsOneWidget);
+    });
+
+    testWidgets('NTF-01 AC6 turning rest alerts off mid-rest cancels it', (
+      tester,
+    ) async {
+      await open(tester);
+      await logSet(tester, 1);
+      expect(alarm.scheduled, isNotNull);
+      await notifPrefs.save(const NotificationPrefs(restOn: false));
+      await tester.pumpAndSettle();
+      expect(alarm.scheduled, isNull);
+      expect(find.text('Rest 2:00'), findsOneWidget);
     });
 
     testWidgets('AC8 Finish cancels the pending alert', (tester) async {

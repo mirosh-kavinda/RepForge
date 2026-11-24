@@ -69,6 +69,16 @@ WeekReport weekReport({
     for (final x in sets)
       if (_within(x.date, start, end)) x,
   ];
+  // Edge: a workout on a date with no schedule record (no cycle, or before
+  // one) is done, and was meant: it counts as planned too.
+  final scheduled = {
+    for (final x in history)
+      if (_within(x.date, start, end)) x.date,
+  };
+  final unscheduled = {
+    for (final x in week)
+      if (!scheduled.contains(x.date)) x.date,
+  }.length;
   final volume = _volume(week);
   final previous = _volume([
     for (final x in sets)
@@ -93,9 +103,11 @@ WeekReport weekReport({
 
   return WeekReport(
     start: start,
-    done: days.done,
+    done: days.done + unscheduled,
     planned:
-        days.planned + stillPlanned.where((d) => _within(d, start, end)).length,
+        days.planned +
+        unscheduled +
+        stillPlanned.where((d) => _within(d, start, end)).length,
     volumeKg: volume,
     volumeChangePct: previous == 0
         ? null

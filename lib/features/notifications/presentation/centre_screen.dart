@@ -24,14 +24,31 @@ class CentreScreen extends ConsumerStatefulWidget {
   ConsumerState<CentreScreen> createState() => _CentreScreenState();
 }
 
-class _CentreScreenState extends ConsumerState<CentreScreen> {
+class _CentreScreenState extends ConsumerState<CentreScreen>
+    with WidgetsBindingObserver {
   Set<String>? _new;
   bool? _allowed;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _check();
+    ref.listenManual(centreEntriesProvider, (_, next) {
+      if (next.value case final list?) _seen(list);
+    }, fireImmediately: true);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // AC8: back from the phone's settings.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
   }
 
   Future<void> _check() async {
@@ -45,6 +62,7 @@ class _CentreScreenState extends ConsumerState<CentreScreen> {
       for (final e in entries)
         if (!e.read) e.key,
     };
+    if (mounted) setState(() {});
     if (_new!.isNotEmpty) {
       ref.read(notificationLogProvider).markAllRead(ref.read(clockProvider)());
     }
@@ -56,7 +74,6 @@ class _CentreScreenState extends ConsumerState<CentreScreen> {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     final entries = ref.watch(centreEntriesProvider);
-    if (entries.value case final list?) _seen(list);
 
     return Scaffold(
       appBar: AppBar(
@@ -142,7 +159,10 @@ class _EntryTile extends StatelessWidget {
       ),
       subtitle: Text(
         '${entry.body}\n$when',
-        style: t.label.copyWith(color: c.textSecondary),
+        style: t.label.copyWith(
+          color: c.textSecondary,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
       ),
       isThreeLine: true,
       // AC7: a dot and the word, not colour alone.

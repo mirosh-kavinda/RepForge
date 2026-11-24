@@ -202,6 +202,13 @@ class _RestBarState extends ConsumerState<RestBar> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    // NTF-01 AC6: rest alerts turned off mid-rest drop the pending one.
+    ref.listen(notificationPrefsProvider, (before, now) {
+      if ((before?.value?.restOn ?? true) && now.value?.restOn == false) {
+        RestActions(ref, AppLocalizations.of(context)).cancelAlarm();
+        _checkAllowed();
+      }
+    });
     final l10n = AppLocalizations.of(context);
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);

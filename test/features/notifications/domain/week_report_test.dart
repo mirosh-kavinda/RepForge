@@ -74,6 +74,17 @@ void main() {
       expect((r.done, r.planned), (1, 3));
     });
 
+    test('edge no cycle: workouts done still count', () {
+      final r = weekReport(
+        weekOf: d(16),
+        history: const [],
+        sets: [set(16, 100, 5), set(16, 50, 5), set(18, 80, 5)],
+        snapshots: const [],
+      );
+      expect((r.done, r.planned, r.isEmpty), (2, 2, false));
+      expect(r.volumeKg, 1150);
+    });
+
     test('AC2 a week with nothing planned or done is empty', () {
       final r = weekReport(
         weekOf: d(30),

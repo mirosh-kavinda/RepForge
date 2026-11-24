@@ -216,6 +216,14 @@ void main() {
       await previous(tester);
       await previous(tester);
       expect(find.text('Nov 9 – Nov 15'), findsOneWidget);
+      // Before the cycle: the workout on the 10th still counts.
+      expect(valueOf(tester, 'workouts'), '1 of 1');
+      expect(
+        valueOf(tester, 'volume'),
+        '500 kg | Nothing the week before to compare',
+      );
+      expect(valueOf(tester, 'weight'), 'Not logged this week');
+      await previous(tester);
       expect(find.text('Nothing planned or done this week.'), findsOneWidget);
     });
 

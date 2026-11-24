@@ -154,6 +154,45 @@ void main() {
       expect(out.where((p) => p.day == d(24)).length, lessThanOrEqualTo(2));
     });
 
+    test('AC5 the Monday report is not one of the 2 nudges', () {
+      final monday = DateTime(2026, 11, 30, 7);
+      final out = planNotifications(
+        now: monday,
+        today: d(30),
+        reminder: const ReminderPref(on: true, minutes: 9 * 60),
+        prefs: const NotificationPrefs(),
+        trainingDays: [(date: d(30), workoutId: 'push')],
+        history: history,
+        workoutNames: const {'push': 'Push'},
+        weekly: report(),
+        texts: Texts(),
+      );
+      expect(out.map((p) => p.type), [
+        NotificationType.weekly,
+        NotificationType.reminder,
+        NotificationType.streak,
+      ]);
+    });
+
+    test('NFR-04 no body data in the weekly text', () {
+      final out = plan(
+        prefs: const NotificationPrefs(streakOn: false),
+        weekly: WeekReport(
+          start: d(16),
+          done: 3,
+          planned: 4,
+          volumeKg: 1000,
+          volumeChangePct: null,
+          prs: 2,
+          streak: 2,
+          weightChangeKg: -1.5,
+        ),
+      );
+      final text = '${out.single.title} ${out.single.body}';
+      expect(text, isNot(contains('1.5')));
+      expect(text, isNot(contains('kg')));
+    });
+
     test('AC2 the report: next Monday 08:00, about the week before', () {
       final out = plan(
         prefs: const NotificationPrefs(streakOn: false),

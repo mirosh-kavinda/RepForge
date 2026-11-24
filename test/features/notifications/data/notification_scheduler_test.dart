@@ -180,6 +180,43 @@ void main() {
       expect(nudge.body, 'Keep your 5-day streak going.');
     });
 
+    for (final (name, act) in <(String, Future<void> Function())>[
+      (
+        'Skip',
+        () => days.skip(cycleId: 'c', date: d(24), dayId: 'a', dayIndex: 0),
+      ),
+      (
+        'Rest today',
+        () =>
+            days.restToday(cycleId: 'c', date: d(24), dayId: 'a', dayIndex: 0),
+      ),
+      (
+        'Move',
+        () => days.move(
+          cycleId: 'c',
+          date: d(24),
+          dayId: 'a',
+          dayIndex: 0,
+          workoutId: 'push',
+          to: d(25),
+          toDayId: 'off',
+          toDayIndex: 1,
+        ),
+      ),
+    ]) {
+      test("edge $name today drops tonight's nudge", () async {
+        start(reminder: const ReminderPref());
+        await settle();
+        expect(notifier.of(NotificationType.streak).single.day, d(24));
+        await act();
+        await settle();
+        expect(
+          notifier.of(NotificationType.streak).where((p) => p.day == d(24)),
+          isEmpty,
+        );
+      });
+    }
+
     test('AC1 no streak to keep: no nudge', () async {
       start(
         reminder: const ReminderPref(),
@@ -261,10 +298,46 @@ void main() {
       expect(notifier.scheduled, isEmpty);
     });
 
-    test('edge no cycle: no reminders or nudge', () async {
+    test(
+      'edge no cycle: no reminders or nudge; the report still sums up',
+      () async {
+        start(list: const [], records: const [], hour: 8);
+        await settle();
+        expect(notifier.of(NotificationType.reminder), isEmpty);
+        expect(notifier.of(NotificationType.streak), isEmpty);
+        // This week has no workouts: nothing to report on Monday.
+        expect(notifier.of(NotificationType.weekly), isEmpty);
+      },
+    );
+
+    test('edge no cycle: a week with workouts gets its report', () async {
       start(list: const [], records: const []);
+      sessions.finishedList.add(
+        WorkoutSession(
+          id: 's24',
+          name: 'Push',
+          exercises: const [],
+          date: d(24),
+          startedAt: d(24),
+          endedAt: d(24),
+          sets: const [
+            LoggedSet(
+              id: 'y',
+              rowId: 'r',
+              exerciseId: 'bench',
+              setNo: 1,
+              kg: 60,
+              reps: 5,
+            ),
+          ],
+        ),
+      );
+      sessions.notify();
       await settle();
-      expect(notifier.scheduled, isEmpty);
+      expect(
+        notifier.of(NotificationType.weekly).single.body,
+        'Last week: 1 of 1 workouts, no PRs',
+      );
     });
   });
 
