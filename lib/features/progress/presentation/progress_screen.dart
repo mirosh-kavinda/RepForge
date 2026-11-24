@@ -6,6 +6,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/widgets/rf_segmented.dart';
+import '../../../core/clock.dart';
 import '../../body/presentation/body_card.dart';
 import '../data/providers.dart';
 import '../domain/progress_rules.dart';
@@ -19,6 +20,7 @@ class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
 
   static const goalsKey = ValueKey('progress.goals');
+  static const weekKey = ValueKey('progress.week');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +53,20 @@ class ProgressScreen extends ConsumerWidget {
                 onPressed: () => context.push(Routes.goals),
                 icon: const Icon(Icons.flag_outlined),
                 label: Text(l10n.goalsOpen),
+              ),
+            ),
+            // NTF-01 AC3.
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: ProgressScreen.weekKey,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
+                ),
+                onPressed: () =>
+                    context.push(Routes.report(ref.read(todayProvider))),
+                icon: const Icon(Icons.insights_outlined),
+                label: Text(l10n.progressThisWeek),
               ),
             ),
             const SizedBox(height: RfSpace.s8),

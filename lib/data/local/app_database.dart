@@ -184,6 +184,22 @@ class SessionSets extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+// NTF-01: what the notification planner scheduled, for the centre. Phone
+// only, never synced; times in UTC.
+@DataClassName('NotificationEntryRow')
+class NotificationEntries extends Table {
+  TextColumn get key => text()();
+  TextColumn get type => text()();
+  DateTimeColumn get at => dateTime()();
+  TextColumn get title => text()();
+  TextColumn get body => text()();
+  TextColumn get target => text()();
+  DateTimeColumn get readAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 const catalogVersionKey = 'catalogVersion';
 
 @DriftDatabase(
@@ -201,13 +217,14 @@ const catalogVersionKey = 'catalogVersion';
     SessionSets,
     CustomExercises,
     Goals,
+    NotificationEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -289,6 +306,7 @@ class AppDatabase extends _$AppDatabase {
           }
         }
       }
+      if (from < 17) await m.createTable(notificationEntries);
       if (from < 12) {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS workout_sessions_template_ended '

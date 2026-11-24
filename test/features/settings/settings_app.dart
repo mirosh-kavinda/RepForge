@@ -13,17 +13,20 @@ import 'package:repforge/features/schedule/domain/cycle.dart';
 import '../../helpers/app_overrides.dart';
 import '../auth/fake_auth_repository.dart';
 import '../library/library_fakes.dart';
+import '../notifications/fake_notifier.dart';
+import '../notifications/notification_fakes.dart';
 import '../schedule/fake_cycle_repository.dart';
 import 'fake_settings_repository.dart';
-import 'fake_workout_reminder.dart';
 
 late FakeSettingsRepository settings;
-late FakeWorkoutReminder reminder;
+late FakeNotifier reminder;
+late FakeNotificationPrefs notificationPrefs;
 
 Future<void> pumpProfile(
   WidgetTester tester, {
   FakeSettingsRepository? repo,
-  FakeWorkoutReminder? alarm,
+  FakeNotifier? alarm,
+  FakeNotificationPrefs? notif,
   List<Cycle> cycles = const [],
   double textScale = 1,
   SyncStatus? sync,
@@ -37,13 +40,15 @@ Future<void> pumpProfile(
     ..physicalSize = const Size(390, 844);
   addTearDown(tester.view.reset);
   settings = repo ?? FakeSettingsRepository();
-  reminder = alarm ?? FakeWorkoutReminder();
+  reminder = alarm ?? FakeNotifier();
+  notificationPrefs = notif ?? FakeNotificationPrefs();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         ...signedInOverrides(
           settings: settings,
           reminder: reminder,
+          notificationPrefs: notificationPrefs,
           cycles: FakeCycleRepository(cycles),
           sync: sync,
           restoring: restoring,

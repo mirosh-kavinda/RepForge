@@ -3649,5 +3649,234 @@
         "type": "int"
       }
     }
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "NTF-01 settings page and centre title."
+  },
+  "settingsNotificationsSummary": "{on} of {total} on",
+  "@settingsNotificationsSummary": {
+    "description": "Settings row: how many notification types are on.",
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notifStreakHeader": "Streak nudge",
+  "@notifStreakHeader": {
+    "description": "Settings section."
+  },
+  "notifStreakSwitch": "Nudge me if a workout is still open",
+  "@notifStreakSwitch": {
+    "description": "Streak nudge switch."
+  },
+  "notifStreakHint": "Only on training days, and only with a streak to keep.",
+  "@notifStreakHint": {
+    "description": "Streak nudge hint."
+  },
+  "notifWeeklyHeader": "Weekly report",
+  "@notifWeeklyHeader": {
+    "description": "Settings section."
+  },
+  "notifWeeklySwitch": "Sum up my week",
+  "@notifWeeklySwitch": {
+    "description": "Weekly report switch."
+  },
+  "notifWeeklyHint": "Mondays at {time}",
+  "@notifWeeklyHint": {
+    "description": "When the weekly report arrives.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRestHeader": "Rest timer",
+  "@notifRestHeader": {
+    "description": "Settings section."
+  },
+  "notifRestSwitch": "Alert me when rest ends",
+  "@notifRestSwitch": {
+    "description": "Rest timer notification switch."
+  },
+  "notifRestHint": "Shows when the phone is locked. The in-app timer always runs.",
+  "@notifRestHint": {
+    "description": "Rest timer hint."
+  },
+  "notifQuietHeader": "Quiet hours",
+  "@notifQuietHeader": {
+    "description": "Settings section."
+  },
+  "notifQuietSwitch": "Hold notifications overnight",
+  "@notifQuietSwitch": {
+    "description": "Quiet hours switch."
+  },
+  "notifQuietHint": "They arrive when quiet hours end. The rest timer still alerts.",
+  "@notifQuietHint": {
+    "description": "Quiet hours hint."
+  },
+  "notifQuietFrom": "From",
+  "@notifQuietFrom": {
+    "description": "Quiet hours start."
+  },
+  "notifQuietTo": "To",
+  "@notifQuietTo": {
+    "description": "Quiet hours end."
+  },
+  "notifBlocked": "Notifications are turned off for RepForge on this phone.",
+  "@notifBlocked": {
+    "description": "Blocked notice."
+  },
+  "centreEmpty": "Nothing yet. Reminders, streak nudges and weekly reports will show here.",
+  "@centreEmpty": {
+    "description": "Empty centre."
+  },
+  "centreNew": "New",
+  "@centreNew": {
+    "description": "Unread marker."
+  },
+  "bellLabel": "{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "@bellLabel": {
+    "description": "Home bell label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifStreakTitle": "{workout} day still open",
+  "@notifStreakTitle": {
+    "description": "Streak nudge title.",
+    "placeholders": {
+      "workout": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStreakBody": "{n, plural, =1{Keep your 1-day streak going.} other{Keep your {n}-day streak going.}}",
+  "@notifStreakBody": {
+    "description": "Streak nudge body.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifWeeklyTitle": "Your week",
+  "@notifWeeklyTitle": {
+    "description": "Weekly report notification title."
+  },
+  "notifWeeklyBody": "Last week: {done} of {planned} workouts, {prs, plural, =0{no PRs} =1{1 PR} other{{prs} PRs}}",
+  "@notifWeeklyBody": {
+    "description": "Weekly report notification body.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      },
+      "prs": {
+        "type": "int"
+      }
+    }
+  },
+  "reportTitle": "Weekly report",
+  "@reportTitle": {
+    "description": "Screen 22 title."
+  },
+  "reportRange": "{from} – {to}",
+  "@reportRange": {
+    "description": "The week's dates.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportThisWeek": "This week so far",
+  "@reportThisWeek": {
+    "description": "Current week label."
+  },
+  "reportWorkouts": "Workouts",
+  "@reportWorkouts": {
+    "description": "Report row."
+  },
+  "reportWorkoutsValue": "{done} of {planned}",
+  "@reportWorkoutsValue": {
+    "description": "Workouts done of planned.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "reportVolume": "Volume",
+  "@reportVolume": {
+    "description": "Report row."
+  },
+  "reportVolumeChange": "{change} vs the week before",
+  "@reportVolumeChange": {
+    "description": "Volume change.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportVolumeNoBefore": "Nothing the week before to compare",
+  "@reportVolumeNoBefore": {
+    "description": "No previous volume."
+  },
+  "reportPrs": "Personal records",
+  "@reportPrs": {
+    "description": "Report row."
+  },
+  "reportStreak": "Streak",
+  "@reportStreak": {
+    "description": "Report row."
+  },
+  "reportDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@reportDays": {
+    "description": "Streak length.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportWeight": "Body weight",
+  "@reportWeight": {
+    "description": "Report row."
+  },
+  "reportWeightNone": "Not logged this week",
+  "@reportWeightNone": {
+    "description": "No weight change."
+  },
+  "reportEmpty": "Nothing planned or done this week.",
+  "@reportEmpty": {
+    "description": "Empty week."
+  },
+  "reportPrevious": "Previous week",
+  "@reportPrevious": {
+    "description": "Button."
+  },
+  "reportNext": "Next week",
+  "@reportNext": {
+    "description": "Button."
+  },
+  "progressThisWeek": "This week",
+  "@progressThisWeek": {
+    "description": "Progress link to the weekly report."
   }
 }

@@ -135,48 +135,6 @@ final class ReminderPrefProvider
 
 String _$reminderPrefHash() => r'9740199a6f686db9cfada4d11b2efd1698daaf8b';
 
-@ProviderFor(workoutReminder)
-final workoutReminderProvider = WorkoutReminderProvider._();
-
-final class WorkoutReminderProvider
-    extends
-        $FunctionalProvider<WorkoutReminder, WorkoutReminder, WorkoutReminder>
-    with $Provider<WorkoutReminder> {
-  WorkoutReminderProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'workoutReminderProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$workoutReminderHash();
-
-  @$internal
-  @override
-  $ProviderElement<WorkoutReminder> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  WorkoutReminder create(Ref ref) {
-    return workoutReminder(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(WorkoutReminder value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<WorkoutReminder>(value),
-    );
-  }
-}
-
-String _$workoutReminderHash() => r'dfe248ab107b2176d3ba810ba1b6907c9d91584d';
-
 @ProviderFor(ResumeTick)
 final resumeTickProvider = ResumeTickProvider._();
 
@@ -227,36 +185,3 @@ abstract class _$ResumeTick extends $Notifier<int> {
     element.handleCreate(ref, build);
   }
 }
-
-@ProviderFor(reminderScheduler)
-final reminderSchedulerProvider = ReminderSchedulerProvider._();
-
-final class ReminderSchedulerProvider
-    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
-    with $FutureModifier<void>, $FutureProvider<void> {
-  ReminderSchedulerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'reminderSchedulerProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$reminderSchedulerHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<void> create(Ref ref) {
-    return reminderScheduler(ref);
-  }
-}
-
-String _$reminderSchedulerHash() => r'6c543dea522ffab0c3209d5a80a5e1c0b1317c90';

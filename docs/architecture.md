@@ -78,7 +78,7 @@ Same entities locally (Drift) and in Firestore under `users/{uid}`. Every record
 | BodySnapshot | users/{uid}/bodySnapshots/{id} | date, weightKg, waistCm, neckCm, hipCm, bodyFatPct, bmi, lbmKg, ffmi, bmr, tdee |
 | PersonalRecord | users/{uid}/records/{exId} | bestE1rm, bestSet{kg, reps}, bestVolume, achievedAt |
 | Goal | users/{uid}/goals/{id} | type (strength / bodyWeight), exerciseId?, startValue, targetValue (kg), deadline?, pinned, createdAt, achievedAt? |
-| NotificationPrefs | users/{uid}/settings/notifications | per-type on/off, reminderTime, quietHours, fcmTokens[] |
+| NotificationPrefs | phone only (`app_meta` `notif.*`, NTF-01) | per-type on/off, streak nudge time, quiet hours; not synced |
 | ProgressPhoto | Storage users/{uid}/photos/{id}.webp + doc | date, pose, path |
 
 Design choices:
@@ -198,6 +198,17 @@ w = weight kg, h = height cm, a = age years. All results are labelled as estimat
 
 ## Notifications (NTF-01)
 
-Mostly local and scheduled (works offline); FCM only for cross-device/server messages.
-One Android channel per type; quiet hours default 22:00–06:00 (except rest timer); ≤ 2 nudges
-a day; in-app centre keeps 30 days. Full table in the source spec, section 9.
+Local only (no FCM in MVP), scheduled on the phone, so they work offline.
+- One pure planner (`features/notifications/domain/notification_planner.dart`) turns the
+  cycle, day records, workouts, settings and the clock into every notification to come:
+  SET-01 workout reminders (14 days), the next streak nudge (the next open training day,
+  with today's streak plus the rest days before it), and next Monday 08:00's report of the
+  week before. Quiet hours (default 22:00–06:00) delay them; a nudge pushed past its own day
+  is dropped; at most 2 nudges a day. The rest timer (LOG-03) never goes through it.
+- `notificationScheduler` re-runs the planner on any change (and on resume, for time zones)
+  and replaces everything scheduled: one Android channel per type, fixed UTC instants.
+  Signed out, it cancels all.
+- The centre (screen 21) is a phone-only `notification_entries` table of what was planned;
+  an entry shows once its time has passed (the phone can't report delivery), kept 30 days,
+  wiped on sign-out. A re-plan replaces future entries and never touches past ones.
+- Taps carry a route as payload (`/home`, `/report/<monday>`).

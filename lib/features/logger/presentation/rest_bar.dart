@@ -10,6 +10,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../core/clock.dart';
+import '../../notifications/data/providers.dart';
 import '../data/providers.dart';
 import '../domain/rest_timer.dart';
 import '../domain/workout_session.dart';
@@ -47,10 +48,22 @@ class RestActions {
     }
   }
 
+  // NTF-01 AC6: with rest alerts off, only the in-app timer runs. Read from
+  // the repository: an unwatched provider may be paused.
+  Future<bool> _alertsOn() async {
+    try {
+      return (await ref.read(notificationPrefsRepositoryProvider).watch().first)
+          .restOn;
+    } on Object {
+      return true;
+    }
+  }
+
   Future<void> _schedule(WorkoutSession s, Rest? rest) async {
     final alarm = ref.read(restAlarmProvider);
     try {
       await alarm.cancel();
+      if (!await _alertsOn()) return;
       if (rest?.endsAt case final at? when !isOver(rest!, _now)) {
         await alarm.schedule(
           at,
@@ -82,7 +95,7 @@ class RestActions {
     await _write(s, rest);
     try {
       final alarm = ref.read(restAlarmProvider);
-      if (!await alarm.allowed()) await alarm.request();
+      if (await _alertsOn() && !await alarm.allowed()) await alarm.request();
     } on Object {
       // Permission UI failed; the in-app timer still works.
     }
@@ -163,7 +176,11 @@ class _RestBarState extends ConsumerState<RestBar> with WidgetsBindingObserver {
   Future<void> _checkAllowed() async {
     if (!(widget.session.rest?.counting ?? false)) return;
     try {
-      final a = await ref.read(restAlarmProvider).allowed();
+      // Rest alerts turned off (NTF-01 AC6): nothing to warn about.
+      final off =
+          !(await ref.read(notificationPrefsRepositoryProvider).watch().first)
+              .restOn;
+      final a = off || await ref.read(restAlarmProvider).allowed();
       if (mounted && a != _allowed) setState(() => _allowed = a);
     } on Object {
       // Unknown: show nothing about it.

@@ -9,7 +9,7 @@ import 'data/notifications/local_notifications.dart';
 import 'data/sync/providers.dart';
 import 'features/auth/data/providers.dart';
 import 'features/library/data/providers.dart';
-import 'features/settings/data/providers.dart';
+import 'features/notifications/data/providers.dart';
 
 void main() {
   LicenseRegistry.addLicense(() async* {
@@ -28,12 +28,12 @@ void main() {
   );
   startCatalogImport(container);
   startAuth(container);
-  // SET-01 AC8, AC9: reminders follow the cycle while the app runs; a
-  // reminder's tap opens Home.
+  // SET-01, NTF-01: notifications follow the plan while the app runs; a
+  // tap opens what it's about.
   LocalNotifications.instance.onTap = (payload) =>
       openFromNotification(payload, container.read(routerProvider).go);
   LocalNotifications.instance.ready().ignore();
-  container.listen(reminderSchedulerProvider, (_, _) {});
+  container.listen(notificationSchedulerProvider, (_, _) {});
   // SYN-01: backs up and pulls in the background; the UI never waits on it.
   startSync(container);
 }

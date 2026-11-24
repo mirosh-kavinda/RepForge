@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/core/metrics/units.dart';
+import 'package:repforge/features/notifications/presentation/notifications_settings_screen.dart';
 import 'package:repforge/features/settings/domain/settings.dart';
 import 'package:repforge/features/settings/presentation/plates_screen.dart';
 import 'package:repforge/features/settings/presentation/profile_screen.dart';
-import 'package:repforge/features/settings/presentation/reminder_screen.dart';
 
 import '../fake_settings_repository.dart';
 import '../settings_app.dart';
@@ -13,13 +13,13 @@ void main() {
   group('SET-01 profile settings', () {
     testWidgets('AC1 each setting with its value in words', (tester) async {
       await pumpProfile(tester);
-      await scrollTo(tester, find.byKey(ProfileScreen.reminderKey));
+      await scrollTo(tester, find.byKey(ProfileScreen.notificationsKey));
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Metric (kg, cm)'), findsOneWidget);
       expect(find.text('System'), findsOneWidget);
       expect(find.text('2:00'), findsOneWidget);
       expect(find.text('20 kg bar · 7 plates'), findsOneWidget);
-      expect(find.text('Off'), findsOneWidget);
+      expect(find.text('3 of 4 on'), findsOneWidget);
     });
 
     testWidgets('AC2 units switch at once; plates follow the unit', (
@@ -70,10 +70,10 @@ void main() {
       expect(find.byType(PlatesScreen), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      await scrollTo(tester, find.byKey(ProfileScreen.reminderKey));
-      await tester.tap(find.byKey(ProfileScreen.reminderKey));
+      await scrollTo(tester, find.byKey(ProfileScreen.notificationsKey));
+      await tester.tap(find.byKey(ProfileScreen.notificationsKey));
       await tester.pumpAndSettle();
-      expect(find.byType(ReminderScreen), findsOneWidget);
+      expect(find.byType(NotificationsSettingsScreen), findsOneWidget);
     });
 
     testWidgets('a failed save says so', (tester) async {
@@ -93,9 +93,9 @@ void main() {
     testWidgets('NFR-06 fits at 200 % text; rows are 48 dp', (tester) async {
       await pumpProfile(tester, textScale: 2);
       expect(tester.takeException(), isNull);
-      await scrollTo(tester, find.byKey(ProfileScreen.reminderKey));
+      await scrollTo(tester, find.byKey(ProfileScreen.notificationsKey));
       expect(
-        tester.getSize(find.byKey(ProfileScreen.reminderKey)).height,
+        tester.getSize(find.byKey(ProfileScreen.notificationsKey)).height,
         greaterThanOrEqualTo(48),
       );
     });

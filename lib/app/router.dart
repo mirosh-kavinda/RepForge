@@ -16,11 +16,16 @@ import '../features/library/presentation/exercise_detail_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/logger/presentation/logger_screen.dart';
 import '../features/logger/presentation/summary_screen.dart';
+import '../features/notifications/domain/notification_planner.dart';
+import '../features/notifications/presentation/centre_screen.dart';
+import '../features/notifications/presentation/notifications_settings_screen.dart';
+import '../features/notifications/presentation/week_report_screen.dart';
 import '../features/onboarding/data/providers.dart';
 import '../features/onboarding/presentation/about_you_screen.dart';
 import '../features/onboarding/presentation/goal_level_screen.dart';
 import '../features/onboarding/presentation/plan_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
+import '../features/progress/domain/progress_rules.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/schedule/presentation/cycle_editor_screen.dart';
 import '../features/schedule/presentation/cycles_screen.dart';
@@ -28,7 +33,6 @@ import '../features/schedule/presentation/schedule_screen.dart';
 import '../features/settings/presentation/backup_screen.dart';
 import '../features/settings/presentation/plates_screen.dart';
 import '../features/settings/presentation/profile_screen.dart';
-import '../features/settings/presentation/reminder_screen.dart';
 import '../features/workout/presentation/template_editor_screen.dart';
 import '../features/workout/presentation/workouts_screen.dart';
 import 'shell.dart';
@@ -66,7 +70,12 @@ abstract final class Routes {
   static String goalEdit(String id) => '/progress/goals/$id/edit';
   static const profile = '/profile';
   static const plates = '/profile/plates';
-  static const reminder = '/profile/reminder';
+  static const notificationSettings = '/profile/notifications';
+  static const notifications = '/notifications';
+  static const centreSettings = '/notifications/settings';
+  // NTF-01 AC3: the week holding [day], as its Monday.
+  static String report(DateTime day) => reportTarget(weekStart(day));
+
   static const backup = '/profile/backup';
   static const workouts = '/schedule/workouts';
   static const workoutNew = '/schedule/workouts/new';
@@ -137,6 +146,25 @@ GoRouter router(Ref ref) {
         builder: (context, state) => SummaryScreen(
           sessionId: state.pathParameters['id']!,
           afterFinish: state.uri.queryParameters['after'] == 'finish',
+        ),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        builder: (context, state) => const CentreScreen(),
+        routes: [
+          GoRoute(
+            path: 'settings',
+            builder: (context, state) => const NotificationsSettingsScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/report/:week',
+        builder: (context, state) => WeekReportScreen(
+          week: switch (DateTime.tryParse(state.pathParameters['week']!)) {
+            final d? => DateTime.utc(d.year, d.month, d.day),
+            null => DateTime.now().toUtc(),
+          },
         ),
       ),
       GoRoute(
@@ -305,8 +333,9 @@ GoRouter router(Ref ref) {
                     builder: (context, state) => const PlatesScreen(),
                   ),
                   GoRoute(
-                    path: 'reminder',
-                    builder: (context, state) => const ReminderScreen(),
+                    path: 'notifications',
+                    builder: (context, state) =>
+                        const NotificationsSettingsScreen(),
                   ),
                   GoRoute(
                     path: 'backup',

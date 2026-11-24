@@ -9,10 +9,12 @@ import 'package:repforge/features/home/presentation/today_card.dart';
 import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/logger/presentation/logger_screen.dart';
 import 'package:repforge/features/logger/presentation/rest_bar.dart';
+import 'package:repforge/features/notifications/domain/notification_prefs.dart';
 import 'package:repforge/features/schedule/domain/cycle.dart';
 import 'package:repforge/features/workout/domain/workout_template.dart';
 
 import '../../../helpers/app_overrides.dart';
+import '../../notifications/notification_fakes.dart';
 import '../../schedule/fake_cycle_repository.dart';
 import '../../schedule/fake_day_record_repository.dart';
 import '../../workout/fakes.dart';
@@ -69,6 +71,7 @@ Future<void> open(
   WidgetTester tester, {
   WorkoutTemplate template = legs,
   FakeRestAlarm? withAlarm,
+  NotificationPrefs notif = const NotificationPrefs(),
   double textScale = 1,
 }) async {
   now = DateTime.utc(2026, 11, 23, 10);
@@ -109,6 +112,7 @@ Future<void> open(
           days: days,
           sessions: sessions,
           alarm: alarm,
+          notificationPrefs: FakeNotificationPrefs(notif),
         ),
         exerciseCatalogProvider.overrideWith((ref) async => FakeCatalog()),
         clockProvider.overrideWithValue(() => now),
@@ -383,6 +387,24 @@ void main() {
       await logSet(tester, 2);
       expect(alarm.requests, 1, reason: 'asked only once');
       handle.dispose();
+    });
+
+    testWidgets('NTF-01 AC6 rest alerts off: the timer runs, no alert', (
+      tester,
+    ) async {
+      final quiet = FakeRestAlarm(granted: false, allowOnRequest: false);
+      await open(
+        tester,
+        withAlarm: quiet,
+        notif: const NotificationPrefs(restOn: false),
+      );
+      await logSet(tester, 1);
+      expect(find.text('Rest 2:00'), findsOneWidget);
+      expect(quiet.scheduled, isNull);
+      expect(quiet.requests, 0);
+      expect(find.byKey(RestBar.settingsKey), findsNothing);
+      await wait(tester, 30);
+      expect(find.text('Rest 1:30'), findsOneWidget);
     });
 
     testWidgets('AC8 Finish cancels the pending alert', (tester) async {

@@ -15,6 +15,7 @@ import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../../data/sync/providers.dart';
 import '../../auth/presentation/account_section.dart';
+import '../../notifications/data/providers.dart';
 import '../../workout/presentation/template_format.dart';
 import '../data/providers.dart';
 import '../domain/settings.dart';
@@ -27,7 +28,7 @@ class ProfileScreen extends ConsumerWidget {
 
   static const restKey = ValueKey('settings.rest');
   static const platesKey = ValueKey('settings.plates');
-  static const reminderKey = ValueKey('settings.reminder');
+  static const notificationsKey = ValueKey('settings.notifications');
   static const backupKey = ValueKey('settings.backup');
 
   Future<void> _write(
@@ -112,6 +113,7 @@ class ProfileScreen extends ConsumerWidget {
     final settings =
         ref.watch(trainingSettingsProvider).value ?? const TrainingSettings();
     final reminder = ref.watch(reminderPrefProvider).value;
+    final notif = ref.watch(notificationPrefsProvider).value;
     final theme = ref.watch(appThemeModeProvider);
     final repo = ref.read(settingsRepositoryProvider);
     final u = settings.units;
@@ -194,15 +196,20 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   () => context.push(Routes.plates),
                 ),
+                // NTF-01 AC6.
                 row(
-                  reminderKey,
-                  l10n.settingsReminder,
-                  reminder == null || !reminder.on
-                      ? l10n.settingsReminderOff
-                      : l10n.settingsReminderOn(
-                          reminderTime(context, reminder.minutes),
-                        ),
-                  () => context.push(Routes.reminder),
+                  notificationsKey,
+                  l10n.notificationsTitle,
+                  l10n.settingsNotificationsSummary(
+                    [
+                      reminder?.on ?? false,
+                      notif?.streakOn ?? false,
+                      notif?.weeklyOn ?? false,
+                      notif?.restOn ?? false,
+                    ].where((on) => on).length,
+                    4,
+                  ),
+                  () => context.push(Routes.notificationSettings),
                 ),
                 // SYN-01 AC9.
                 row(

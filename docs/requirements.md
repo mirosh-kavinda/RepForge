@@ -43,7 +43,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | PRG-03 | 7-day muscle heat map | v1.1 | P4 | 22 | — |
 | GOL-01 | Personal goals with projected finish date | MVP | P2 | 07, 19 | Done |
 | GOL-02 | Goal check-ins and drift alerts | v1.1 | P4 | 07 | — |
-| NTF-01 | Local + push notifications, per-type toggles, quiet hours | MVP | P3 | 15, 21, 22 | — |
+| NTF-01 | Local notifications (streak nudge, weekly report), centre, per-type toggles, quiet hours | MVP | P3 | 15, 21, 22 | Building |
 | SYN-01 | Offline-first, sync to Firebase; no loss after 30 days offline | MVP | P3 | 24 | Building |
 | SYN-02 | Restore on a new phone; 2 yrs data < 30 s on 4G | MVP | P3 | 24 | Building |
 | SYN-03 | Export CSV / JSON | v1.1 | P4 | 23 | — |
