@@ -3878,5 +3878,216 @@
   "progressThisWeek": "This week",
   "@progressThisWeek": {
     "description": "Progress link to the weekly report."
+  },
+  "photosTitle": "Progress photos",
+  "@photosTitle": {
+    "description": "Progress photos screen title and Body card button."
+  },
+  "photosAdd": "Add photo",
+  "@photosAdd": {
+    "description": "Open the camera to add a progress photo."
+  },
+  "photosNone": "No progress photos yet",
+  "@photosNone": {
+    "description": "Progress photos empty state."
+  },
+  "photosPoseLabel": "Pose",
+  "@photosPoseLabel": {
+    "description": "Screen-reader label for the front / side / back choice."
+  },
+  "photosPoseFront": "Front",
+  "@photosPoseFront": {
+    "description": "Photo pose."
+  },
+  "photosPoseSide": "Side",
+  "@photosPoseSide": {
+    "description": "Photo pose."
+  },
+  "photosPoseBack": "Back",
+  "@photosPoseBack": {
+    "description": "Photo pose."
+  },
+  "photosAllOfPose": "All photos · {pose}",
+  "@photosAllOfPose": {
+    "description": "Heading over the grid of photos in one pose.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "photosAddAnother": "Add another to compare",
+  "@photosAddAnother": {
+    "description": "Shown when a pose has one photo."
+  },
+  "photosSelected": "Selected",
+  "@photosSelected": {
+    "description": "Label on the compare side that a thumbnail tap will replace."
+  },
+  "photosPickHint": "Tap a photo below to put it here",
+  "@photosPickHint": {
+    "description": "Shown under the compare pair once a side is selected."
+  },
+  "photosWeight": "Weight {from} → {to}",
+  "@photosWeight": {
+    "description": "Compare stats: weight on each photo's date.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "photosBodyFat": "Body fat {from} → {to}",
+  "@photosBodyFat": {
+    "description": "Compare stats: body fat on each photo's date.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "photosPrivate": "Private to you. Kept on this phone only.",
+  "@photosPrivate": {
+    "description": "Privacy line on the progress photos screen."
+  },
+  "photoLabel": "{pose} photo, {date}",
+  "@photoLabel": {
+    "description": "Screen-reader label for a progress photo.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCompareSide": "{side} photo: {photo}",
+  "@photoCompareSide": {
+    "description": "Screen-reader label for a compare side; side is Earlier or Later.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEarlier": "Earlier",
+  "@photoEarlier": {
+    "description": "Left compare side."
+  },
+  "photoLater": "Later",
+  "@photoLater": {
+    "description": "Right compare side."
+  },
+  "photoMissing": "Photo file missing",
+  "@photoMissing": {
+    "description": "Tile shown when a photo's file was removed by the system."
+  },
+  "photoDelete": "Delete",
+  "@photoDelete": {
+    "description": "Delete a progress photo."
+  },
+  "photoDeleteTitle": "Delete this photo?",
+  "@photoDeleteTitle": {
+    "description": "Confirm dialog title."
+  },
+  "photoDeleteBody": "It is removed from this phone and can't be brought back.",
+  "@photoDeleteBody": {
+    "description": "Confirm dialog body."
+  },
+  "photoDeleteCancel": "Cancel",
+  "@photoDeleteCancel": {
+    "description": "Confirm dialog cancel."
+  },
+  "captureTitle": "{pose} photo",
+  "@captureTitle": {
+    "description": "Camera title, e.g. Front photo.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "captureLineUp": "Line up with your last photo",
+  "@captureLineUp": {
+    "description": "Camera hint when a ghost is shown."
+  },
+  "captureTip": "Same spot, same light, morning works best",
+  "@captureTip": {
+    "description": "Camera tip."
+  },
+  "captureClose": "Close camera",
+  "@captureClose": {
+    "description": "Screen-reader label for the camera close button."
+  },
+  "captureShutter": "Take photo",
+  "@captureShutter": {
+    "description": "Screen-reader label for the shutter."
+  },
+  "captureSwitch": "Switch camera",
+  "@captureSwitch": {
+    "description": "Screen-reader label for the switch-camera button."
+  },
+  "captureGhost": "Ghost overlay · last photo {date}",
+  "@captureGhost": {
+    "description": "Toggle that shows the last photo over the camera.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "captureRetake": "Retake",
+  "@captureRetake": {
+    "description": "Discard the photo just taken."
+  },
+  "captureSave": "Save",
+  "@captureSave": {
+    "description": "Save the photo just taken."
+  },
+  "captureReview": "Photo just taken",
+  "@captureReview": {
+    "description": "Screen-reader label for the review image."
+  },
+  "captureDenied": "The camera is off for RepForge. Turn it on in settings to take progress photos.",
+  "@captureDenied": {
+    "description": "Shown when camera permission is denied."
+  },
+  "captureOpenSettings": "Open settings",
+  "@captureOpenSettings": {
+    "description": "Open the app's system settings."
+  },
+  "captureUnavailable": "Camera unavailable",
+  "@captureUnavailable": {
+    "description": "The camera could not start."
+  },
+  "captureTryAgain": "Try again",
+  "@captureTryAgain": {
+    "description": "Retry opening the camera."
+  },
+  "captureNoSpace": "Not enough space on this phone",
+  "@captureNoSpace": {
+    "description": "Save failed: storage full."
+  },
+  "captureSaveFailed": "Couldn't save the photo. Try again.",
+  "@captureSaveFailed": {
+    "description": "Save failed for another reason."
+  },
+  "signOutPhotos": "Progress photos on this phone will be deleted.",
+  "@signOutPhotos": {
+    "description": "Extra line in the sign-out warning when photos exist."
+  },
+  "existingPhotos": "Discarding also deletes progress photos on this phone.",
+  "@existingPhotos": {
+    "description": "Extra line in the guest-data dialog when progress photos exist."
   }
 }

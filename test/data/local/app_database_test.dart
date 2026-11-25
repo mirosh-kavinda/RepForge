@@ -416,9 +416,34 @@ void main() {
     });
   });
 
+  group('BOD-02 schema v18', () {
+    test('v17 -> v18 adds progress_photos and its index', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v17 = AppDatabase(NativeDatabase(file));
+      await v17.customStatement('DROP TABLE progress_photos');
+      await v17.customStatement('PRAGMA user_version = 17');
+      await v17.close();
+
+      final v18 = AppDatabase(NativeDatabase(file));
+      addTearDown(v18.close);
+      expect(await v18.select(v18.progressPhotos).get(), isEmpty);
+      final indexes =
+          (await v18
+                  .customSelect(
+                    "SELECT name FROM sqlite_master WHERE type = 'index'",
+                  )
+                  .get())
+              .map((r) => r.read<String>('name'));
+      expect(indexes, contains('progress_photos_pose_date'));
+    });
+  });
+
   group('FND-03 AppDatabase', () {
     test('schema v1 creates catalog, muscles, FTS, meta and outbox', () async {
-      expect(db.schemaVersion, 17);
+      expect(db.schemaVersion, 18);
       final names =
           (await db
                   .customSelect(

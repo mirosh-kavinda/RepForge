@@ -212,13 +212,17 @@ void main() {
         -200,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(find.text('All'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('All'));
       await tester.pumpAndSettle();
-      await scrollTo(tester, find.text('Weight: 81.0 kg'));
-      expect(
-        labelled('Weekly volume, All: 18 weeks, this week 1,000 kg'),
-        findsOneWidget,
+      // The charts are built lazily; each is checked once on screen.
+      final volume = labelled(
+        'Weekly volume, All: 18 weeks, this week 1,000 kg',
       );
+      await scrollTo(tester, volume);
+      expect(volume, findsOneWidget);
+      await scrollTo(tester, find.text('Weight: 81.0 kg'));
       expect(
         labelled('Weight, All: 90.0 kg to 81.0 kg, −9.0 kg in this range'),
         findsOneWidget,

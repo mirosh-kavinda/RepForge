@@ -8,6 +8,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../body/data/providers.dart';
 import '../data/providers.dart';
 import 'user_avatar.dart';
 
@@ -17,11 +18,18 @@ class AccountSection extends ConsumerWidget {
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
+    final photos = ref.read(hasProgressPhotosProvider);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.signOutTitle),
-        content: Text(l10n.signOutBody),
+        content: SingleChildScrollView(
+          child: Text(
+            photos
+                ? '${l10n.signOutBody} ${l10n.signOutPhotos}'
+                : l10n.signOutBody,
+          ),
+        ),
         // Stacked full width so both labels fit at 200 % text (NFR-06).
         actions: [
           SizedBox(
@@ -48,6 +56,7 @@ class AccountSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(hasProgressPhotosProvider);
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider).value;
     // Unknown until Firebase restores the session; show nothing rather than guess.

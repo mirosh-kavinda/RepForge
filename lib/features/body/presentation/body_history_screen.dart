@@ -163,19 +163,7 @@ class BodySnapshotScreen extends ConsumerWidget {
     }
     // Onboarding snapshots saved no results: worked out on view, not stored.
     final profile = ref.watch(bodyProfileProvider).value;
-    final results =
-        s.results ??
-        (s.weightKg == null || profile == null
-            ? null
-            : computeBodyResults(
-                BodyInput(
-                  weightKg: s.weightKg!,
-                  activity: s.activity ?? profile.activity ?? defaultActivity,
-                  waistCm: s.waistCm,
-                ),
-                profile,
-                ref.read(clockProvider)(),
-              ));
+    final results = resultsOf(s, profile, ref.read(clockProvider)());
 
     Widget input(String label, String value, String spoken) => Padding(
       padding: const EdgeInsets.only(top: RfSpace.s4),

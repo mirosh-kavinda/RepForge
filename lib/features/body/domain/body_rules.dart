@@ -88,3 +88,19 @@ BodyResults computeBodyResults(BodyInput i, BodyProfile p, DateTime today) {
 
 // Edge: the form refuses a weight the metrics would reject.
 bool weightAccepted(double kg) => Measure.weightKg.accepts(kg);
+
+// Saved results win; onboarding snapshots saved none, so they are worked
+// out on view and never stored back (BOD-01). BOD-02 AC8 reads this too.
+BodyResults? resultsOf(BodySnapshot s, BodyProfile? profile, DateTime today) =>
+    s.results ??
+    (s.weightKg == null || profile == null
+        ? null
+        : computeBodyResults(
+            BodyInput(
+              weightKg: s.weightKg!,
+              activity: s.activity ?? profile.activity ?? defaultActivity,
+              waistCm: s.waistCm,
+            ),
+            profile,
+            today,
+          ));

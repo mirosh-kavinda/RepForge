@@ -8,6 +8,9 @@ import '../features/auth/presentation/email_sign_in_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/body/presentation/body_form_screen.dart';
 import '../features/body/presentation/body_history_screen.dart';
+import '../features/body/presentation/photo_capture_screen.dart';
+import '../features/body/presentation/photo_view_screen.dart';
+import '../features/body/presentation/photos_screen.dart';
 import '../features/goals/presentation/goal_form_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -68,6 +71,10 @@ abstract final class Routes {
   static const goals = '/progress/goals';
   static const goalNew = '/progress/goals/new';
   static String goalEdit(String id) => '/progress/goals/$id/edit';
+  static const photos = '/progress/photos';
+  static String photo(String id) => '/progress/photos/$id';
+  // Full screen, outside the tab shell.
+  static const photoAdd = '/photos/add';
   static const profile = '/profile';
   static const plates = '/profile/plates';
   static const notificationSettings = '/profile/notifications';
@@ -140,6 +147,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.workout,
         builder: (context, state) => const LoggerScreen(),
+      ),
+      GoRoute(
+        path: Routes.photoAdd,
+        builder: (context, state) => const PhotoCaptureScreen(),
       ),
       GoRoute(
         path: '/summary/:id',
@@ -300,6 +311,17 @@ GoRouter router(Ref ref) {
                         path: ':id',
                         builder: (context, state) =>
                             BodySnapshotScreen(id: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'photos',
+                    builder: (context, state) => const PhotosScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) =>
+                            PhotoViewScreen(id: state.pathParameters['id']!),
                       ),
                     ],
                   ),

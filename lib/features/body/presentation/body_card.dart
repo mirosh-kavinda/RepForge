@@ -22,6 +22,7 @@ class BodyCard extends ConsumerWidget {
 
   static const newKey = ValueKey('bodyCard.new');
   static const openKey = ValueKey('bodyCard.open');
+  static const photosKey = ValueKey('bodyCard.photos');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,14 +61,25 @@ class BodyCard extends ConsumerWidget {
             ),
         ],
         const SizedBox(height: RfSpace.s12),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: RfButton(
-            key: newKey,
-            label: l10n.bodyNew,
-            size: RfButtonSize.md,
-            onPressed: () => context.push(Routes.bodyNew),
-          ),
+        Wrap(
+          spacing: RfSpace.s8,
+          runSpacing: RfSpace.s8,
+          children: [
+            RfButton(
+              key: newKey,
+              label: l10n.bodyNew,
+              size: RfButtonSize.md,
+              onPressed: () => context.push(Routes.bodyNew),
+            ),
+            // BOD-02 AC1.
+            RfButton(
+              key: photosKey,
+              label: l10n.photosTitle,
+              size: RfButtonSize.md,
+              variant: RfButtonVariant.secondary,
+              onPressed: () => context.push(Routes.photos),
+            ),
+          ],
         ),
       ],
     );

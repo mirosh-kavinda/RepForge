@@ -37,7 +37,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | EXL-02 | Exercise detail: instructions, muscles, equipment, images, offline | MVP | P2 | 14 | Done |
 | EXL-03 | Custom exercises, synced | MVP | P2 | 04, 14 | Done |
 | BOD-01 | Body Snapshot form, all derived metrics saved at once | MVP | P2 | 05 | Done |
-| BOD-02 | Progress photos with camera, ghost outline, compare | v1.1 | P4 | 20, 25 | — |
+| BOD-02 | Progress photos with camera, ghost outline, compare | v1.1 | P4 | 20, 25 | Building |
 | PRG-01 | Progress dashboard: e1RM, best set, volume, body trends | MVP | P2 | 06 | Done |
 | PRG-02 | Adherence stats + cycle streak (rest never breaks it) | MVP | P2 | 01, 06 | Done |
 | PRG-03 | 7-day muscle heat map | v1.1 | P4 | 22 | — |

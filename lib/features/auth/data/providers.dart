@@ -8,6 +8,7 @@ import '../../../app/firebase_bootstrap.dart';
 import '../../../app/flavor.dart';
 import '../../../data/local/database_provider.dart';
 import '../../../data/local/local_data_wiper.dart';
+import '../../../data/local/photo_folder.dart';
 import '../domain/account_preferences.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
@@ -58,7 +59,10 @@ AuthRepository authRepository(Ref ref) {
       serverClientId: googleServerClientId,
     ),
     store: ref.watch(authLocalStoreProvider),
-    wiper: LocalDataWiper(ref.watch(appDatabaseProvider)),
+    wiper: LocalDataWiper(
+      ref.watch(appDatabaseProvider),
+      fileWipes: const [deletePhotoFolder],
+    ),
     isOnline: _isOnline,
   );
   unawaited(repo.start());

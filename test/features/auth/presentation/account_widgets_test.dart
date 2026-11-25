@@ -3,10 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/router.dart';
 import 'package:repforge/features/auth/domain/account_preferences.dart';
 import 'package:repforge/features/auth/domain/auth_user.dart';
+import 'package:repforge/features/auth/presentation/existing_account_dialog.dart';
 import 'package:repforge/features/auth/presentation/sign_in_screen.dart';
 import 'package:repforge/features/auth/presentation/verify_email_banner.dart';
+import 'package:repforge/features/body/domain/progress_photo.dart';
 import 'package:repforge/features/onboarding/presentation/welcome_screen.dart';
 
+import '../../../helpers/pump_themed.dart';
+import '../../body/fakes/fake_photo_repository.dart';
 import '../fake_auth_repository.dart';
 import 'auth_app.dart';
 
@@ -94,6 +98,49 @@ void main() {
         expect(find.byType(WelcomeScreen), findsOneWidget);
       },
     );
+
+    testWidgets('BOD-02 AC11 sign-out mentions photos only when there are '
+        'some', (tester) async {
+      await AuthApp.pump(
+        tester,
+        repo: FakeAuthRepository(user: AuthApp.googleUser),
+        choiceMade: true,
+        location: Routes.profile,
+        photos: FakePhotoRepository(
+          photos: [
+            ProgressPhoto(
+              id: 'p',
+              takenAt: DateTime.utc(2026, 11, 21, 8),
+              date: DateTime.utc(2026, 11, 21),
+              pose: PhotoPose.front,
+              fileName: 'p.jpg',
+              thumbName: 'p_t.jpg',
+            ),
+          ],
+        ),
+      );
+      await tester.tap(find.text('Sign out'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Data not yet backed up will be removed from this phone. '
+          'Progress photos on this phone will be deleted.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('BOD-02 AC11 the guest-data dialog mentions photos', (
+      tester,
+    ) async {
+      await pumpThemed(tester, const ExistingAccountDialog(photos: true));
+      expect(
+        find.textContaining('Discarding also deletes progress photos'),
+        findsOneWidget,
+      );
+      await pumpThemed(tester, const ExistingAccountDialog());
+      expect(find.textContaining('progress photos'), findsNothing);
+    });
 
     testWidgets('AC10 cancelling sign out changes nothing', (tester) async {
       final repo = FakeAuthRepository(user: AuthApp.googleUser);

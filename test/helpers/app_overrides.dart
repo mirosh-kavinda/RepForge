@@ -19,6 +19,8 @@ import 'package:repforge/features/workout/data/providers.dart';
 
 import '../features/auth/fake_auth_repository.dart';
 import '../features/body/fake_body_repository.dart';
+import '../features/body/fakes/fake_photo_camera.dart';
+import '../features/body/fakes/fake_photo_repository.dart';
 import '../features/goals/fake_goal_repository.dart';
 import '../features/library/fake_custom_exercise_repository.dart';
 import '../features/logger/fake_rest_alarm.dart';
@@ -45,6 +47,8 @@ List<Override> signedInOverrides({
   FakeSummaryShare? share,
   FakeCustomExerciseRepository? custom,
   FakeBodyRepository? body,
+  FakePhotoRepository? photos,
+  FakePhotoCamera? camera,
   FakeProgressPrefs? prefs,
   FakeGoalRepository? goals,
   FakeSettingsRepository? settings,
@@ -86,6 +90,10 @@ List<Override> signedInOverrides({
     custom ?? FakeCustomExerciseRepository(),
   ),
   bodyRepositoryProvider.overrideWithValue(body ?? FakeBodyRepository()),
+  ...photoOverrides(
+    photos ?? FakePhotoRepository(),
+    camera ?? FakePhotoCamera(),
+  ),
   progressPrefsProvider.overrideWithValue(prefs ?? FakeProgressPrefs()),
   goalRepositoryProvider.overrideWithValue(goals ?? FakeGoalRepository()),
   settingsRepositoryProvider.overrideWithValue(

@@ -32,7 +32,8 @@ The outbox table exists from FND-03; the sync engine that drains it ships in SYN
 | Background | workmanager |
 | Charts | fl_chart |
 | Connectivity | connectivity_plus |
-| Images / SVG | cached_network_image, image_picker, flutter_svg |
+| Images / SVG | cached_network_image, flutter_svg |
+| Camera / photos | camera (live preview for the ghost overlay), image (thumbnails), path_provider |
 | Testing | flutter_test, mocktail, integration_test |
 
 ## Folder layout
@@ -79,7 +80,7 @@ Same entities locally (Drift) and in Firestore under `users/{uid}`. Every record
 | PersonalRecord | users/{uid}/records/{exId} | bestE1rm, bestSet{kg, reps}, bestVolume, achievedAt |
 | Goal | users/{uid}/goals/{id} | type (strength / bodyWeight), exerciseId?, startValue, targetValue (kg), deadline?, pinned, createdAt, achievedAt? |
 | NotificationPrefs | phone only (`app_meta` `notif.*`, NTF-01) | per-type on/off, streak nudge time, quiet hours; not synced |
-| ProgressPhoto | Storage users/{uid}/photos/{id}.webp + doc | date, pose, path |
+| ProgressPhoto | phone only (`progress_photos` + files, BOD-02); not synced | date, takenAt, pose, fileName, thumbName |
 
 Design choices:
 - Sets are embedded in the session document; while a workout runs, sets live only in Drift.
@@ -120,6 +121,15 @@ Design choices:
   note is `workout_sessions.note`; it rides in the queued Finish create, and once that has
   synced each changed save is one outbox `update`. Share renders the summary card to a PNG behind a `SummaryShare` port.
   One Firestore write per finished workout (NFR-10), plus one per note change after it synced.
+- Progress photos (BOD-02): phone only. `progress_photos` rows are written directly (never the
+  outbox), so sync and restore never see them; the JPEG and a 320 px thumbnail live in app
+  support `photos/`, which Android Auto Backup excludes. Files are written (tmp + rename) before
+  the row; delete soft-deletes the row and removes both files; `LocalDataWiper` deletes the
+  folder after the rows. The camera is a `PhotoCamera` port in `body/data/` (it hands back a
+  preview widget) over `camera`; the ghost is the last photo of the pose at 35 % in the
+  preview's own box, flipped on the front lens. Compare stats use the snapshot within 7 days.
+  The plugin's temp copy of each shot is deleted after reading (leftovers swept per run and on
+  sign-out); rows whose file is gone (database restored by the phone's backup) are hidden per run.
 - Records and stats are derived on device; cached in Firestore only to speed up restore.
 - `scheduleDays`: one per (cycle, date), since a cycle switched to today has its own today;
   indexed by date so a month is one range query. Passed dates are written as missed / rest.

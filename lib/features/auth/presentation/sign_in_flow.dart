@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../body/data/providers.dart';
 import '../data/providers.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_repository.dart';
@@ -24,7 +25,10 @@ Future<void> runSignIn(
   final failure = await controller.run(action, call);
   if (!context.mounted) return;
   if (failure is AuthAccountExists) {
-    final keep = await showExistingAccountDialog(context);
+    final keep = await showExistingAccountDialog(
+      context,
+      photos: ref.read(hasProgressPhotosProvider),
+    );
     if (keep == null || !context.mounted) return;
     final done = await controller.run(
       SignInAction.complete,

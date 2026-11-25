@@ -200,7 +200,20 @@ class NotificationEntries extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+// BOD-02: phone only, never written through the outbox, so neither sync nor
+// restore sees it. Files live in app support photos/<fileName>.
+@DataClassName('ProgressPhotoRow')
+class ProgressPhotos extends Table with SyncedTable {
+  DateTimeColumn get takenAt => dateTime()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get pose => text()();
+  TextColumn get fileName => text()();
+  TextColumn get thumbName => text()();
+}
+
 const catalogVersionKey = 'catalogVersion';
+const photosGhostKey = 'photos.ghost';
+const photosLastPoseKey = 'photos.lastPose';
 
 @DriftDatabase(
   tables: [
@@ -218,18 +231,20 @@ const catalogVersionKey = 'catalogVersion';
     CustomExercises,
     Goals,
     NotificationEntries,
+    ProgressPhotos,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+      await _photoIndex();
       await customStatement(
         'CREATE VIRTUAL TABLE exercise_fts USING fts5(name, '
         "content='catalog_exercises', content_rowid='rowid', "
@@ -307,6 +322,10 @@ class AppDatabase extends _$AppDatabase {
         }
       }
       if (from < 17) await m.createTable(notificationEntries);
+      if (from < 18) {
+        await m.createTable(progressPhotos);
+        await _photoIndex();
+      }
       if (from < 12) {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS workout_sessions_template_ended '
@@ -314,6 +333,11 @@ class AppDatabase extends _$AppDatabase {
         );
       }
     },
+  );
+
+  Future<void> _photoIndex() => customStatement(
+    'CREATE INDEX IF NOT EXISTS progress_photos_pose_date '
+    'ON progress_photos (pose, date)',
   );
 
   Future<bool> _has(String table, String column) async => (await customSelect(
