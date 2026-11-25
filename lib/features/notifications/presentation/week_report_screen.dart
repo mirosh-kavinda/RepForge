@@ -11,7 +11,9 @@ import '../../../core/metrics/units.dart';
 import '../../body/presentation/body_results.dart';
 import '../../logger/presentation/summary_format.dart';
 import '../../onboarding/data/providers.dart';
+import '../../progress/data/providers.dart';
 import '../../progress/domain/progress_rules.dart';
+import '../../progress/presentation/muscle_section.dart';
 import '../data/providers.dart';
 import '../domain/week_report.dart';
 
@@ -158,7 +160,11 @@ class _WeekPage extends ConsumerWidget {
       ),
       AsyncValue(:final value?) => ListView(
         padding: const EdgeInsets.all(RfSpace.s16),
-        children: _rows(l10n, value, units),
+        children: [
+          ..._rows(l10n, value, units),
+          const SizedBox(height: RfSpace.s16),
+          _WeekMuscles(week: weekStart(week)),
+        ],
       ),
       AsyncError() => Padding(
         padding: const EdgeInsets.all(RfSpace.s24),
@@ -220,6 +226,32 @@ class _WeekPage extends ConsumerWidget {
       : v < 0
       ? '$_minus$amount'
       : amount;
+}
+
+// PRG-03 AC3, AC6, AC7: sets per muscle for this report's week, with the
+// focus tip.
+class _WeekMuscles extends ConsumerWidget {
+  const _WeekMuscles({required this.week});
+
+  final DateTime week;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final async = ref.watch(
+      muscleSetsInProvider(
+        week,
+        DateTime.utc(week.year, week.month, week.day + 7),
+      ),
+    );
+    if (!async.hasValue && !async.hasError) return const SizedBox.shrink();
+    return MuscleSection(
+      title: l10n.musclesTitleWeek,
+      emptyText: l10n.musclesEmptyWeek,
+      sets: async.value ?? const {},
+      showTip: true,
+    );
+  }
 }
 
 class _Row extends StatelessWidget {

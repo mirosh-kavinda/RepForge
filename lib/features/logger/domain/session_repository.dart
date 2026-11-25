@@ -52,10 +52,11 @@ abstract interface class SessionRepository {
   Future<Map<String, int>> exerciseSetCounts();
 
   // PRG-01 AC3: every finished set on or after [from] (all when null), with
-  // its workout's date.
+  // its workout's date; PRG-03 also bounds it before [before].
   Future<List<({DateTime date, LoggedSet set})>> finishedSetsSince(
-    DateTime? from,
-  );
+    DateTime? from, {
+    DateTime? before,
+  });
 
   Future<void> discard(String sessionId);
 

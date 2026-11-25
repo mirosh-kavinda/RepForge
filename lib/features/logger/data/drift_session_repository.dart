@@ -497,8 +497,9 @@ class DriftSessionRepository implements SessionRepository {
 
   @override
   Future<List<({DateTime date, LoggedSet set})>> finishedSetsSince(
-    DateTime? from,
-  ) async {
+    DateTime? from, {
+    DateTime? before,
+  }) async {
     final q =
         _db.select(_db.sessionSets).join([
           innerJoin(
@@ -506,9 +507,13 @@ class DriftSessionRepository implements SessionRepository {
             _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
           ),
         ])..where(
-          from == null
-              ? _finished
-              : _finished & _db.workoutSessions.date.isBiggerOrEqualValue(from),
+          _finished &
+              (from == null
+                  ? const Constant(true)
+                  : _db.workoutSessions.date.isBiggerOrEqualValue(from)) &
+              (before == null
+                  ? const Constant(true)
+                  : _db.workoutSessions.date.isSmallerThanValue(before)),
         );
     return [
       for (final r in await q.get())

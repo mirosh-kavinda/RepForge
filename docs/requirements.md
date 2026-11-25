@@ -40,7 +40,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | BOD-02 | Progress photos with camera, ghost outline, compare | v1.1 | P4 | 20, 25 | Building |
 | PRG-01 | Progress dashboard: e1RM, best set, volume, body trends | MVP | P2 | 06 | Done |
 | PRG-02 | Adherence stats + cycle streak (rest never breaks it) | MVP | P2 | 01, 06 | Done |
-| PRG-03 | 7-day muscle heat map | v1.1 | P4 | 22 | — |
+| PRG-03 | 7-day muscle heat map | v1.1 | P4 | 06, 22 | Done |
 | GOL-01 | Personal goals with projected finish date | MVP | P2 | 07, 19 | Done |
 | GOL-02 | Goal check-ins and drift alerts | v1.1 | P4 | 07 | — |
 | NTF-01 | Local notifications (streak nudge, weekly report), centre, per-type toggles, quiet hours | MVP | P3 | 15, 21, 22 | Building |

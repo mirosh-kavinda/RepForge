@@ -130,6 +130,11 @@ Design choices:
   preview's own box, flipped on the front lens. Compare stats use the snapshot within 7 days.
   The plugin's temp copy of each shot is deleted after reading (leftovers swept per run and on
   sign-out); rows whose file is gone (database restored by the phone's backup) are hidden per run.
+- Sets per muscle (PRG-03): nothing stored. `muscle_rules.dart` counts finished sets (1 per
+  primary muscle, ½ per secondary) for a window of workout dates, rolls them into six groups
+  and picks the focus tip; `muscleSetsInProvider(from, to)` looks muscles up through the
+  combined catalog. One `MuscleSection` (bars, front/back `CustomPainter` figures, legend, one
+  screen-reader summary) serves the Progress card (last 7 days) and the weekly report.
 - Records and stats are derived on device; cached in Firestore only to speed up restore.
 - `scheduleDays`: one per (cycle, date), since a cycle switched to today has its own today;
   indexed by date so a month is one range query. Passed dates are written as missed / rest.

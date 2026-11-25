@@ -446,3 +446,84 @@ final class AdherenceProvider
 }
 
 String _$adherenceHash() => r'7324b5457cf97dc09e3bde8be64b16a0e86e9128';
+
+@ProviderFor(muscleSetsIn)
+final muscleSetsInProvider = MuscleSetsInFamily._();
+
+final class MuscleSetsInProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<Muscle, double>>,
+          Map<Muscle, double>,
+          FutureOr<Map<Muscle, double>>
+        >
+    with
+        $FutureModifier<Map<Muscle, double>>,
+        $FutureProvider<Map<Muscle, double>> {
+  MuscleSetsInProvider._({
+    required MuscleSetsInFamily super.from,
+    required (DateTime, DateTime) super.argument,
+  }) : super(
+         retry: null,
+         name: r'muscleSetsInProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$muscleSetsInHash();
+
+  @override
+  String toString() {
+    return r'muscleSetsInProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<Muscle, double>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<Muscle, double>> create(Ref ref) {
+    final argument = this.argument as (DateTime, DateTime);
+    return muscleSetsIn(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is MuscleSetsInProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$muscleSetsInHash() => r'8b5b70f7964150fbebf087d92895800ca860705d';
+
+final class MuscleSetsInFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<Map<Muscle, double>>,
+          (DateTime, DateTime)
+        > {
+  MuscleSetsInFamily._()
+    : super(
+        retry: null,
+        name: r'muscleSetsInProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  MuscleSetsInProvider call(DateTime from, DateTime to) =>
+      MuscleSetsInProvider._(argument: (from, to), from: this);
+
+  @override
+  String toString() => r'muscleSetsInProvider';
+}

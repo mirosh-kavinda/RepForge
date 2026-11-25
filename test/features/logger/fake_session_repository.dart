@@ -233,10 +233,12 @@ class FakeSessionRepository implements SessionRepository {
 
   @override
   Future<List<({DateTime date, LoggedSet set})>> finishedSetsSince(
-    DateTime? from,
-  ) async => [
+    DateTime? from, {
+    DateTime? before,
+  }) async => [
     for (final w in finishedList)
-      if (from == null || !w.date.isBefore(from))
+      if ((from == null || !w.date.isBefore(from)) &&
+          (before == null || w.date.isBefore(before)))
         for (final x in w.sets) (date: w.date, set: x),
   ];
 

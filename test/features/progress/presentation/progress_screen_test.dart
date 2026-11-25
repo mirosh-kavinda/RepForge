@@ -8,6 +8,8 @@ import 'package:repforge/core/metrics/units.dart';
 import 'package:repforge/features/body/domain/body_snapshot.dart';
 import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/logger/domain/workout_session.dart';
+import 'package:repforge/features/progress/domain/muscle_rules.dart';
+import 'package:repforge/features/progress/presentation/muscle_section.dart';
 import 'package:repforge/features/progress/presentation/progress_sections.dart';
 
 import '../../../helpers/app_overrides.dart';
@@ -311,6 +313,28 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('PRG-03 AC3 sets per muscle covers today and the 6 days '
+        'before', (tester) async {
+      // Only the squat (Nov 23) is inside Nov 18–24: 1 + ½ + ½ = 2 for legs.
+      await openProgress(tester, finished: history);
+      final legs = find.byKey(MuscleSection.barKey(MuscleGroup.legs));
+      await scrollTo(tester, legs);
+      expect(find.text('Sets per muscle · last 7 days'), findsOneWidget);
+      expect(tester.getSemantics(legs).label, 'Legs, 2 sets, under 10');
+      expect(
+        tester
+            .getSemantics(find.byKey(MuscleSection.barKey(MuscleGroup.chest)))
+            .label,
+        'Chest, 0 sets, under 10',
+      );
+    });
+
+    testWidgets('PRG-03 AC7 no sets in the 7 days', (tester) async {
+      await openProgress(tester, finished: [history.first]);
+      await scrollTo(tester, find.text('No sets in these 7 days'));
+      expect(find.text('No sets in these 7 days'), findsOneWidget);
     });
   });
 }

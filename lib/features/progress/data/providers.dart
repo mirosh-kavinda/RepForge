@@ -5,9 +5,11 @@ import '../../../core/metrics/adherence.dart' as m;
 import '../../../data/local/database_provider.dart';
 import '../../body/data/providers.dart';
 import '../../library/data/providers.dart';
+import '../../library/domain/exercise.dart';
 import '../../logger/data/providers.dart';
 import '../../schedule/data/providers.dart';
 import '../domain/adherence_rules.dart';
+import '../domain/muscle_rules.dart';
 import '../domain/progress_rules.dart';
 
 part 'providers.g.dart';
@@ -168,3 +170,27 @@ AsyncValue<AdherenceSummary> adherence(Ref ref) => ref
         today: ref.watch(todayProvider),
       ),
     );
+
+// PRG-03 AC1, AC3: sets per muscle for workouts dated in [from, to), the day
+// each was started for (as volume and the weekly report).
+@riverpod
+Future<Map<Muscle, double>> muscleSetsIn(
+  Ref ref,
+  DateTime from,
+  DateTime to,
+) async {
+  ref.watch(activeSessionProvider);
+  // Bounded in the query, so an old report week reads only that week (NFR-01).
+  final sets = await ref
+      .read(sessionRepositoryProvider)
+      .finishedSetsSince(from, before: to);
+  final ids = [for (final s in sets) s.set.exerciseId];
+  final catalog = await ref.watch(exerciseCatalogProvider.future);
+  final unique = ids.toSet().toList();
+  final found = await Future.wait(unique.map(catalog.byId));
+  return muscleSets(ids, {
+    for (final (i, id) in unique.indexed)
+      if (found[i] case final e?)
+        id: (primary: e.primaryMuscles, secondary: e.secondaryMuscles),
+  });
+}

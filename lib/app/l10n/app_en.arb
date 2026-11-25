@@ -4089,5 +4089,166 @@
   "existingPhotos": "Discarding also deletes progress photos on this phone.",
   "@existingPhotos": {
     "description": "Extra line in the guest-data dialog when progress photos exist."
+  },
+  "muscleGroupChest": "Chest",
+  "@muscleGroupChest": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupBack": "Back",
+  "@muscleGroupBack": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupShoulders": "Shoulders",
+  "@muscleGroupShoulders": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupArms": "Arms",
+  "@muscleGroupArms": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupLegs": "Legs",
+  "@muscleGroupLegs": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupCore": "Core",
+  "@muscleGroupCore": {
+    "description": "PRG-03 muscle group."
+  },
+  "musclesTitle7": "Sets per muscle · last 7 days",
+  "@musclesTitle7": {
+    "description": "Progress card title."
+  },
+  "musclesTitleWeek": "Sets per muscle",
+  "@musclesTitleWeek": {
+    "description": "Weekly report section title."
+  },
+  "musclesEmpty7": "No sets in these 7 days",
+  "@musclesEmpty7": {
+    "description": "Progress card empty state."
+  },
+  "musclesEmptyWeek": "No sets this week",
+  "@musclesEmptyWeek": {
+    "description": "Weekly report section empty state."
+  },
+  "musclesUnder": "under 10",
+  "@musclesUnder": {
+    "description": "Shown next to a group with fewer than 10 sets."
+  },
+  "musclesBar": "{group}, {sets, plural, =1{1 set} other{{sets} sets}}",
+  "@musclesBar": {
+    "description": "Screen-reader label for one group's bar.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesBarUnder": "{group}, {sets, plural, =1{1 set} other{{sets} sets}}, under 10",
+  "@musclesBarUnder": {
+    "description": "Screen-reader label for a group under 10 sets.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesTopFirst": "{group} {sets, plural, =1{1 set} other{{sets} sets}}",
+  "@musclesTopFirst": {
+    "description": "First item of the most-trained summary, e.g. Back 18 sets.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesTopNext": "{group} {sets}",
+  "@musclesTopNext": {
+    "description": "Next item of the most-trained summary, e.g. Chest 16.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesMostTrained": "Most trained: {list}.",
+  "@musclesMostTrained": {
+    "description": "Figure summary for screen readers.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesNotTrained": "Not trained: {list}.",
+  "@musclesNotTrained": {
+    "description": "Figure summary for screen readers.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesNoneTrained": "No muscles trained.",
+  "@musclesNoneTrained": {
+    "description": "Figure summary when nothing was trained."
+  },
+  "musclesFront": "Front",
+  "@musclesFront": {
+    "description": "Caption under the front body figure."
+  },
+  "musclesRear": "Back view",
+  "@musclesRear": {
+    "description": "Caption under the back body figure."
+  },
+  "musclesLegendNone": "None",
+  "@musclesLegendNone": {
+    "description": "Heat legend: no sets."
+  },
+  "musclesLegendLight": "Under 5",
+  "@musclesLegendLight": {
+    "description": "Heat legend."
+  },
+  "musclesLegendMedium": "5 to under 10",
+  "@musclesLegendMedium": {
+    "description": "Heat legend."
+  },
+  "musclesLegendFull": "10+",
+  "@musclesLegendFull": {
+    "description": "Heat legend."
+  },
+  "focusTitle": "Focus next week",
+  "@focusTitle": {
+    "description": "Weekly report tip title."
+  },
+  "focusUnder": "{group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
+  "@focusUnder": {
+    "description": "Weekly report tip.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "add": {
+        "type": "int"
+      }
+    }
+  },
+  "focusAllMet": "Every trained group got 10+ sets.",
+  "@focusAllMet": {
+    "description": "Weekly report tip when every trained group reached 10 sets."
   }
 }

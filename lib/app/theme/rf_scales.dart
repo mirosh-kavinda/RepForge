@@ -34,4 +34,6 @@ abstract final class RfSize {
   static const barChartHeight = 160.0;
   static const chartLineWidth = 3.0;
   static const chartBarWidth = 8.0;
+  // Muscle heat map figures (PRG-03).
+  static const bodyFigureMaxHeight = 170.0;
 }

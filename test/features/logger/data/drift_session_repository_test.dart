@@ -612,6 +612,20 @@ void main() {
       );
       expect(await r.finishedSetsSince(null), hasLength(14));
       expect(await r.exerciseLog('bench', limit: null), hasLength(7));
+      // PRG-03: bounded before a date (Nov 7, 8 in; 9 out); the live
+      // workout on the 20th never counts.
+      final week = await r.finishedSetsSince(
+        DateTime.utc(2026, 11, 7),
+        before: DateTime.utc(2026, 11, 9),
+      );
+      expect({for (final x in week) x.date.day}, {7, 8});
+      expect(
+        await r.finishedSetsSince(
+          DateTime.utc(2026, 11, 19),
+          before: DateTime.utc(2026, 11, 21),
+        ),
+        isEmpty,
+      );
     });
 
     test('a deleted workout is left out; a log since a date', () async {

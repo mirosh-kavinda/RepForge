@@ -10,6 +10,8 @@ import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/logger/domain/workout_session.dart';
 import 'package:repforge/features/notifications/data/providers.dart';
 import 'package:repforge/features/notifications/presentation/week_report_screen.dart';
+import 'package:repforge/features/progress/domain/muscle_rules.dart';
+import 'package:repforge/features/progress/presentation/muscle_section.dart';
 import 'package:repforge/features/progress/presentation/progress_screen.dart';
 import 'package:repforge/features/schedule/domain/cycle.dart';
 import 'package:repforge/features/schedule/domain/day_record.dart';
@@ -66,11 +68,33 @@ WorkoutSession session(int day, double kg, int reps, {bool pr = false}) =>
       ],
     );
 
+// PRG-03: n sets of a catalog exercise on a day.
+WorkoutSession lift(int day, String ex, int n) => WorkoutSession(
+  id: 'l$day$ex',
+  name: 'Lift',
+  exercises: const [],
+  date: d(day),
+  startedAt: d(day).add(const Duration(hours: 7)),
+  endedAt: d(day).add(const Duration(hours: 8)),
+  sets: [
+    for (var i = 0; i < n; i++)
+      LoggedSet(
+        id: 'l$day$ex$i',
+        rowId: ex,
+        exerciseId: ex,
+        setNo: i + 1,
+        kg: 60,
+        reps: 8,
+      ),
+  ],
+);
+
 Future<void> pumpApp(
   WidgetTester tester, {
   UnitSystem units = UnitSystem.metric,
   bool withData = true,
   double textScale = 1,
+  List<WorkoutSession> more = const [],
 }) async {
   tester.view
     ..devicePixelRatio = 1
@@ -98,6 +122,7 @@ Future<void> pumpApp(
       session(22, 100, 10, pr: true),
     ]);
   }
+  sessions.finishedList.addAll(more);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -250,6 +275,50 @@ void main() {
         tester.getSize(find.byKey(WeekReportScreen.previousKey)).height,
         greaterThanOrEqualTo(48),
       );
+    });
+  });
+
+  group('PRG-03 weekly report muscles', () {
+    // Last week: bench 8 sets → chest 8; squat 12 → legs 12 + 6 + 6 = 24.
+    final lastWeek = [
+      lift(18, 'Bench_Press', 8),
+      lift(18, 'Barbell_Squat', 12),
+    ];
+
+    Future<void> scrollTo(WidgetTester tester, Finder f) => tester
+        .scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).last);
+
+    testWidgets('AC3 AC6 sets per muscle for the week and the focus tip', (
+      tester,
+    ) async {
+      await pumpApp(tester, more: lastWeek);
+      await openFromProgress(tester);
+      await previous(tester);
+      final tip = find.byKey(MuscleSection.tipKey);
+      await scrollTo(tester, tip);
+      expect(find.text('Sets per muscle'), findsOneWidget);
+      expect(
+        tester
+            .getSemantics(find.byKey(MuscleSection.barKey(MuscleGroup.legs)))
+            .label,
+        'Legs, 24 sets',
+      );
+      expect(
+        find.textContaining(
+          'Chest got 8 sets, under 10. Add 2 sets next week.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('AC7 a week with no sets: empty text and no tip', (
+      tester,
+    ) async {
+      await pumpApp(tester, more: lastWeek);
+      await openFromProgress(tester);
+      await scrollTo(tester, find.text('No sets this week'));
+      expect(find.text('No sets this week'), findsOneWidget);
+      expect(find.byKey(MuscleSection.tipKey), findsNothing);
     });
   });
 }
