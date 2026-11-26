@@ -11,6 +11,7 @@ import '../features/body/presentation/body_history_screen.dart';
 import '../features/body/presentation/photo_capture_screen.dart';
 import '../features/body/presentation/photo_view_screen.dart';
 import '../features/body/presentation/photos_screen.dart';
+import '../features/goals/presentation/goal_check_ins_screen.dart';
 import '../features/goals/presentation/goal_form_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -70,7 +71,10 @@ abstract final class Routes {
   static String bodySnapshot(String id) => '/progress/body/$id';
   static const goals = '/progress/goals';
   static const goalNew = '/progress/goals/new';
-  static String goalEdit(String id) => '/progress/goals/$id/edit';
+  // GOL-02 AC5: [focus] is 'deadline' or 'target'.
+  static String goalEdit(String id, {String? focus}) =>
+      '/progress/goals/$id/edit${focus == null ? '' : '?focus=$focus'}';
+  static String goalCheckIns(String id) => '/progress/goals/$id/check-ins';
   static const photos = '/progress/photos';
   static String photo(String id) => '/progress/photos/$id';
   // Full screen, outside the tab shell.
@@ -335,8 +339,16 @@ GoRouter router(Ref ref) {
                       ),
                       GoRoute(
                         path: ':id/edit',
+                        builder: (context, state) => GoalFormScreen(
+                          id: state.pathParameters['id'],
+                          focus: GoalFormFocus.values
+                              .asNameMap()[state.uri.queryParameters['focus']],
+                        ),
+                      ),
+                      GoRoute(
+                        path: ':id/check-ins',
                         builder: (context, state) =>
-                            GoalFormScreen(id: state.pathParameters['id']),
+                            GoalCheckInsScreen(id: state.pathParameters['id']!),
                       ),
                     ],
                   ),

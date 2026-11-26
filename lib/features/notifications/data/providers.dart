@@ -9,6 +9,8 @@ import '../../../core/clock.dart';
 import '../../../data/local/database_provider.dart';
 import '../../auth/data/providers.dart';
 import '../../body/data/providers.dart';
+import '../../goals/data/providers.dart';
+import '../../goals/domain/goal.dart';
 import '../../logger/data/providers.dart';
 import '../../progress/data/providers.dart';
 import '../../progress/domain/progress_rules.dart';
@@ -95,7 +97,7 @@ Future<WeekReport> weekSummary(Ref ref, DateTime weekOf) async {
 @Riverpod(keepAlive: true)
 Notifier notifier(Ref ref) => LocalNotifier();
 
-// NTF-01 AC1, AC2, AC4–AC6, AC9 and SET-01 AC8: keeps what is scheduled,
+// NTF-01 AC1, AC2, AC4–AC6, AC9, SET-01 AC8 and GOL-02 AC6: keeps what is scheduled,
 // and the centre's log, in step with the plan, the day records, workouts,
 // settings and the clock. Re-runs on any change; replacing is idempotent.
 @riverpod
@@ -124,6 +126,23 @@ Future<void> notificationScheduler(Ref ref) async {
     final weekly = prefs.weeklyOn
         ? await ref.watch(weekSummaryProvider(reportedWeek(now)).future)
         : null;
+    final goalAlerts = prefs.goalOn
+        ? [
+            for (final (g, c) in await ref.watch(
+              goalsNewlyDriftingProvider.future,
+            ))
+              GoalAlert(
+                goalId: g.id,
+                week: c.week,
+                checkedAt: c.createdAt,
+                lift: g.type == GoalType.strength
+                    ? await ref.watch(
+                        goalLiftNameProvider(g.exerciseId!).future,
+                      )
+                    : null,
+              ),
+          ]
+        : const <GoalAlert>[];
     // A newer run has started: its plan is the one that counts.
     if (!ref.mounted) return;
     final planned = planNotifications(
@@ -143,6 +162,12 @@ Future<void> notificationScheduler(Ref ref) async {
       workoutNames: {for (final w in templates) w.id: w.name},
       weekly: weekly,
       texts: L10nNotificationTexts(lookupAppLocalizations(appLocales.first)),
+      goalAlerts: goalAlerts,
+      shown: goalAlerts.isEmpty
+          ? const {}
+          : await ref
+                .read(notificationLogProvider)
+                .shownKeys(NotificationType.goal, now),
     );
     await ref.read(notifierProvider).replaceAll(planned);
     await ref.read(notificationLogProvider).sync(planned, now);

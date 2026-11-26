@@ -439,11 +439,34 @@ void main() {
               .map((r) => r.read<String>('name'));
       expect(indexes, contains('progress_photos_pose_date'));
     });
+
+    test('v18 -> v19 adds goal_check_ins and its index', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v18 = AppDatabase(NativeDatabase(file));
+      await v18.customStatement('DROP TABLE goal_check_ins');
+      await v18.customStatement('PRAGMA user_version = 18');
+      await v18.close();
+
+      final v19 = AppDatabase(NativeDatabase(file));
+      addTearDown(v19.close);
+      expect(await v19.select(v19.goalCheckIns).get(), isEmpty);
+      final indexes =
+          (await v19
+                  .customSelect(
+                    "SELECT name FROM sqlite_master WHERE type = 'index'",
+                  )
+                  .get())
+              .map((r) => r.read<String>('name'));
+      expect(indexes, contains('goal_check_ins_goal'));
+    });
   });
 
   group('FND-03 AppDatabase', () {
     test('schema v1 creates catalog, muscles, FTS, meta and outbox', () async {
-      expect(db.schemaVersion, 18);
+      expect(db.schemaVersion, 19);
       final names =
           (await db
                   .customSelect(

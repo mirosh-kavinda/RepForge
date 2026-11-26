@@ -149,6 +149,7 @@ class _EntryTile extends StatelessWidget {
         NotificationType.reminder => Icons.fitness_center,
         NotificationType.streak => Icons.local_fire_department_outlined,
         NotificationType.weekly => Icons.insights_outlined,
+        NotificationType.goal => Icons.flag_outlined,
       }, color: c.textPrimary),
       title: Text(
         entry.title,

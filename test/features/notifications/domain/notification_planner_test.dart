@@ -27,6 +27,10 @@ class Texts implements NotificationTexts {
   String weeklyTitle() => 'Your week';
   @override
   String weeklyBody(int done, int planned, int prs) => '$done/$planned, $prs';
+  @override
+  String goalTitle(String? lift) => 'Your ${lift ?? 'body-weight'} goal';
+  @override
+  String goalBody() => 'adjust';
 }
 
 DatedStatus st(int day, m.DayStatus s) =>
@@ -63,6 +67,8 @@ List<PlannedNotification> plan({
   List<ReminderDay>? training,
   List<DatedStatus>? statuses,
   WeekReport? weekly,
+  List<GoalAlert> goals = const [],
+  Set<String> shown = const {},
 }) => planNotifications(
   now: at ?? now,
   today: today,
@@ -73,6 +79,8 @@ List<PlannedNotification> plan({
   workoutNames: const {'push': 'Push', 'pull': 'Pull'},
   weekly: weekly,
   texts: Texts(),
+  goalAlerts: goals,
+  shown: shown,
 );
 
 String show(PlannedNotification p) =>
@@ -249,7 +257,90 @@ void main() {
 
     test('targets match the router', () {
       expect(homeTarget, Routes.home);
+      expect(goalsTarget, Routes.goals);
       expect(reportTarget(d(16)), Routes.report(d(18)));
+    });
+  });
+
+  group('GOL-02 goal alerts', () {
+    GoalAlert alert(String id, DateTime at, {String? lift}) =>
+        GoalAlert(goalId: id, week: d(16), checkedAt: at, lift: lift);
+
+    List<PlannedNotification> goals(List<PlannedNotification> all) => [
+      for (final p in all)
+        if (p.type == NotificationType.goal) p,
+    ];
+
+    test('AC6 one per drifting goal, just after the check-in, opens Goals', () {
+      final out = goals(
+        plan(
+          goals: [
+            alert('a', now, lift: 'Bench Press'),
+            alert('b', now),
+          ],
+        ),
+      );
+      expect(
+        [for (final p in out) p.title],
+        ['Your Bench Press goal', 'Your body-weight goal'],
+      );
+      expect(out.first.at, now.add(goalAlertDelay));
+      expect(out.first.target, goalsTarget);
+      expect(out.first.body, 'adjust');
+      // One per goal per week, even with several on one day.
+      expect(
+        {for (final p in out) p.key},
+        {'goal:a:2026-11-16', 'goal:b:2026-11-16'},
+      );
+    });
+
+    test('AC6 quiet hours delay it; outside the daily nudge cap', () {
+      final late = DateTime(2026, 11, 23, 23);
+      final out = goals(plan(at: late, goals: [alert('a', late)]));
+      expect(out.single.at, DateTime(2026, 11, 24, 6));
+    });
+
+    test('AC6 planned late: still sent, just after now', () {
+      final later = now.add(const Duration(minutes: 5));
+      final out = goals(plan(at: later, goals: [alert('a', now)]));
+      expect(out.single.at, later.add(goalAlertDelay));
+    });
+
+    test('AC6 once shown it is not planned again', () {
+      final out = goals(
+        plan(
+          at: now.add(const Duration(hours: 2)),
+          goals: [alert('a', now), alert('b', now)],
+          shown: {'goal:a:2026-11-16'},
+        ),
+      );
+      expect([for (final p in out) p.subject], ['b']);
+    });
+
+    test('AC6 not counted in the daily cap of two nudges', () {
+      final out = plan(
+        reminder: const ReminderPref(on: true, minutes: 18 * 60),
+        goals: [alert('a', now)],
+      );
+      final today = [
+        for (final p in out)
+          if (p.at.day == 24) p.type,
+      ];
+      expect(today, [
+        NotificationType.goal,
+        NotificationType.reminder,
+        NotificationType.streak,
+      ]);
+    });
+
+    test('AC7 goal alerts off: none', () {
+      final out = goals(
+        plan(
+          prefs: const NotificationPrefs(goalOn: false),
+          goals: [alert('a', now)],
+        ),
+      );
+      expect(out, isEmpty);
     });
   });
 }

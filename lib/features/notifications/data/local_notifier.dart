@@ -10,6 +10,8 @@ import '../domain/notifier.dart';
 const _reminderIds = 4000;
 const _streakId = 4100;
 const _weeklyId = 4200;
+const _goalIds = 4300;
+const _goalWindow = 100;
 
 class LocalNotifier implements Notifier {
   LocalNotifier([LocalNotifications? notifications])
@@ -34,6 +36,11 @@ class LocalNotifier implements Notifier {
         'weekly_report',
         'Weekly report',
         'Monday summary of your week.',
+      ),
+      NotificationType.goal => (
+        'goal_alert',
+        'Goal alerts',
+        'When a goal starts drifting from its date.',
       ),
     };
     return NotificationDetails(
@@ -73,18 +80,22 @@ class LocalNotifier implements Notifier {
       for (var i = 0; i < reminderWindow; i++) _reminderIds + i,
       _streakId,
       _weeklyId,
+      for (var i = 0; i < _goalWindow; i++) _goalIds + i,
     ]) {
       await _n.plugin.cancel(id: id);
     }
     var reminders = 0;
+    var goals = 0;
     for (final p in planned) {
       if (p.type == NotificationType.reminder && reminders == reminderWindow) {
         continue;
       }
+      if (p.type == NotificationType.goal && goals == _goalWindow) continue;
       final id = switch (p.type) {
         NotificationType.reminder => _reminderIds + reminders++,
         NotificationType.streak => _streakId,
         NotificationType.weekly => _weeklyId,
+        NotificationType.goal => _goalIds + goals++,
       };
       // A UTC instant, as the rest timer: no time zone database needed. A
       // clock change before it fires is fixed by the next re-plan (AC9).

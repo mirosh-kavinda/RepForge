@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/data/local/app_database.dart';
+import 'package:repforge/data/sync/restore.dart';
 import 'package:repforge/data/sync/sync_codecs.dart';
 
 final t0 = DateTime.utc(2026, 11, 20, 9);
@@ -123,6 +124,20 @@ Future<void> seed(AppDatabase db) async {
           updatedAt: t0,
         ),
       );
+  await db
+      .into(db.goalCheckIns)
+      .insert(
+        GoalCheckInsCompanion.insert(
+          id: const Value('k'),
+          goalId: 'g',
+          week: DateTime.utc(2026, 11, 9),
+          value: const Value(62.5),
+          projectedOn: Value(DateTime.utc(2027, 1, 4)),
+          pace: const Value('onPace'),
+          createdAt: t0,
+          updatedAt: t0,
+        ),
+      );
 }
 
 const ids = {
@@ -134,6 +149,7 @@ const ids = {
   'session': 's',
   'customExercise': 'x',
   'goal': 'g',
+  'goalCheckIn': 'k',
 };
 
 void main() {
@@ -194,6 +210,12 @@ void main() {
       final row = await codec.readLocal(a, 'p');
       expect(row!['units'], 'imperial');
       expect(row['heightCm'], 168);
+    });
+
+    test('GOL-02 AC10 check-ins come back on a restore', () {
+      final collections = {for (final c in syncCodecs(a).values) c.collection};
+      expect(collections, contains('goalCheckIns'));
+      expect(allCollections, contains('goalCheckIns'));
     });
 
     test('a row that is gone has no document', () async {

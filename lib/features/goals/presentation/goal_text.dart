@@ -4,6 +4,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../core/metrics/projection.dart';
 import '../../../core/metrics/units.dart';
 import '../../progress/presentation/progress_charts.dart';
+import '../domain/check_in_rules.dart';
 import '../domain/goal.dart';
 import '../domain/goal_rules.dart';
 
@@ -56,3 +57,17 @@ String? targetProblemText(AppLocalizations l10n, TargetProblem? p) =>
       TargetProblem.mustBeAbove => l10n.goalTargetAbove,
       TargetProblem.mustBeBelow => l10n.goalTargetBelow,
     };
+
+// GOL-02 AC4: the drift reason in words.
+String driftText(AppLocalizations l10n, Drift d) => switch (d) {
+  DriftLater(:final weeks) => l10n.goalDriftLater(weeks),
+  FellBehind() => l10n.goalDriftBehind,
+};
+
+// GOL-02 AC3: compared at display precision, so a change too small to show
+// reads as none.
+String changeText(AppLocalizations l10n, double kg, UnitSystem u) {
+  final shown = goalValue(l10n, kg.abs(), u);
+  if (shown == goalValue(l10n, 0, u)) return l10n.goalNoChange;
+  return kg > 0 ? l10n.goalChangeUp(shown) : l10n.goalChangeDown(shown);
+}

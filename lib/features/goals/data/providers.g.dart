@@ -431,3 +431,328 @@ final class GoalLiftNameFamily extends $Family
   @override
   String toString() => r'goalLiftNameProvider';
 }
+
+@ProviderFor(goalCheckInRepository)
+final goalCheckInRepositoryProvider = GoalCheckInRepositoryProvider._();
+
+final class GoalCheckInRepositoryProvider
+    extends
+        $FunctionalProvider<
+          GoalCheckInRepository,
+          GoalCheckInRepository,
+          GoalCheckInRepository
+        >
+    with $Provider<GoalCheckInRepository> {
+  GoalCheckInRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'goalCheckInRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalCheckInRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<GoalCheckInRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GoalCheckInRepository create(Ref ref) {
+    return goalCheckInRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GoalCheckInRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GoalCheckInRepository>(value),
+    );
+  }
+}
+
+String _$goalCheckInRepositoryHash() =>
+    r'e3ab41d250f2ab6de2de9e20dd95a67fa5dab691';
+
+@ProviderFor(goalCheckIns)
+final goalCheckInsProvider = GoalCheckInsProvider._();
+
+final class GoalCheckInsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, List<GoalCheckIn>>>,
+          Map<String, List<GoalCheckIn>>,
+          Stream<Map<String, List<GoalCheckIn>>>
+        >
+    with
+        $FutureModifier<Map<String, List<GoalCheckIn>>>,
+        $StreamProvider<Map<String, List<GoalCheckIn>>> {
+  GoalCheckInsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'goalCheckInsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalCheckInsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Map<String, List<GoalCheckIn>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Map<String, List<GoalCheckIn>>> create(Ref ref) {
+    return goalCheckIns(ref);
+  }
+}
+
+String _$goalCheckInsHash() => r'7f00281993d9d8bd76ac43a0da48c914310d2723';
+
+@ProviderFor(goalCheckInsOf)
+final goalCheckInsOfProvider = GoalCheckInsOfFamily._();
+
+final class GoalCheckInsOfProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<GoalCheckIn>>,
+          List<GoalCheckIn>,
+          Stream<List<GoalCheckIn>>
+        >
+    with
+        $FutureModifier<List<GoalCheckIn>>,
+        $StreamProvider<List<GoalCheckIn>> {
+  GoalCheckInsOfProvider._({
+    required GoalCheckInsOfFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'goalCheckInsOfProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalCheckInsOfHash();
+
+  @override
+  String toString() {
+    return r'goalCheckInsOfProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<GoalCheckIn>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<GoalCheckIn>> create(Ref ref) {
+    final argument = this.argument as String;
+    return goalCheckInsOf(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is GoalCheckInsOfProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$goalCheckInsOfHash() => r'4ac87a5e81942916c2359a979e0351ea944c3633';
+
+final class GoalCheckInsOfFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<GoalCheckIn>>, String> {
+  GoalCheckInsOfFamily._()
+    : super(
+        retry: null,
+        name: r'goalCheckInsOfProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  GoalCheckInsOfProvider call(String goalId) =>
+      GoalCheckInsOfProvider._(argument: goalId, from: this);
+
+  @override
+  String toString() => r'goalCheckInsOfProvider';
+}
+
+@ProviderFor(goalDriftOf)
+final goalDriftOfProvider = GoalDriftOfFamily._();
+
+final class GoalDriftOfProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Drift?>,
+          AsyncValue<Drift?>,
+          AsyncValue<Drift?>
+        >
+    with $Provider<AsyncValue<Drift?>> {
+  GoalDriftOfProvider._({
+    required GoalDriftOfFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'goalDriftOfProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalDriftOfHash();
+
+  @override
+  String toString() {
+    return r'goalDriftOfProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<Drift?>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<Drift?> create(Ref ref) {
+    final argument = this.argument as String;
+    return goalDriftOf(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<Drift?> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<Drift?>>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is GoalDriftOfProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$goalDriftOfHash() => r'c780b0609bd7404512ef09c2727b62bfbf712b5e';
+
+final class GoalDriftOfFamily extends $Family
+    with $FunctionalFamilyOverride<AsyncValue<Drift?>, String> {
+  GoalDriftOfFamily._()
+    : super(
+        retry: null,
+        name: r'goalDriftOfProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  GoalDriftOfProvider call(String goalId) =>
+      GoalDriftOfProvider._(argument: goalId, from: this);
+
+  @override
+  String toString() => r'goalDriftOfProvider';
+}
+
+@ProviderFor(goalCheckInRecorder)
+final goalCheckInRecorderProvider = GoalCheckInRecorderProvider._();
+
+final class GoalCheckInRecorderProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
+  GoalCheckInRecorderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'goalCheckInRecorderProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalCheckInRecorderHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<void> create(Ref ref) {
+    return goalCheckInRecorder(ref);
+  }
+}
+
+String _$goalCheckInRecorderHash() =>
+    r'0c340c9dba912b67252208adb51f4a0b325248b1';
+
+@ProviderFor(goalsNewlyDrifting)
+final goalsNewlyDriftingProvider = GoalsNewlyDriftingProvider._();
+
+final class GoalsNewlyDriftingProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<(Goal, GoalCheckIn)>>,
+          List<(Goal, GoalCheckIn)>,
+          FutureOr<List<(Goal, GoalCheckIn)>>
+        >
+    with
+        $FutureModifier<List<(Goal, GoalCheckIn)>>,
+        $FutureProvider<List<(Goal, GoalCheckIn)>> {
+  GoalsNewlyDriftingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'goalsNewlyDriftingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$goalsNewlyDriftingHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<(Goal, GoalCheckIn)>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<(Goal, GoalCheckIn)>> create(Ref ref) {
+    return goalsNewlyDrifting(ref);
+  }
+}
+
+String _$goalsNewlyDriftingHash() =>
+    r'382f0c4b4b022b69abbd6db824e4b80fdf4af802';

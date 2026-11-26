@@ -17,7 +17,12 @@ const essentialCollections = [
   'goals',
   'customExercises',
 ];
-const historyCollections = ['scheduleDays', 'sessions', 'bodySnapshots'];
+const historyCollections = [
+  'scheduleDays',
+  'sessions',
+  'bodySnapshots',
+  'goalCheckIns',
+];
 const allCollections = [...essentialCollections, ...historyCollections];
 
 // Per account, in app_meta (cleared with it on sign-out).

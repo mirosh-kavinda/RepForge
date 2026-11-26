@@ -80,6 +80,18 @@ class DriftNotificationLog implements NotificationLog {
         .write(NotificationEntriesCompanion(readAt: Value(at)));
   }
 
+  @override
+  Future<Set<String>> shownKeys(NotificationType type, DateTime now) async => {
+    for (final r
+        in await (_db.select(_t)..where(
+              (e) =>
+                  e.type.equals(type.name) &
+                  e.at.isSmallerOrEqualValue(now.toUtc()),
+            ))
+            .get())
+      r.key,
+  };
+
   static CentreEntry? _entry(NotificationEntryRow r) {
     final type = NotificationType.values.asNameMap()[r.type];
     if (type == null) return null;

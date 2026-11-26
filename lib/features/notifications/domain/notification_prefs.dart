@@ -5,6 +5,7 @@ class NotificationPrefs {
     this.streakMinutes = 19 * 60,
     this.weeklyOn = true,
     this.restOn = true,
+    this.goalOn = true,
     this.quietOn = true,
     this.quietStart = 22 * 60,
     this.quietEnd = 6 * 60,
@@ -14,6 +15,8 @@ class NotificationPrefs {
   final int streakMinutes;
   final bool weeklyOn;
   final bool restOn;
+  // GOL-02 AC7.
+  final bool goalOn;
   final bool quietOn;
   final int quietStart;
   final int quietEnd;
@@ -23,6 +26,7 @@ class NotificationPrefs {
     int? streakMinutes,
     bool? weeklyOn,
     bool? restOn,
+    bool? goalOn,
     bool? quietOn,
     int? quietStart,
     int? quietEnd,
@@ -31,6 +35,7 @@ class NotificationPrefs {
     streakMinutes: streakMinutes ?? this.streakMinutes,
     weeklyOn: weeklyOn ?? this.weeklyOn,
     restOn: restOn ?? this.restOn,
+    goalOn: goalOn ?? this.goalOn,
     quietOn: quietOn ?? this.quietOn,
     quietStart: quietStart ?? this.quietStart,
     quietEnd: quietEnd ?? this.quietEnd,
@@ -43,6 +48,7 @@ class NotificationPrefs {
       other.streakMinutes == streakMinutes &&
       other.weeklyOn == weeklyOn &&
       other.restOn == restOn &&
+      other.goalOn == goalOn &&
       other.quietOn == quietOn &&
       other.quietStart == quietStart &&
       other.quietEnd == quietEnd;
@@ -53,6 +59,7 @@ class NotificationPrefs {
     streakMinutes,
     weeklyOn,
     restOn,
+    goalOn,
     quietOn,
     quietStart,
     quietEnd,

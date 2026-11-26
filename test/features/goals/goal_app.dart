@@ -6,6 +6,7 @@ import 'package:repforge/core/clock.dart';
 import 'package:repforge/core/metrics/units.dart';
 import 'package:repforge/features/body/domain/body_snapshot.dart';
 import 'package:repforge/features/goals/domain/goal.dart';
+import 'package:repforge/features/goals/domain/goal_check_in.dart';
 import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/logger/domain/workout_session.dart';
 import 'package:repforge/features/progress/presentation/progress_screen.dart';
@@ -14,6 +15,7 @@ import '../../helpers/app_overrides.dart';
 import '../body/fake_body_repository.dart';
 import '../library/library_fakes.dart';
 import '../logger/fake_session_repository.dart';
+import 'fake_goal_check_in_repository.dart';
 import 'fake_goal_repository.dart';
 
 DateTime d(int day, [int month = 11, int year = 2026]) =>
@@ -66,10 +68,12 @@ Goal weightGoal(
 );
 
 late FakeGoalRepository goals;
+late FakeGoalCheckInRepository checkIns;
 
 Future<void> pumpApp(
   WidgetTester tester, {
   List<Goal> initial = const [],
+  List<GoalCheckIn> initialCheckIns = const [],
   List<WorkoutSession> finished = const [],
   List<BodySnapshot> body = const [],
   UnitSystem units = UnitSystem.metric,
@@ -80,11 +84,13 @@ Future<void> pumpApp(
     ..physicalSize = const Size(390, 844);
   addTearDown(tester.view.reset);
   goals = FakeGoalRepository(initial);
+  checkIns = FakeGoalCheckInRepository(initialCheckIns);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         ...signedInOverrides(
           goals: goals,
+          checkIns: checkIns,
           sessions: FakeSessionRepository()..finishedList.addAll(finished),
           body: FakeBodyRepository(snapshots: body),
           units: units,

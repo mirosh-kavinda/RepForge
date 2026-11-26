@@ -275,6 +275,12 @@ Map<String, SyncCodec> syncCodecs(AppDatabase db) => {
       table: db.goals,
       fromJson: GoalRow.fromJson,
     ),
+    SyncCodec<$GoalCheckInsTable, GoalCheckInRow>(
+      entity: 'goalCheckIn',
+      collection: 'goalCheckIns',
+      table: db.goalCheckIns,
+      fromJson: GoalCheckInRow.fromJson,
+    ),
   ])
     c.entity: c,
 };

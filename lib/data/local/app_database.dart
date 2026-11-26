@@ -21,6 +21,19 @@ class Goals extends Table with SyncedTable {
   DateTimeColumn get achievedAt => dateTime().nullable()();
 }
 
+// GOL-02: one per goal per local week, frozen at the end of its Sunday. week
+// is UTC midnight of the week's Monday; reason is set when there is no date.
+@DataClassName('GoalCheckInRow')
+class GoalCheckIns extends Table with SyncedTable {
+  TextColumn get goalId => text()();
+  DateTimeColumn get week => dateTime()();
+  RealColumn get value => real().nullable()();
+  DateTimeColumn get projectedOn => dateTime().nullable()();
+  TextColumn get reason => text().nullable()();
+  TextColumn get pace => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
 // EXL-03: the user's own exercises. Muscles are JSON lists of keys.
 @DataClassName('CustomExerciseRow')
 class CustomExercises extends Table with SyncedTable {
@@ -230,6 +243,7 @@ const photosLastPoseKey = 'photos.lastPose';
     SessionSets,
     CustomExercises,
     Goals,
+    GoalCheckIns,
     NotificationEntries,
     ProgressPhotos,
   ],
@@ -238,13 +252,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 18;
+  int get schemaVersion => 19;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
       await _photoIndex();
+      await _checkInIndex();
       await customStatement(
         'CREATE VIRTUAL TABLE exercise_fts USING fts5(name, '
         "content='catalog_exercises', content_rowid='rowid', "
@@ -326,6 +341,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(progressPhotos);
         await _photoIndex();
       }
+      if (from < 19) {
+        await m.createTable(goalCheckIns);
+        await _checkInIndex();
+      }
       if (from < 12) {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS workout_sessions_template_ended '
@@ -338,6 +357,11 @@ class AppDatabase extends _$AppDatabase {
   Future<void> _photoIndex() => customStatement(
     'CREATE INDEX IF NOT EXISTS progress_photos_pose_date '
     'ON progress_photos (pose, date)',
+  );
+
+  Future<void> _checkInIndex() => customStatement(
+    'CREATE INDEX IF NOT EXISTS goal_check_ins_goal '
+    'ON goal_check_ins (goal_id, week)',
   );
 
   Future<bool> _has(String table, String column) async => (await customSelect(

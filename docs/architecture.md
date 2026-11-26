@@ -79,6 +79,7 @@ Same entities locally (Drift) and in Firestore under `users/{uid}`. Every record
 | BodySnapshot | users/{uid}/bodySnapshots/{id} | date, weightKg, waistCm, neckCm, hipCm, bodyFatPct, bmi, lbmKg, ffmi, bmr, tdee |
 | PersonalRecord | users/{uid}/records/{exId} | bestE1rm, bestSet{kg, reps}, bestVolume, achievedAt |
 | Goal | users/{uid}/goals/{id} | type (strength / bodyWeight), exerciseId?, startValue, targetValue (kg), deadline?, pinned, createdAt, achievedAt? |
+| GoalCheckIn | users/{uid}/goalCheckIns/{id} | goalId, week (Monday), value?, projectedOn?, reason?, pace?, createdAt |
 | NotificationPrefs | phone only (`app_meta` `notif.*`, NTF-01) | per-type on/off, streak nudge time, quiet hours; not synced |
 | ProgressPhoto | phone only (`progress_photos` + files, BOD-02); not synced | date, takenAt, pose, fileName, thumbName |
 
@@ -103,6 +104,15 @@ Design choices:
   and pace are worked out on read (`goal_rules.dart`, with `bestE1rm` and `projectGoal`). A
   settler provider (listened on Home and Goals) writes `achievedAt` once data reaches the
   target; pinning clears the other pins in one transaction.
+- Goal check-ins (GOL-02): `goal_check_ins` (synced, create only) holds one row per goal per
+  local week, written by `goalCheckInRecorder` (listened in `main.dart`) on the first run on
+  or after a Monday. Each freezes `goalStatus` as of that Sunday; missed weeks are never
+  filled in. A week already recorded is skipped; a duplicate from another phone collapses to
+  the earliest on read. Drift is worked out on read from the two latest (`check_in_rules`).
+  A goal that became drifting gets one `goal` notification through the NTF-01 planner (key
+  `goal:<goalId>:<week>`, ids 4300+), planned a minute after the check-in (or after now)
+  until the log shows it; `notif.goal.on` turns it off. No check-ins while a restore is offered
+  or running.
 - Adherence (PRG-02): `adherence_rules.dart` reads every cycle's day records (no new table):
   one status per date up to today (the active cycle's wins on a shared date), today from its
   record or else its row (training = pending, rest = rest). Dates with no record are absent, so

@@ -26,4 +26,12 @@ class L10nNotificationTexts implements NotificationTexts {
   @override
   String weeklyBody(int done, int planned, int prs) =>
       _l10n.notifWeeklyBody(done, planned, prs);
+
+  @override
+  String goalTitle(String? lift) => lift == null
+      ? _l10n.notifGoalWeightTitle
+      : _l10n.notifGoalLiftTitle(lift);
+
+  @override
+  String goalBody() => _l10n.notifGoalBody;
 }

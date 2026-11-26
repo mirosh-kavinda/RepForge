@@ -69,8 +69,8 @@ void main() {
     testWidgets('AC6 the Settings row counts what is on', (tester) async {
       await pumpProfile(tester, cycles: [cycle]);
       await scrollTo(tester, find.byKey(ProfileScreen.notificationsKey));
-      // Defaults: streak, weekly, rest on; the reminder off.
-      expect(find.text('3 of 4 on'), findsOneWidget);
+      // Defaults: streak, weekly, rest, goal alerts on; the reminder off.
+      expect(find.text('4 of 5 on'), findsOneWidget);
     });
 
     testWidgets('AC6 each type turns off and is saved', (tester) async {
@@ -78,6 +78,7 @@ void main() {
       await tapKey(tester, S.streakKey);
       await tapKey(tester, S.weeklyKey);
       await tapKey(tester, S.restKey);
+      await tapKey(tester, S.goalKey);
       await tapKey(tester, S.quietKey);
       expect(
         notificationPrefs.prefs,
@@ -85,13 +86,32 @@ void main() {
           streakOn: false,
           weeklyOn: false,
           restOn: false,
+          goalOn: false,
           quietOn: false,
         ),
       );
       await tester.pageBack();
       await tester.pumpAndSettle();
       await scrollTo(tester, find.byKey(ProfileScreen.notificationsKey));
-      expect(find.text('0 of 4 on'), findsOneWidget);
+      expect(find.text('0 of 5 on'), findsOneWidget);
+    });
+
+    testWidgets('GOL-02 AC7 Goal alerts: on by default, with its hint', (
+      tester,
+    ) async {
+      await openNotifications(tester);
+      await scrollTo(tester, find.byKey(S.goalKey));
+      expect(find.text('Goal alerts'), findsOneWidget);
+      expect(find.text('Tell me when a goal drifts'), findsOneWidget);
+      expect(
+        find.text(
+          'After the weekly check-in. Check-ins and badges continue either way.',
+        ),
+        findsOneWidget,
+      );
+      expect(notificationPrefs.prefs.goalOn, isTrue);
+      await tapKey(tester, S.goalKey);
+      expect(notificationPrefs.prefs.goalOn, isFalse);
     });
 
     testWidgets('AC6 streak nudge time and quiet hours are set', (
@@ -138,6 +158,7 @@ void main() {
             streakOn: false,
             weeklyOn: false,
             restOn: false,
+            goalOn: false,
           ),
         ),
       );

@@ -21,6 +21,7 @@ import '../features/auth/fake_auth_repository.dart';
 import '../features/body/fake_body_repository.dart';
 import '../features/body/fakes/fake_photo_camera.dart';
 import '../features/body/fakes/fake_photo_repository.dart';
+import '../features/goals/fake_goal_check_in_repository.dart';
 import '../features/goals/fake_goal_repository.dart';
 import '../features/library/fake_custom_exercise_repository.dart';
 import '../features/logger/fake_rest_alarm.dart';
@@ -51,12 +52,14 @@ List<Override> signedInOverrides({
   FakePhotoCamera? camera,
   FakeProgressPrefs? prefs,
   FakeGoalRepository? goals,
+  FakeGoalCheckInRepository? checkIns,
   FakeSettingsRepository? settings,
   FakeNotifier? reminder,
   FakeNotificationPrefs? notificationPrefs,
   FakeNotificationLog? notificationLog,
   SyncStatus? sync,
   RestoreProgress? restoring,
+  RestoreState? restore,
   BackupSummary? backup,
   UnitSystem units = UnitSystem.metric,
 }) => [
@@ -96,6 +99,9 @@ List<Override> signedInOverrides({
   ),
   progressPrefsProvider.overrideWithValue(prefs ?? FakeProgressPrefs()),
   goalRepositoryProvider.overrideWithValue(goals ?? FakeGoalRepository()),
+  goalCheckInRepositoryProvider.overrideWithValue(
+    checkIns ?? FakeGoalCheckInRepository(),
+  ),
   settingsRepositoryProvider.overrideWithValue(
     settings ?? FakeSettingsRepository(),
   ),
@@ -107,6 +113,7 @@ List<Override> signedInOverrides({
     notificationLog ?? FakeNotificationLog(),
   ),
   restoreProgressProvider.overrideWith((ref) => Stream.value(restoring)),
+  restoreStateProvider.overrideWith((ref) => Stream.value(restore)),
   backupSummaryProvider.overrideWith((ref) async => backup),
   syncStatusProvider.overrideWith(
     (ref) => Stream.value(sync ?? (backedUpAt: null, waiting: 0, error: null)),

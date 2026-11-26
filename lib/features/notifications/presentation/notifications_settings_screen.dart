@@ -23,6 +23,7 @@ class NotificationsSettingsScreen extends ConsumerStatefulWidget {
   static const streakTimeKey = ValueKey('notif.streakTime');
   static const weeklyKey = ValueKey('notif.weekly');
   static const restKey = ValueKey('notif.rest');
+  static const goalKey = ValueKey('notif.goal');
   static const quietKey = ValueKey('notif.quiet');
   static const quietStartKey = ValueKey('notif.quietStart');
   static const quietEndKey = ValueKey('notif.quietEnd');
@@ -165,7 +166,11 @@ class _NotificationsSettingsScreenState
       );
     }
     final anyOn =
-        reminder.on || prefs.streakOn || prefs.weeklyOn || prefs.restOn;
+        reminder.on ||
+        prefs.streakOn ||
+        prefs.weeklyOn ||
+        prefs.restOn ||
+        prefs.goalOn;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.notificationsTitle)),
@@ -223,6 +228,18 @@ class _NotificationsSettingsScreenState
               prefs.weeklyOn,
               (on) async {
                 await _prefs(prefs.copyWith(weeklyOn: on));
+                await _askIfOn(on);
+              },
+            ),
+            // GOL-02 AC7.
+            header(l10n.notifGoalHeader),
+            toggle(
+              NotificationsSettingsScreen.goalKey,
+              l10n.notifGoalSwitch,
+              l10n.notifGoalHint,
+              prefs.goalOn,
+              (on) async {
+                await _prefs(prefs.copyWith(goalOn: on));
                 await _askIfOn(on);
               },
             ),

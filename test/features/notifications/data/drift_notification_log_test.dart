@@ -132,6 +132,34 @@ void main() {
     });
   });
 
+  test(
+    'GOL-02 AC6 shown goal keys: only those whose time has passed',
+    () async {
+      PlannedNotification goal(String id, DateTime at) => PlannedNotification(
+        type: NotificationType.goal,
+        day: DateTime.utc(2026, 11, 16),
+        at: at,
+        title: 't',
+        body: 'b',
+        target: '/progress/goals',
+        subject: id,
+      );
+      final t = DateTime.utc(2026, 11, 23, 9);
+      await log.sync([
+        goal('a', t),
+        goal('b', t.add(const Duration(hours: 2))),
+        planned(NotificationType.weekly, t),
+      ], t.subtract(const Duration(minutes: 1)));
+      expect(
+        await log.shownKeys(
+          NotificationType.goal,
+          t.add(const Duration(hours: 1)),
+        ),
+        {'goal:a:2026-11-16'},
+      );
+    },
+  );
+
   group('NTF-01 notification prefs', () {
     test('AC6 defaults: on, 19:00, quiet 22:00–06:00', () async {
       expect(
@@ -160,6 +188,13 @@ void main() {
       await prefs.save(p);
       expect(await prefs.watch().first, p);
       expect(await db.select(db.outbox).get(), isEmpty);
+    });
+
+    test('GOL-02 AC7 goal alerts: on by default, saved off', () async {
+      final prefs = DriftNotificationPrefs(db);
+      expect((await prefs.watch().first).goalOn, isTrue);
+      await prefs.save(const NotificationPrefs(goalOn: false));
+      expect((await prefs.watch().first).goalOn, isFalse);
     });
   });
 

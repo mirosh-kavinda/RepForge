@@ -19,7 +19,7 @@ void main() {
       expect(find.text('System'), findsOneWidget);
       expect(find.text('2:00'), findsOneWidget);
       expect(find.text('20 kg bar · 7 plates'), findsOneWidget);
-      expect(find.text('3 of 4 on'), findsOneWidget);
+      expect(find.text('4 of 5 on'), findsOneWidget);
     });
 
     testWidgets('AC2 units switch at once; plates follow the unit', (

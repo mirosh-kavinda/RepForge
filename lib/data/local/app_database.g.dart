@@ -7608,6 +7608,663 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
   }
 }
 
+class $GoalCheckInsTable extends GoalCheckIns
+    with TableInfo<$GoalCheckInsTable, GoalCheckInRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GoalCheckInsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SyncState, String> syncState =
+      GeneratedColumn<String>(
+        'sync_state',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(SyncState.pending.name),
+      ).withConverter<SyncState>($GoalCheckInsTable.$convertersyncState);
+  static const VerificationMeta _goalIdMeta = const VerificationMeta('goalId');
+  @override
+  late final GeneratedColumn<String> goalId = GeneratedColumn<String>(
+    'goal_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weekMeta = const VerificationMeta('week');
+  @override
+  late final GeneratedColumn<DateTime> week = GeneratedColumn<DateTime>(
+    'week',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<double> value = GeneratedColumn<double>(
+    'value',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _projectedOnMeta = const VerificationMeta(
+    'projectedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> projectedOn = GeneratedColumn<DateTime>(
+    'projected_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paceMeta = const VerificationMeta('pace');
+  @override
+  late final GeneratedColumn<String> pace = GeneratedColumn<String>(
+    'pace',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    updatedAt,
+    deletedAt,
+    syncState,
+    goalId,
+    week,
+    value,
+    projectedOn,
+    reason,
+    pace,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'goal_check_ins';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GoalCheckInRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('goal_id')) {
+      context.handle(
+        _goalIdMeta,
+        goalId.isAcceptableOrUnknown(data['goal_id']!, _goalIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_goalIdMeta);
+    }
+    if (data.containsKey('week')) {
+      context.handle(
+        _weekMeta,
+        week.isAcceptableOrUnknown(data['week']!, _weekMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_weekMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    }
+    if (data.containsKey('projected_on')) {
+      context.handle(
+        _projectedOnMeta,
+        projectedOn.isAcceptableOrUnknown(
+          data['projected_on']!,
+          _projectedOnMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    if (data.containsKey('pace')) {
+      context.handle(
+        _paceMeta,
+        pace.isAcceptableOrUnknown(data['pace']!, _paceMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GoalCheckInRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalCheckInRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      syncState: $GoalCheckInsTable.$convertersyncState.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}sync_state'],
+        )!,
+      ),
+      goalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}goal_id'],
+      )!,
+      week: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}week'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}value'],
+      ),
+      projectedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}projected_on'],
+      ),
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      ),
+      pace: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pace'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $GoalCheckInsTable createAlias(String alias) {
+    return $GoalCheckInsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SyncState, String, String> $convertersyncState =
+      const EnumNameConverter<SyncState>(SyncState.values);
+}
+
+class GoalCheckInRow extends DataClass implements Insertable<GoalCheckInRow> {
+  final String id;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final SyncState syncState;
+  final String goalId;
+  final DateTime week;
+  final double? value;
+  final DateTime? projectedOn;
+  final String? reason;
+  final String? pace;
+  final DateTime createdAt;
+  const GoalCheckInRow({
+    required this.id,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.syncState,
+    required this.goalId,
+    required this.week,
+    this.value,
+    this.projectedOn,
+    this.reason,
+    this.pace,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    {
+      map['sync_state'] = Variable<String>(
+        $GoalCheckInsTable.$convertersyncState.toSql(syncState),
+      );
+    }
+    map['goal_id'] = Variable<String>(goalId);
+    map['week'] = Variable<DateTime>(week);
+    if (!nullToAbsent || value != null) {
+      map['value'] = Variable<double>(value);
+    }
+    if (!nullToAbsent || projectedOn != null) {
+      map['projected_on'] = Variable<DateTime>(projectedOn);
+    }
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    if (!nullToAbsent || pace != null) {
+      map['pace'] = Variable<String>(pace);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  GoalCheckInsCompanion toCompanion(bool nullToAbsent) {
+    return GoalCheckInsCompanion(
+      id: Value(id),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      syncState: Value(syncState),
+      goalId: Value(goalId),
+      week: Value(week),
+      value: value == null && nullToAbsent
+          ? const Value.absent()
+          : Value(value),
+      projectedOn: projectedOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(projectedOn),
+      reason: reason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reason),
+      pace: pace == null && nullToAbsent ? const Value.absent() : Value(pace),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory GoalCheckInRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalCheckInRow(
+      id: serializer.fromJson<String>(json['id']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      syncState: $GoalCheckInsTable.$convertersyncState.fromJson(
+        serializer.fromJson<String>(json['syncState']),
+      ),
+      goalId: serializer.fromJson<String>(json['goalId']),
+      week: serializer.fromJson<DateTime>(json['week']),
+      value: serializer.fromJson<double?>(json['value']),
+      projectedOn: serializer.fromJson<DateTime?>(json['projectedOn']),
+      reason: serializer.fromJson<String?>(json['reason']),
+      pace: serializer.fromJson<String?>(json['pace']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'syncState': serializer.toJson<String>(
+        $GoalCheckInsTable.$convertersyncState.toJson(syncState),
+      ),
+      'goalId': serializer.toJson<String>(goalId),
+      'week': serializer.toJson<DateTime>(week),
+      'value': serializer.toJson<double?>(value),
+      'projectedOn': serializer.toJson<DateTime?>(projectedOn),
+      'reason': serializer.toJson<String?>(reason),
+      'pace': serializer.toJson<String?>(pace),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  GoalCheckInRow copyWith({
+    String? id,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    SyncState? syncState,
+    String? goalId,
+    DateTime? week,
+    Value<double?> value = const Value.absent(),
+    Value<DateTime?> projectedOn = const Value.absent(),
+    Value<String?> reason = const Value.absent(),
+    Value<String?> pace = const Value.absent(),
+    DateTime? createdAt,
+  }) => GoalCheckInRow(
+    id: id ?? this.id,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    syncState: syncState ?? this.syncState,
+    goalId: goalId ?? this.goalId,
+    week: week ?? this.week,
+    value: value.present ? value.value : this.value,
+    projectedOn: projectedOn.present ? projectedOn.value : this.projectedOn,
+    reason: reason.present ? reason.value : this.reason,
+    pace: pace.present ? pace.value : this.pace,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  GoalCheckInRow copyWithCompanion(GoalCheckInsCompanion data) {
+    return GoalCheckInRow(
+      id: data.id.present ? data.id.value : this.id,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      week: data.week.present ? data.week.value : this.week,
+      value: data.value.present ? data.value.value : this.value,
+      projectedOn: data.projectedOn.present
+          ? data.projectedOn.value
+          : this.projectedOn,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      pace: data.pace.present ? data.pace.value : this.pace,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalCheckInRow(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('syncState: $syncState, ')
+          ..write('goalId: $goalId, ')
+          ..write('week: $week, ')
+          ..write('value: $value, ')
+          ..write('projectedOn: $projectedOn, ')
+          ..write('reason: $reason, ')
+          ..write('pace: $pace, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    updatedAt,
+    deletedAt,
+    syncState,
+    goalId,
+    week,
+    value,
+    projectedOn,
+    reason,
+    pace,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalCheckInRow &&
+          other.id == this.id &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.syncState == this.syncState &&
+          other.goalId == this.goalId &&
+          other.week == this.week &&
+          other.value == this.value &&
+          other.projectedOn == this.projectedOn &&
+          other.reason == this.reason &&
+          other.pace == this.pace &&
+          other.createdAt == this.createdAt);
+}
+
+class GoalCheckInsCompanion extends UpdateCompanion<GoalCheckInRow> {
+  final Value<String> id;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<SyncState> syncState;
+  final Value<String> goalId;
+  final Value<DateTime> week;
+  final Value<double?> value;
+  final Value<DateTime?> projectedOn;
+  final Value<String?> reason;
+  final Value<String?> pace;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const GoalCheckInsCompanion({
+    this.id = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.week = const Value.absent(),
+    this.value = const Value.absent(),
+    this.projectedOn = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.pace = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GoalCheckInsCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.syncState = const Value.absent(),
+    required String goalId,
+    required DateTime week,
+    this.value = const Value.absent(),
+    this.projectedOn = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.pace = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       goalId = Value(goalId),
+       week = Value(week),
+       createdAt = Value(createdAt);
+  static Insertable<GoalCheckInRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? syncState,
+    Expression<String>? goalId,
+    Expression<DateTime>? week,
+    Expression<double>? value,
+    Expression<DateTime>? projectedOn,
+    Expression<String>? reason,
+    Expression<String>? pace,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (syncState != null) 'sync_state': syncState,
+      if (goalId != null) 'goal_id': goalId,
+      if (week != null) 'week': week,
+      if (value != null) 'value': value,
+      if (projectedOn != null) 'projected_on': projectedOn,
+      if (reason != null) 'reason': reason,
+      if (pace != null) 'pace': pace,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GoalCheckInsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<SyncState>? syncState,
+    Value<String>? goalId,
+    Value<DateTime>? week,
+    Value<double?>? value,
+    Value<DateTime?>? projectedOn,
+    Value<String?>? reason,
+    Value<String?>? pace,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return GoalCheckInsCompanion(
+      id: id ?? this.id,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      syncState: syncState ?? this.syncState,
+      goalId: goalId ?? this.goalId,
+      week: week ?? this.week,
+      value: value ?? this.value,
+      projectedOn: projectedOn ?? this.projectedOn,
+      reason: reason ?? this.reason,
+      pace: pace ?? this.pace,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (syncState.present) {
+      map['sync_state'] = Variable<String>(
+        $GoalCheckInsTable.$convertersyncState.toSql(syncState.value),
+      );
+    }
+    if (goalId.present) {
+      map['goal_id'] = Variable<String>(goalId.value);
+    }
+    if (week.present) {
+      map['week'] = Variable<DateTime>(week.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<double>(value.value);
+    }
+    if (projectedOn.present) {
+      map['projected_on'] = Variable<DateTime>(projectedOn.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (pace.present) {
+      map['pace'] = Variable<String>(pace.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalCheckInsCompanion(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('syncState: $syncState, ')
+          ..write('goalId: $goalId, ')
+          ..write('week: $week, ')
+          ..write('value: $value, ')
+          ..write('projectedOn: $projectedOn, ')
+          ..write('reason: $reason, ')
+          ..write('pace: $pace, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $NotificationEntriesTable extends NotificationEntries
     with TableInfo<$NotificationEntriesTable, NotificationEntryRow> {
   @override
@@ -8642,6 +9299,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $GoalsTable goals = $GoalsTable(this);
+  late final $GoalCheckInsTable goalCheckIns = $GoalCheckInsTable(this);
   late final $NotificationEntriesTable notificationEntries =
       $NotificationEntriesTable(this);
   late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
@@ -8683,6 +9341,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sessionSets,
     customExercises,
     goals,
+    goalCheckIns,
     notificationEntries,
     progressPhotos,
     exerciseMusclesMuscle,
@@ -12674,6 +13333,323 @@ typedef $$GoalsTableProcessedTableManager =
       GoalRow,
       PrefetchHooks Function()
     >;
+typedef $$GoalCheckInsTableCreateCompanionBuilder =
+    GoalCheckInsCompanion Function({
+      Value<String> id,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<SyncState> syncState,
+      required String goalId,
+      required DateTime week,
+      Value<double?> value,
+      Value<DateTime?> projectedOn,
+      Value<String?> reason,
+      Value<String?> pace,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$GoalCheckInsTableUpdateCompanionBuilder =
+    GoalCheckInsCompanion Function({
+      Value<String> id,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<SyncState> syncState,
+      Value<String> goalId,
+      Value<DateTime> week,
+      Value<double?> value,
+      Value<DateTime?> projectedOn,
+      Value<String?> reason,
+      Value<String?> pace,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$GoalCheckInsTableFilterComposer
+    extends Composer<_$AppDatabase, $GoalCheckInsTable> {
+  $$GoalCheckInsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SyncState, SyncState, String> get syncState =>
+      $composableBuilder(
+        column: $table.syncState,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get goalId => $composableBuilder(
+    column: $table.goalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get week => $composableBuilder(
+    column: $table.week,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get projectedOn => $composableBuilder(
+    column: $table.projectedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pace => $composableBuilder(
+    column: $table.pace,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$GoalCheckInsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GoalCheckInsTable> {
+  $$GoalCheckInsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get goalId => $composableBuilder(
+    column: $table.goalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get week => $composableBuilder(
+    column: $table.week,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get projectedOn => $composableBuilder(
+    column: $table.projectedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pace => $composableBuilder(
+    column: $table.pace,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GoalCheckInsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GoalCheckInsTable> {
+  $$GoalCheckInsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SyncState, String> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  GeneratedColumn<String> get goalId =>
+      $composableBuilder(column: $table.goalId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get week =>
+      $composableBuilder(column: $table.week, builder: (column) => column);
+
+  GeneratedColumn<double> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get projectedOn => $composableBuilder(
+    column: $table.projectedOn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get pace =>
+      $composableBuilder(column: $table.pace, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$GoalCheckInsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GoalCheckInsTable,
+          GoalCheckInRow,
+          $$GoalCheckInsTableFilterComposer,
+          $$GoalCheckInsTableOrderingComposer,
+          $$GoalCheckInsTableAnnotationComposer,
+          $$GoalCheckInsTableCreateCompanionBuilder,
+          $$GoalCheckInsTableUpdateCompanionBuilder,
+          (
+            GoalCheckInRow,
+            BaseReferences<_$AppDatabase, $GoalCheckInsTable, GoalCheckInRow>,
+          ),
+          GoalCheckInRow,
+          PrefetchHooks Function()
+        > {
+  $$GoalCheckInsTableTableManager(_$AppDatabase db, $GoalCheckInsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GoalCheckInsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GoalCheckInsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GoalCheckInsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<SyncState> syncState = const Value.absent(),
+                Value<String> goalId = const Value.absent(),
+                Value<DateTime> week = const Value.absent(),
+                Value<double?> value = const Value.absent(),
+                Value<DateTime?> projectedOn = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String?> pace = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GoalCheckInsCompanion(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                syncState: syncState,
+                goalId: goalId,
+                week: week,
+                value: value,
+                projectedOn: projectedOn,
+                reason: reason,
+                pace: pace,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<SyncState> syncState = const Value.absent(),
+                required String goalId,
+                required DateTime week,
+                Value<double?> value = const Value.absent(),
+                Value<DateTime?> projectedOn = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String?> pace = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => GoalCheckInsCompanion.insert(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                syncState: syncState,
+                goalId: goalId,
+                week: week,
+                value: value,
+                projectedOn: projectedOn,
+                reason: reason,
+                pace: pace,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GoalCheckInsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GoalCheckInsTable,
+      GoalCheckInRow,
+      $$GoalCheckInsTableFilterComposer,
+      $$GoalCheckInsTableOrderingComposer,
+      $$GoalCheckInsTableAnnotationComposer,
+      $$GoalCheckInsTableCreateCompanionBuilder,
+      $$GoalCheckInsTableUpdateCompanionBuilder,
+      (
+        GoalCheckInRow,
+        BaseReferences<_$AppDatabase, $GoalCheckInsTable, GoalCheckInRow>,
+      ),
+      GoalCheckInRow,
+      PrefetchHooks Function()
+    >;
 typedef $$NotificationEntriesTableCreateCompanionBuilder =
     NotificationEntriesCompanion Function({
       required String key,
@@ -13241,6 +14217,8 @@ class $AppDatabaseManager {
       $$CustomExercisesTableTableManager(_db, _db.customExercises);
   $$GoalsTableTableManager get goals =>
       $$GoalsTableTableManager(_db, _db.goals);
+  $$GoalCheckInsTableTableManager get goalCheckIns =>
+      $$GoalCheckInsTableTableManager(_db, _db.goalCheckIns);
   $$NotificationEntriesTableTableManager get notificationEntries =>
       $$NotificationEntriesTableTableManager(_db, _db.notificationEntries);
   $$ProgressPhotosTableTableManager get progressPhotos =>

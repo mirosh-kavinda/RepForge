@@ -18,11 +18,15 @@ import '../domain/goal.dart';
 import '../domain/goal_rules.dart';
 import 'goal_text.dart';
 
+// GOL-02 AC5: the field a drift action opens on.
+enum GoalFormFocus { deadline, target }
+
 // Screen 19 (AC2, AC3, AC8, AC11): a new goal, or [id]'s target and deadline.
 class GoalFormScreen extends ConsumerStatefulWidget {
-  const GoalFormScreen({this.id, super.key});
+  const GoalFormScreen({this.id, this.focus, super.key});
 
   final String? id;
+  final GoalFormFocus? focus;
 
   static const liftKey = ValueKey('goalForm.lift');
   static const targetKey = ValueKey('goalForm.target');
@@ -66,6 +70,11 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
     _deadline = g.deadline;
     final v = _units == UnitSystem.metric ? g.target : kgToLb(g.target);
     _target.text = v.toStringAsFixed(1);
+    if (widget.focus == GoalFormFocus.deadline) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _pickDeadline();
+      });
+    }
   }
 
   Future<void> _pickLift(
@@ -293,6 +302,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                 child: TextField(
                   key: GoalFormScreen.targetKey,
                   controller: _target,
+                  autofocus: widget.focus == GoalFormFocus.target,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),

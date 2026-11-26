@@ -9,6 +9,7 @@ import 'week_report.dart';
 
 // Where a tap goes (the app's routes; checked against the router in tests).
 const homeTarget = '/home';
+const goalsTarget = '/progress/goals';
 
 String reportTarget(DateTime monday) =>
     '/report/${monday.year}-${_two(monday.month)}-${_two(monday.day)}';
@@ -26,7 +27,30 @@ abstract interface class NotificationTexts {
   String streakBody(int streak);
   String weeklyTitle();
   String weeklyBody(int done, int planned, int prs);
+  // GOL-02 AC6, NFR-04: no values; [lift] is null for body weight.
+  String goalTitle(String? lift);
+  String goalBody();
 }
+
+// GOL-02 AC6: a goal that became drifting at its check-in for [week]
+// (Monday), recorded at [checkedAt].
+class GoalAlert {
+  const GoalAlert({
+    required this.goalId,
+    required this.week,
+    required this.checkedAt,
+    this.lift,
+  });
+
+  final String goalId;
+  final DateTime week;
+  final DateTime checkedAt;
+  final String? lift;
+}
+
+// Just after the check-in that found it, or just after now if planning ran
+// late, so it is always still ahead when scheduled.
+const goalAlertDelay = Duration(minutes: 1);
 
 DateTime _at(DateTime day, int minutes) =>
     DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60);
@@ -76,6 +100,8 @@ List<PlannedNotification> planNotifications({
   required Map<String, String> workoutNames,
   required WeekReport? weekly,
   required NotificationTexts texts,
+  List<GoalAlert> goalAlerts = const [],
+  Set<String> shown = const {},
 }) {
   final out = <PlannedNotification>[];
 
@@ -160,6 +186,26 @@ List<PlannedNotification> planNotifications({
         target: reportTarget(weekly.start),
       ),
     );
+  }
+
+  // GOL-02 AC6: one per goal per week (the key), outside the daily cap.
+  // [shown] are the log's keys whose time has passed: those are done.
+  if (prefs.goalOn) {
+    for (final g in goalAlerts) {
+      final alert = PlannedNotification(
+        type: NotificationType.goal,
+        day: g.week,
+        at: afterQuiet(
+          (g.checkedAt.isAfter(now) ? g.checkedAt : now).add(goalAlertDelay),
+          prefs,
+        ),
+        title: texts.goalTitle(g.lift),
+        body: texts.goalBody(),
+        target: goalsTarget,
+        subject: g.goalId,
+      );
+      if (!shown.contains(alert.key)) out.add(alert);
+    }
   }
 
   return out..sort((a, b) => a.at.compareTo(b.at));

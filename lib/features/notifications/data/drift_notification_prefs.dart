@@ -14,6 +14,7 @@ class DriftNotificationPrefs implements NotificationPrefsRepository {
   static const _streakMinutes = '${_prefix}streakMinutes';
   static const _weeklyOn = '${_prefix}weeklyOn';
   static const _restOn = '${_prefix}restOn';
+  static const _goalOn = '${_prefix}goalOn';
   static const _quietOn = '${_prefix}quietOn';
   static const _quietStart = '${_prefix}quietStart';
   static const _quietEnd = '${_prefix}quietEnd';
@@ -32,6 +33,7 @@ class DriftNotificationPrefs implements NotificationPrefsRepository {
           streakMinutes: time(_streakMinutes, d.streakMinutes),
           weeklyOn: flag(_weeklyOn, d.weeklyOn),
           restOn: flag(_restOn, d.restOn),
+          goalOn: flag(_goalOn, d.goalOn),
           quietOn: flag(_quietOn, d.quietOn),
           quietStart: time(_quietStart, d.quietStart),
           quietEnd: time(_quietEnd, d.quietEnd),
@@ -45,6 +47,7 @@ class DriftNotificationPrefs implements NotificationPrefsRepository {
       (_streakMinutes, p.streakMinutes),
       (_weeklyOn, p.weeklyOn),
       (_restOn, p.restOn),
+      (_goalOn, p.goalOn),
       (_quietOn, p.quietOn),
       (_quietStart, p.quietStart),
       (_quietEnd, p.quietEnd),

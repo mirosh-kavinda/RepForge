@@ -52,6 +52,12 @@ class FakeNotificationLog implements NotificationLog {
   }
 
   @override
+  Future<Set<String>> shownKeys(NotificationType type, DateTime now) async => {
+    for (final e in entries)
+      if (e.type == type && !e.at.isAfter(now)) e.key,
+  };
+
+  @override
   Stream<List<CentreEntry>> watchCentre(DateTime now) =>
       _watch(() => _due(now));
 

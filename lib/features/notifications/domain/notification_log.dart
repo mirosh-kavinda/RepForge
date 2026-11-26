@@ -1,5 +1,5 @@
 // The kinds that go through the planner; the rest timer (LOG-03) doesn't.
-enum NotificationType { reminder, streak, weekly }
+enum NotificationType { reminder, streak, weekly, goal }
 
 // One notification still to come. [day] is the local date it is about, so
 // a quiet-hours delay keeps its identity.
@@ -11,6 +11,7 @@ class PlannedNotification {
     required this.title,
     required this.body,
     required this.target,
+    this.subject,
   });
 
   final NotificationType type;
@@ -20,9 +21,12 @@ class PlannedNotification {
   final String body;
   // The route a tap opens.
   final String target;
+  // What it is about when a day can have several (GOL-02: the goal).
+  final String? subject;
 
   String get key =>
-      '${type.name}:${day.year}-${_two(day.month)}-${_two(day.day)}';
+      '${type.name}:${subject == null ? '' : '$subject:'}'
+      '${day.year}-${_two(day.month)}-${_two(day.day)}';
 
   static String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -34,10 +38,11 @@ class PlannedNotification {
       other.at == at &&
       other.title == title &&
       other.body == body &&
-      other.target == target;
+      other.target == target &&
+      other.subject == subject;
 
   @override
-  int get hashCode => Object.hash(type, day, at, title, body, target);
+  int get hashCode => Object.hash(type, day, at, title, body, target, subject);
 
   @override
   String toString() => 'PlannedNotification($key, $at, $title)';
@@ -78,4 +83,7 @@ abstract interface class NotificationLog {
   Stream<int> watchUnread(DateTime now);
 
   Future<void> markAllRead(DateTime now);
+
+  // Keys of [type] whose time has passed by [now] (GOL-02 AC6).
+  Future<Set<String>> shownKeys(NotificationType type, DateTime now);
 }

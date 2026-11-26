@@ -12,7 +12,9 @@ import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../onboarding/data/providers.dart';
 import '../data/providers.dart';
+import '../domain/check_in_rules.dart';
 import '../domain/goal.dart';
+import 'drift_badge.dart';
 import 'goal_text.dart';
 
 // Screen 07 (AC1): active goals, then achieved ones.
@@ -90,7 +92,7 @@ class GoalsScreen extends ConsumerWidget {
   }
 }
 
-enum _Action { pin, unpin, edit, achieve, delete }
+enum _Action { pin, unpin, edit, checkIns, achieve, delete }
 
 // AC4, AC5, AC7, AC9, AC10.
 class GoalTile extends ConsumerWidget {
@@ -108,6 +110,10 @@ class GoalTile extends ConsumerWidget {
       await context.push(Routes.goalEdit(goal.id));
       return;
     }
+    if (a == _Action.checkIns) {
+      await context.push(Routes.goalCheckIns(goal.id));
+      return;
+    }
     try {
       switch (a) {
         case _Action.pin:
@@ -119,6 +125,7 @@ class GoalTile extends ConsumerWidget {
         case _Action.delete:
           await repo.delete(goal.id);
         case _Action.edit:
+        case _Action.checkIns:
           break;
       }
     } on Object {
@@ -162,6 +169,15 @@ class GoalTile extends ConsumerWidget {
     final name = goalName(l10n, goal, lift);
     final percent = status?.percent ?? 0;
     final achievedAt = goal.achievedAt;
+    // GOL-02 AC3, AC5, AC8: from the check-ins; hidden while loading or on
+    // an error.
+    final checkIns = ref.watch(goalCheckInsProvider).value?[goal.id];
+    final change = goal.isActive && checkIns != null
+        ? changeSince(status?.current, checkIns)
+        : null;
+    final drift = goal.isActive
+        ? ref.watch(goalDriftOfProvider(goal.id)).value
+        : null;
 
     final lines = [
       goalPath(l10n, goal, status?.current, units),
@@ -177,6 +193,7 @@ class GoalTile extends ConsumerWidget {
             l10n.goalDeadlineOn(goalDate(locale, d)),
             if (status?.pace case final p?) paceText(l10n, p),
           ].join(' · '),
+        if (change != null) changeText(l10n, change, units),
         if (goal.pinned) l10n.goalPinned,
       ],
     ];
@@ -197,39 +214,50 @@ class GoalTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: MergeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: t.labelStrong.copyWith(color: c.textPrimary),
-                  ),
-                  const SizedBox(height: RfSpace.s4),
-                  Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MergeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: ExcludeSemantics(
-                          child: LinearProgressIndicator(
-                            value: percent / 100,
-                            color: c.actionFill,
-                            backgroundColor: c.divider,
-                            borderRadius: BorderRadius.circular(RfRadius.pill),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: RfSpace.s8),
                       Text(
-                        percentText(l10n, percent),
+                        name,
                         style: t.labelStrong.copyWith(color: c.textPrimary),
                       ),
+                      const SizedBox(height: RfSpace.s4),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ExcludeSemantics(
+                              child: LinearProgressIndicator(
+                                value: percent / 100,
+                                color: c.actionFill,
+                                backgroundColor: c.divider,
+                                borderRadius: BorderRadius.circular(
+                                  RfRadius.pill,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: RfSpace.s8),
+                          Text(
+                            percentText(l10n, percent),
+                            style: t.labelStrong.copyWith(color: c.textPrimary),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: RfSpace.s4),
+                      for (final line in lines)
+                        Text(
+                          line,
+                          style: t.label.copyWith(color: c.textSecondary),
+                        ),
                     ],
                   ),
-                  const SizedBox(height: RfSpace.s4),
-                  for (final line in lines)
-                    Text(line, style: t.label.copyWith(color: c.textSecondary)),
-                ],
-              ),
+                ),
+                if (drift != null) DriftBadge(goalId: goal.id, drift: drift),
+              ],
             ),
           ),
           PopupMenuButton<_Action>(
@@ -251,6 +279,10 @@ class GoalTile extends ConsumerWidget {
                   child: Text(l10n.goalMarkAchieved),
                 ),
               ],
+              PopupMenuItem(
+                value: _Action.checkIns,
+                child: Text(l10n.goalCheckIns),
+              ),
               PopupMenuItem(
                 value: _Action.delete,
                 child: Text(l10n.goalDelete),

@@ -3785,6 +3785,103 @@
       }
     }
   },
+  "notifGoalLiftTitle": "Your {lift} goal is drifting",
+  "@notifGoalLiftTitle": {
+    "description": "GOL-02 goal alert title; no values (NFR-04).",
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGoalWeightTitle": "Your body-weight goal is drifting",
+  "@notifGoalWeightTitle": {
+    "description": "GOL-02 goal alert title for body weight."
+  },
+  "notifGoalBody": "Open Goals to adjust its deadline or target.",
+  "@notifGoalBody": {
+    "description": "GOL-02 goal alert body; no values."
+  },
+  "notifGoalHeader": "Goal alerts",
+  "@notifGoalHeader": {
+    "description": "Notifications settings section."
+  },
+  "notifGoalSwitch": "Tell me when a goal drifts",
+  "@notifGoalSwitch": {
+    "description": "Goal alerts switch."
+  },
+  "notifGoalHint": "After the weekly check-in. Check-ins and badges continue either way.",
+  "@notifGoalHint": {
+    "description": "Goal alerts hint."
+  },
+  "goalCheckIns": "Check-ins",
+  "@goalCheckIns": {
+    "description": "Goal row action and screen title."
+  },
+  "goalCheckInsEmpty": "No check-ins yet. Goals are checked every Monday.",
+  "@goalCheckInsEmpty": {
+    "description": "Check-ins empty state."
+  },
+  "goalCheckInWeek": "Week of {date}",
+  "@goalCheckInWeek": {
+    "description": "Check-in row: the week it covers.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalCheckInNoData": "No data yet",
+  "@goalCheckInNoData": {
+    "description": "Check-in with no value."
+  },
+  "goalChangeUp": "+{value} since last check-in",
+  "@goalChangeUp": {
+    "description": "Change since the last check-in, up.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "goalChangeDown": "−{value} since last check-in",
+  "@goalChangeDown": {
+    "description": "Change since the last check-in, down.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNoChange": "No change",
+  "@goalNoChange": {
+    "description": "No change since the last check-in."
+  },
+  "goalDrifting": "Drifting",
+  "@goalDrifting": {
+    "description": "Badge: the goal is drifting."
+  },
+  "goalDriftLater": "{weeks, plural, =1{Projected 1 week later than last week} other{Projected {weeks} weeks later than last week}}",
+  "@goalDriftLater": {
+    "description": "Drift reason (a).",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "goalDriftBehind": "Fell behind your deadline",
+  "@goalDriftBehind": {
+    "description": "Drift reason (b)."
+  },
+  "goalAdjustDeadline": "Adjust deadline",
+  "@goalAdjustDeadline": {
+    "description": "Drift action: edit the deadline."
+  },
+  "goalEditTarget": "Edit target",
+  "@goalEditTarget": {
+    "description": "Drift action: edit the target."
+  },
   "reportTitle": "Weekly report",
   "@reportTitle": {
     "description": "Screen 22 title."
