@@ -30,6 +30,7 @@ class ProfileScreen extends ConsumerWidget {
   static const platesKey = ValueKey('settings.plates');
   static const notificationsKey = ValueKey('settings.notifications');
   static const backupKey = ValueKey('settings.backup');
+  static const exportKey = ValueKey('settings.export');
 
   Future<void> _write(
     BuildContext context,
@@ -223,6 +224,13 @@ class ProfileScreen extends ConsumerWidget {
                     ref.read(clockProvider)(),
                   ),
                   () => context.push(Routes.backup),
+                ),
+                // SYN-03 AC1.
+                row(
+                  exportKey,
+                  l10n.exportTitle,
+                  l10n.exportSummary,
+                  () => context.push(Routes.export),
                 ),
               ],
             ),

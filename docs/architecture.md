@@ -28,7 +28,8 @@ The outbox table exists from FND-03; the sync engine that drains it ships in SYN
 | Models | freezed, json_serializable |
 | Firebase | firebase_auth, cloud_firestore, firebase_storage, firebase_messaging, firebase_crashlytics, firebase_analytics, firebase_app_check |
 | Notifications | flutter_local_notifications, timezone |
-| Share sheet | share_plus (LOG-05 summary image) |
+| Share sheet | share_plus (LOG-05 summary image, SYN-03 export zip) |
+| Zip | archive (SYN-03 export) |
 | Background | workmanager |
 | Charts | fl_chart |
 | Connectivity | connectivity_plus |
@@ -243,3 +244,12 @@ Local only (no FCM in MVP), scheduled on the phone, so they work offline.
   an entry shows once its time has passed (the phone can't report delivery), kept 30 days,
   wiped on sign-out. A re-plan replaces future entries and never touches past ones.
 - Taps carry a route as payload (`/home`, `/report/<monday>`).
+
+## Data export (SYN-03)
+
+`features/export` reads every live record straight from Drift (`DriftExportReader`; finished
+workouts only, no soft-deleted rows, no phone-only state), then builds one CSV per kind plus
+`repforge.json` (format version 1, values as stored) in a worker isolate and zips them to
+`<temp>/exports/repforge-export-YYYY-MM-DD.zip`. The file is deleted once the share sheet
+closes. A new synced table must be added to the reader and `exportFiles` by hand. Progress
+photos, the notification log and app_meta are never exported.

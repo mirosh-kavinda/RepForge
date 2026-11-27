@@ -11,6 +11,7 @@ import '../features/body/presentation/body_history_screen.dart';
 import '../features/body/presentation/photo_capture_screen.dart';
 import '../features/body/presentation/photo_view_screen.dart';
 import '../features/body/presentation/photos_screen.dart';
+import '../features/export/presentation/export_screen.dart';
 import '../features/goals/presentation/goal_check_ins_screen.dart';
 import '../features/goals/presentation/goal_form_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
@@ -88,6 +89,7 @@ abstract final class Routes {
   static String report(DateTime day) => reportTarget(weekStart(day));
 
   static const backup = '/profile/backup';
+  static const export = '/profile/export';
   static const workouts = '/schedule/workouts';
   static const workoutNew = '/schedule/workouts/new';
   static String workoutEdit(String id) => '/schedule/workouts/$id';
@@ -374,6 +376,10 @@ GoRouter router(Ref ref) {
                   GoRoute(
                     path: 'backup',
                     builder: (context, state) => const BackupScreen(),
+                  ),
+                  GoRoute(
+                    path: 'export',
+                    builder: (context, state) => const ExportScreen(),
                   ),
                 ],
               ),

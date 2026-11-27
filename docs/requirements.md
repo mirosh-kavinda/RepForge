@@ -46,7 +46,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | NTF-01 | Local notifications (streak nudge, weekly report), centre, per-type toggles, quiet hours | MVP | P3 | 15, 21, 22 | Building |
 | SYN-01 | Offline-first, sync to Firebase; no loss after 30 days offline | MVP | P3 | 24 | Building |
 | SYN-02 | Restore on a new phone; 2 yrs data < 30 s on 4G | MVP | P3 | 24 | Building |
-| SYN-03 | Export CSV / JSON | v1.1 | P4 | 23 | — |
+| SYN-03 | Export CSV / JSON | v1.1 | P4 | 23 | Done |
 | SET-01 | Settings: units, theme, rest default, plate calculator, reminders | MVP | P2 | 23 | Building |
 
 ## Non-functional requirements

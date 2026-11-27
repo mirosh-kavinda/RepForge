@@ -3699,6 +3699,55 @@
   "@backupAllDone": {
     "description": "Nothing waiting."
   },
+  "exportTitle": "Export my data",
+  "@exportTitle": {
+    "description": "SYN-03: settings row and screen title."
+  },
+  "exportSummary": "Workouts, body and goals as CSV and JSON",
+  "@exportSummary": {
+    "description": "SYN-03: settings row subtitle."
+  },
+  "exportMaking": "Preparing your export: {percent} %",
+  "@exportMaking": {
+    "description": "SYN-03: progress while the zip is made.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSharing": "Choose where to save or send it",
+  "@exportSharing": {
+    "description": "SYN-03: while the share sheet is open."
+  },
+  "exportShared": "Export shared",
+  "@exportShared": {
+    "description": "SYN-03 AC1: shared."
+  },
+  "exportNotShared": "Export not shared. Nothing was lost.",
+  "@exportNotShared": {
+    "description": "SYN-03 AC11: share sheet dismissed or failed."
+  },
+  "exportFailed": "Couldn't make the export. Check free space on your phone and try again.",
+  "@exportFailed": {
+    "description": "SYN-03: the export failed (e.g. low storage)."
+  },
+  "exportContents": "One zip with a spreadsheet (CSV) per kind of data and a full JSON copy. Works offline.",
+  "@exportContents": {
+    "description": "SYN-03 AC2, AC9."
+  },
+  "exportNoPhotos": "Progress photos stay on your phone and aren't included.",
+  "@exportNoPhotos": {
+    "description": "SYN-03 non-goal: photos."
+  },
+  "exportAgain": "Try again",
+  "@exportAgain": {
+    "description": "SYN-03: restart the export."
+  },
+  "exportCancel": "Cancel",
+  "@exportCancel": {
+    "description": "SYN-03 AC10: leave and cancel the export."
+  },
   "backupNow": "Back up now",
   "@backupNow": {
     "description": "Starts a backup."
