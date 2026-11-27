@@ -75,7 +75,7 @@ Same entities locally (Drift) and in Firestore under `users/{uid}`. Every record
 | WorkoutTemplate | users/{uid}/templates/{id} | name, exercises[{exId, order, sets, repMin, repMax, targetKg, restSec, supersetGroup}] |
 | Schedule | users/{uid}/schedules/{id} | name, mode (rolling/weekdays), cycle[{dayIndex, templateId or REST}], startDate, active |
 | ScheduleDay | users/{uid}/scheduleDays/{id} (doc id settled in SYN-01) | cycleId, date, dayId (cycle row), dayIndex, status (done/missed/rest/planned/skipped/unplannedRest/moved), workoutId (when not the row's own), linkedDate (other date of a Move), sessionId (LOG-05) |
-| WorkoutSession | users/{uid}/sessions/{id} | templateId, startedAt, endedAt, totalVolumeKg, prCount, notes, sets[{exId, setNo, kg, reps, rpe, isWarmup, isPR}] |
+| WorkoutSession | users/{uid}/sessions/{id} | templateId, startedAt, endedAt, note, exercises[{…, note?, marks?}], sets[{exerciseId, setNo, kg, reps, seconds, isPr, kind (working / warmUp / drop), toFailure}] |
 | BodySnapshot | users/{uid}/bodySnapshots/{id} | date, weightKg, waistCm, neckCm, hipCm, bodyFatPct, bmi, lbmKg, ffmi, bmr, tdee |
 | PersonalRecord | users/{uid}/records/{exId} | bestE1rm, bestSet{kg, reps}, bestVolume, achievedAt |
 | Goal | users/{uid}/goals/{id} | type (strength / bodyWeight), exerciseId?, startValue, targetValue (kg), deadline?, pinned, createdAt, achievedAt? |
@@ -145,6 +145,12 @@ Design choices:
   and picks the focus tip; `muscleSetsInProvider(from, to)` looks muscles up through the
   combined catalog. One `MuscleSection` (bars, front/back `CustomPainter` figures, legend, one
   screen-reader summary) serves the Progress card (last 7 days) and the weekly report.
+- Set types (LOG-04): `session_sets.kind` and `to_failure`; a set not logged yet keeps its
+  chosen kind in its row's `marks`. Every stat builds metric sets through `forVolume` (warm-ups
+  out) or `forStrength` (only working sets), so PRs, e1RM, goals and Ghost targets see working
+  sets, and volume and sets per muscle add drop sets. Exercise notes live on the workout's row
+  copy; "Last time" reads the latest finished workout with a note. Old backups default to
+  working.
 - Records and stats are derived on device; cached in Firestore only to speed up restore.
 - `scheduleDays`: one per (cycle, date), since a cycle switched to today has its own today;
   indexed by date so a month is one range query. Passed dates are written as missed / rest.

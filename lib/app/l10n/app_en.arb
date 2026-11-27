@@ -1807,6 +1807,137 @@
       }
     }
   },
+  "loggerWarmUpNo": "W{n}",
+  "@loggerWarmUpNo": {
+    "description": "LOG-04: a warm-up's number.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "loggerWarmUp": "Warm-up",
+  "@loggerWarmUp": {
+    "description": "LOG-04: set type label on a row."
+  },
+  "loggerDrop": "Drop",
+  "@loggerDrop": {
+    "description": "LOG-04: set type label on a row."
+  },
+  "loggerFailure": "Failure",
+  "@loggerFailure": {
+    "description": "LOG-04: a set taken to failure."
+  },
+  "loggerSetType": "Set type",
+  "@loggerSetType": {
+    "description": "LOG-04: sheet title and button tooltip."
+  },
+  "loggerSetTypeOf": "Set type for {set}",
+  "@loggerSetTypeOf": {
+    "description": "LOG-04: button label for a set.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerKindWorking": "Working",
+  "@loggerKindWorking": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindWarmUp": "Warm-up",
+  "@loggerKindWarmUp": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindDrop": "Drop set",
+  "@loggerKindDrop": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindWarmUpHint": "Not counted in volume, PRs or targets",
+  "@loggerKindWarmUpHint": {
+    "description": "LOG-04: warm-up choice hint."
+  },
+  "loggerKindDropHint": "Counts in volume, never a PR or target",
+  "@loggerKindDropHint": {
+    "description": "LOG-04: drop set choice hint."
+  },
+  "loggerToFailure": "To failure",
+  "@loggerToFailure": {
+    "description": "LOG-04: to-failure switch."
+  },
+  "loggerAddNote": "Add note",
+  "@loggerAddNote": {
+    "description": "LOG-04: exercise note button."
+  },
+  "loggerEditNote": "Edit note",
+  "@loggerEditNote": {
+    "description": "LOG-04: exercise note button with a note."
+  },
+  "loggerNoteTitle": "Note on {exercise}",
+  "@loggerNoteTitle": {
+    "description": "LOG-04: note dialog title.",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerNoteHint": "For next time, e.g. elbows in",
+  "@loggerNoteHint": {
+    "description": "LOG-04: note field hint."
+  },
+  "loggerLastNote": "Last time: {note}",
+  "@loggerLastNote": {
+    "description": "LOG-04: last workout's note on this exercise.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerNoteCut": "Notes are up to 500 characters; the rest was cut.",
+  "@loggerNoteCut": {
+    "description": "LOG-04: note too long."
+  },
+  "loggerMarked": "{set} ({marks})",
+  "@loggerMarked": {
+    "description": "LOG-04: a set with its type or failure flag.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "marks": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseLastNote": "Last note: {note}",
+  "@exerciseLastNote": {
+    "description": "LOG-04: the latest note on the exercise.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerEditNamed": "Edit {set}",
+  "@loggerEditNamed": {
+    "description": "LOG-04: edit sheet title for a warm-up.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLogNamed": "Log {set}",
+  "@loggerLogNamed": {
+    "description": "LOG-04: Log button semantics for a warm-up.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
   "loggerLast": "Last: {set}",
   "@loggerLast": {
     "description": "Ghost line: last session's set.",

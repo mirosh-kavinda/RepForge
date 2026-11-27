@@ -112,6 +112,32 @@ void main() {
     });
     expect(await c.read(muscleSetsInProvider(d(23), d(24)).future), isEmpty);
   });
+
+  test('LOG-04 AC3 AC4 warm-ups count for no muscle; drop sets do', () async {
+    final w = workout('in', d(18), {'Bench_Press': 3});
+    final sessions = FakeSessionRepository()
+      ..finishedList.add(
+        w.copyWith(
+          sets: [
+            w.sets[0].copyWith(kind: SetKind.warmUp),
+            w.sets[1],
+            w.sets[2].copyWith(kind: SetKind.drop),
+          ],
+        ),
+      );
+    final c = ProviderContainer(
+      overrides: [
+        ...signedInOverrides(sessions: sessions),
+        exerciseCatalogProvider.overrideWith(
+          (ref) async => _Catalog({for (final e in libraryExercises) e.id: e}),
+        ),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 24, 8)),
+      ],
+    );
+    addTearDown(c.dispose);
+    final m = await c.read(muscleSetsInProvider(d(17), d(23)).future);
+    expect(m[Muscle.chest], 2);
+  });
 }
 
 class _Catalog extends LibraryCatalog {

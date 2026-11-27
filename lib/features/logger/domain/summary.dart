@@ -1,5 +1,6 @@
 import '../../../core/metrics/strength.dart' as metrics;
 import '../../workout/domain/workout_template.dart';
+import 'set_kinds.dart';
 import 'workout_session.dart';
 
 // What an exercise is measured by on the summary (AC3).
@@ -57,15 +58,20 @@ class WorkoutSummary {
   final double? volumeChange;
 }
 
+// LOG-04 AC3, AC4: drop sets count, warm-ups don't.
 Iterable<metrics.LoggedSet> _working(Iterable<LoggedSet> sets) => [
-  for (final s in sets)
-    if (s.reps case final r?) metrics.LoggedSet(kg: s.kg, reps: r),
+  for (final s in sets) ?forVolume(s),
 ];
 
 double? _volume(Iterable<LoggedSet> sets) {
   final w = _working(sets);
   return w.any((s) => s.isWorking) ? metrics.volume(w) : null;
 }
+
+List<LoggedSet> _counted(Iterable<LoggedSet> sets) => [
+  for (final s in sets)
+    if (s.kind != SetKind.warmUp) s,
+];
 
 Measure _measure(SessionExercise row, List<LoggedSet> sets) {
   if (row.kind == TargetKind.time) return Measure.time;
@@ -93,9 +99,14 @@ WorkoutSummary buildSummary(
   for (final row in s.exercises) {
     final sets = s.setsOf(row.id);
     if (sets.isEmpty) continue;
-    final m = _measure(row, sets);
-    final amount = _amount(m, sets);
-    final last = lastByExercise[row.exerciseId];
+    // LOG-04 AC3: warm-ups count in no total.
+    final counted = _counted(sets);
+    final m = _measure(row, counted);
+    final amount = _amount(m, counted);
+    final last = switch (lastByExercise[row.exerciseId]) {
+      final l? => _counted(l),
+      null => null,
+    };
     exercises.add(
       ExerciseSummary(
         row: row,

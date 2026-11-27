@@ -274,6 +274,44 @@ void main() {
       expect(find.textContaining('Nov 10'), findsNothing);
     });
 
+    testWidgets('LOG-04 AC8 history: best working set, types and the note', (
+      tester,
+    ) async {
+      await openDetail(
+        tester,
+        'Barbell_Squat',
+        finished: [
+          done(15, [
+            squat('w', 60, 5).copyWith(kind: SetKind.warmUp),
+            squat('a', 100, 5).copyWith(toFailure: true),
+            squat('d', 150, 3).copyWith(kind: SetKind.drop),
+          ]).copyWith(
+            exercises: const [
+              SessionExercise(
+                id: 'r',
+                exerciseId: 'Barbell_Squat',
+                name: 'Squat',
+                note: 'Knees out',
+              ),
+            ],
+          ),
+        ],
+      );
+      await scrollTo(tester, find.text('Your history'));
+      await scrollTo(tester, find.textContaining('Nov 15'));
+      expect(
+        find.textContaining(
+          'Nov 15 · 60 kg × 5 (Warm-up), 100 kg × 5 (Failure), '
+          '150 kg × 3 (Drop)',
+        ),
+        findsOneWidget,
+      );
+      await scrollTo(tester, find.text('Last note: Knees out'));
+      expect(find.text('Last note: Knees out'), findsOneWidget);
+      // The drop set's 150 kg is no e1RM: 100 × 5 is the best.
+      expect(find.text('Best estimated 1RM: 117 kg'), findsOneWidget);
+    });
+
     testWidgets('AC7 imperial users see lb', (tester) async {
       await openDetail(
         tester,

@@ -5769,6 +5769,31 @@ class $SessionSetsTable extends SessionSets
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('working'),
+  );
+  static const VerificationMeta _toFailureMeta = const VerificationMeta(
+    'toFailure',
+  );
+  @override
+  late final GeneratedColumn<bool> toFailure = GeneratedColumn<bool>(
+    'to_failure',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("to_failure" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _loggedAtMeta = const VerificationMeta(
     'loggedAt',
   );
@@ -5802,6 +5827,8 @@ class $SessionSetsTable extends SessionSets
     reps,
     seconds,
     isPr,
+    kind,
+    toFailure,
     loggedAt,
     updatedAt,
   ];
@@ -5877,6 +5904,18 @@ class $SessionSetsTable extends SessionSets
         isPr.isAcceptableOrUnknown(data['is_pr']!, _isPrMeta),
       );
     }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('to_failure')) {
+      context.handle(
+        _toFailureMeta,
+        toFailure.isAcceptableOrUnknown(data['to_failure']!, _toFailureMeta),
+      );
+    }
     if (data.containsKey('logged_at')) {
       context.handle(
         _loggedAtMeta,
@@ -5938,6 +5977,14 @@ class $SessionSetsTable extends SessionSets
         DriftSqlType.bool,
         data['${effectivePrefix}is_pr'],
       )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      toFailure: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}to_failure'],
+      )!,
       loggedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}logged_at'],
@@ -5965,6 +6012,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
   final int? reps;
   final int? seconds;
   final bool isPr;
+  final String kind;
+  final bool toFailure;
   final DateTime loggedAt;
   final DateTime updatedAt;
   const SessionSetRow({
@@ -5977,6 +6026,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
     this.reps,
     this.seconds,
     required this.isPr,
+    required this.kind,
+    required this.toFailure,
     required this.loggedAt,
     required this.updatedAt,
   });
@@ -5996,6 +6047,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
       map['seconds'] = Variable<int>(seconds);
     }
     map['is_pr'] = Variable<bool>(isPr);
+    map['kind'] = Variable<String>(kind);
+    map['to_failure'] = Variable<bool>(toFailure);
     map['logged_at'] = Variable<DateTime>(loggedAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -6014,6 +6067,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
           ? const Value.absent()
           : Value(seconds),
       isPr: Value(isPr),
+      kind: Value(kind),
+      toFailure: Value(toFailure),
       loggedAt: Value(loggedAt),
       updatedAt: Value(updatedAt),
     );
@@ -6034,6 +6089,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
       reps: serializer.fromJson<int?>(json['reps']),
       seconds: serializer.fromJson<int?>(json['seconds']),
       isPr: serializer.fromJson<bool>(json['isPr']),
+      kind: serializer.fromJson<String>(json['kind']),
+      toFailure: serializer.fromJson<bool>(json['toFailure']),
       loggedAt: serializer.fromJson<DateTime>(json['loggedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -6051,6 +6108,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
       'reps': serializer.toJson<int?>(reps),
       'seconds': serializer.toJson<int?>(seconds),
       'isPr': serializer.toJson<bool>(isPr),
+      'kind': serializer.toJson<String>(kind),
+      'toFailure': serializer.toJson<bool>(toFailure),
       'loggedAt': serializer.toJson<DateTime>(loggedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -6066,6 +6125,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
     Value<int?> reps = const Value.absent(),
     Value<int?> seconds = const Value.absent(),
     bool? isPr,
+    String? kind,
+    bool? toFailure,
     DateTime? loggedAt,
     DateTime? updatedAt,
   }) => SessionSetRow(
@@ -6078,6 +6139,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
     reps: reps.present ? reps.value : this.reps,
     seconds: seconds.present ? seconds.value : this.seconds,
     isPr: isPr ?? this.isPr,
+    kind: kind ?? this.kind,
+    toFailure: toFailure ?? this.toFailure,
     loggedAt: loggedAt ?? this.loggedAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -6094,6 +6157,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
       reps: data.reps.present ? data.reps.value : this.reps,
       seconds: data.seconds.present ? data.seconds.value : this.seconds,
       isPr: data.isPr.present ? data.isPr.value : this.isPr,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      toFailure: data.toFailure.present ? data.toFailure.value : this.toFailure,
       loggedAt: data.loggedAt.present ? data.loggedAt.value : this.loggedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -6111,6 +6176,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
           ..write('reps: $reps, ')
           ..write('seconds: $seconds, ')
           ..write('isPr: $isPr, ')
+          ..write('kind: $kind, ')
+          ..write('toFailure: $toFailure, ')
           ..write('loggedAt: $loggedAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -6128,6 +6195,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
     reps,
     seconds,
     isPr,
+    kind,
+    toFailure,
     loggedAt,
     updatedAt,
   );
@@ -6144,6 +6213,8 @@ class SessionSetRow extends DataClass implements Insertable<SessionSetRow> {
           other.reps == this.reps &&
           other.seconds == this.seconds &&
           other.isPr == this.isPr &&
+          other.kind == this.kind &&
+          other.toFailure == this.toFailure &&
           other.loggedAt == this.loggedAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -6158,6 +6229,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
   final Value<int?> reps;
   final Value<int?> seconds;
   final Value<bool> isPr;
+  final Value<String> kind;
+  final Value<bool> toFailure;
   final Value<DateTime> loggedAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -6171,6 +6244,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
     this.reps = const Value.absent(),
     this.seconds = const Value.absent(),
     this.isPr = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.toFailure = const Value.absent(),
     this.loggedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -6185,6 +6260,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
     this.reps = const Value.absent(),
     this.seconds = const Value.absent(),
     this.isPr = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.toFailure = const Value.absent(),
     required DateTime loggedAt,
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -6206,6 +6283,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
     Expression<int>? reps,
     Expression<int>? seconds,
     Expression<bool>? isPr,
+    Expression<String>? kind,
+    Expression<bool>? toFailure,
     Expression<DateTime>? loggedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -6220,6 +6299,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
       if (reps != null) 'reps': reps,
       if (seconds != null) 'seconds': seconds,
       if (isPr != null) 'is_pr': isPr,
+      if (kind != null) 'kind': kind,
+      if (toFailure != null) 'to_failure': toFailure,
       if (loggedAt != null) 'logged_at': loggedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -6236,6 +6317,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
     Value<int?>? reps,
     Value<int?>? seconds,
     Value<bool>? isPr,
+    Value<String>? kind,
+    Value<bool>? toFailure,
     Value<DateTime>? loggedAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -6250,6 +6333,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
       reps: reps ?? this.reps,
       seconds: seconds ?? this.seconds,
       isPr: isPr ?? this.isPr,
+      kind: kind ?? this.kind,
+      toFailure: toFailure ?? this.toFailure,
       loggedAt: loggedAt ?? this.loggedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -6286,6 +6371,12 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
     if (isPr.present) {
       map['is_pr'] = Variable<bool>(isPr.value);
     }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (toFailure.present) {
+      map['to_failure'] = Variable<bool>(toFailure.value);
+    }
     if (loggedAt.present) {
       map['logged_at'] = Variable<DateTime>(loggedAt.value);
     }
@@ -6310,6 +6401,8 @@ class SessionSetsCompanion extends UpdateCompanion<SessionSetRow> {
           ..write('reps: $reps, ')
           ..write('seconds: $seconds, ')
           ..write('isPr: $isPr, ')
+          ..write('kind: $kind, ')
+          ..write('toFailure: $toFailure, ')
           ..write('loggedAt: $loggedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -12406,6 +12499,8 @@ typedef $$SessionSetsTableCreateCompanionBuilder =
       Value<int?> reps,
       Value<int?> seconds,
       Value<bool> isPr,
+      Value<String> kind,
+      Value<bool> toFailure,
       required DateTime loggedAt,
       required DateTime updatedAt,
       Value<int> rowid,
@@ -12421,6 +12516,8 @@ typedef $$SessionSetsTableUpdateCompanionBuilder =
       Value<int?> reps,
       Value<int?> seconds,
       Value<bool> isPr,
+      Value<String> kind,
+      Value<bool> toFailure,
       Value<DateTime> loggedAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -12477,6 +12574,16 @@ class $$SessionSetsTableFilterComposer
 
   ColumnFilters<bool> get isPr => $composableBuilder(
     column: $table.isPr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get toFailure => $composableBuilder(
+    column: $table.toFailure,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -12545,6 +12652,16 @@ class $$SessionSetsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get toFailure => $composableBuilder(
+    column: $table.toFailure,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get loggedAt => $composableBuilder(
     column: $table.loggedAt,
     builder: (column) => ColumnOrderings(column),
@@ -12594,6 +12711,12 @@ class $$SessionSetsTableAnnotationComposer
   GeneratedColumn<bool> get isPr =>
       $composableBuilder(column: $table.isPr, builder: (column) => column);
 
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<bool> get toFailure =>
+      $composableBuilder(column: $table.toFailure, builder: (column) => column);
+
   GeneratedColumn<DateTime> get loggedAt =>
       $composableBuilder(column: $table.loggedAt, builder: (column) => column);
 
@@ -12641,6 +12764,8 @@ class $$SessionSetsTableTableManager
                 Value<int?> reps = const Value.absent(),
                 Value<int?> seconds = const Value.absent(),
                 Value<bool> isPr = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<bool> toFailure = const Value.absent(),
                 Value<DateTime> loggedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -12654,6 +12779,8 @@ class $$SessionSetsTableTableManager
                 reps: reps,
                 seconds: seconds,
                 isPr: isPr,
+                kind: kind,
+                toFailure: toFailure,
                 loggedAt: loggedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -12669,6 +12796,8 @@ class $$SessionSetsTableTableManager
                 Value<int?> reps = const Value.absent(),
                 Value<int?> seconds = const Value.absent(),
                 Value<bool> isPr = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<bool> toFailure = const Value.absent(),
                 required DateTime loggedAt,
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -12682,6 +12811,8 @@ class $$SessionSetsTableTableManager
                 reps: reps,
                 seconds: seconds,
                 isPr: isPr,
+                kind: kind,
+                toFailure: toFailure,
                 loggedAt: loggedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

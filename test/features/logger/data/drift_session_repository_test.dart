@@ -652,4 +652,135 @@ void main() {
       expect([for (final e in since) e.date.day], [4, 3]);
     });
   });
+
+  group('LOG-04 set kinds and notes', () {
+    test('AC1 logged with a kind and failure, changed later', () async {
+      await repo.start(draft('s1'));
+      await repo.logSet('s1', set('w', 1, 40).copyWith(kind: SetKind.warmUp));
+      await repo.logSet('s1', set('a', 2, 80).copyWith(toFailure: true));
+      var sets = (await repo.watchActive().first)!.sets;
+      expect(
+        [for (final x in sets) (x.kind, x.toFailure)],
+        [(SetKind.warmUp, false), (SetKind.working, true)],
+      );
+      await repo.markSet('a', kind: SetKind.drop, toFailure: false);
+      sets = (await repo.watchActive().first)!.sets;
+      expect((sets.last.kind, sets.last.toFailure), (SetKind.drop, false));
+    });
+
+    test('AC1 AC6 a row keeps its note and pending marks', () async {
+      await repo.start(draft('s1'));
+      final rows = (await repo.watchActive().first)!.exercises;
+      await repo.setExercises('s1', [
+        rows.first.copyWith(
+          note: 'Left shoulder tight',
+          marks: const {
+            1: SetMark(kind: SetKind.warmUp),
+            4: SetMark(toFailure: true),
+          },
+        ),
+        rows.last,
+      ]);
+      final back = (await repo.watchActive().first)!.exercises;
+      expect(back.first.note, 'Left shoulder tight');
+      expect(back.first.marks, const {
+        1: SetMark(kind: SetKind.warmUp),
+        4: SetMark(toFailure: true),
+      });
+      expect(back.last.note, isNull);
+      expect(back.last.marks, isEmpty);
+    });
+
+    test(
+      'AC7 the note from the last finished workout, if it has one',
+      () async {
+        Future<void> finished(String id, DateTime day, String? note) async {
+          final r = DriftSessionRepository(
+            db,
+            days,
+            now: () => day.add(const Duration(hours: 10)),
+          );
+          await r.start(draft(id, date: day));
+          final rows = (await r.watchActive().first)!.exercises;
+          await r.setExercises(id, [
+            rows.first.copyWith(note: note),
+            rows.last,
+          ]);
+          await r.logSet(id, set('$id-1', 1, 80));
+          await r.finish(id);
+        }
+
+        await finished('a', DateTime.utc(2026, 11, 2), 'Use the wide grip');
+        await finished('b', DateTime.utc(2026, 11, 9), 'Elbows in');
+        await finished('c', DateTime.utc(2026, 11, 16), null);
+        // The last workout had none: an older note doesn't come back.
+        expect(
+          await repo.lastNotes(['bench', 'dips'], DateTime.utc(2026, 11, 23)),
+          isEmpty,
+        );
+        expect(await repo.lastNotes(['bench'], DateTime.utc(2026, 11, 16)), {
+          'bench': 'Elbows in',
+        });
+      },
+    );
+
+    test('edge a PR set turned warm-up is no PR at Finish; warm-ups only '
+        'still finish the day', () async {
+      final r1 = DriftSessionRepository(
+        db,
+        days,
+        now: () => DateTime.utc(2026, 11, 16, 10),
+      );
+      await r1.start(draft('a', date: DateTime.utc(2026, 11, 16)));
+      await r1.logSet('a', set('a1', 1, 80));
+      await r1.finish('a');
+
+      await repo.start(draft('b'));
+      await repo.logSet('b', set('b1', 1, 100));
+      await repo.markSet('b1', kind: SetKind.warmUp, toFailure: false);
+      await repo.logSet('b', set('b2', 2, 40).copyWith(kind: SetKind.warmUp));
+      await repo.finish('b');
+      final done = await repo.finished('b');
+      expect(done!.sets.where((x) => x.isPr), isEmpty);
+      expect(
+        (await days.watchSince('c1', mon).first).single.status,
+        DayStatus.done,
+      );
+    });
+
+    test(
+      'AC9 rows and sets from before LOG-04 read as working, no notes',
+      () async {
+        await repo.start(draft('s1'));
+        await db.customStatement(
+          "UPDATE workout_sessions SET exercises = ? WHERE id = 's1'",
+          [
+            jsonEncode([
+              {
+                'id': 'r1',
+                'exerciseId': 'bench',
+                'name': 'Bench Press',
+                'plannedSets': 3,
+                'kind': 'reps',
+                'repMin': 8,
+                'repMax': 12,
+                'seconds': 45,
+                'targetKg': null,
+                'bodyweight': false,
+              },
+            ]),
+          ],
+        );
+        await repo.logSet('s1', set('a', 1, 80));
+        await db.customStatement("UPDATE session_sets SET kind = 'old'");
+        final s = (await repo.watchActive().first)!;
+        expect(s.exercises.single.note, isNull);
+        expect(s.exercises.single.marks, isEmpty);
+        expect(
+          (s.sets.single.kind, s.sets.single.toFailure),
+          (SetKind.working, false),
+        );
+      },
+    );
+  });
 }

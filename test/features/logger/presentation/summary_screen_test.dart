@@ -227,6 +227,33 @@ void main() {
       expect(find.text('1:00 min'), findsOneWidget);
     });
 
+    testWidgets('LOG-04 AC8 set types, failure and the exercise note', (
+      tester,
+    ) async {
+      final marked = today.copyWith(
+        exercises: [
+          squat.copyWith(note: 'Elbows in'),
+          plank,
+        ],
+        sets: [
+          sq('t0', 1, 60).copyWith(kind: SetKind.warmUp),
+          sq('t1', 2, 105).copyWith(toFailure: true),
+          sq('t2', 3, 80).copyWith(kind: SetKind.drop, toFailure: true),
+        ],
+      );
+      await openSummary(tester, finished: [previous, marked]);
+      expect(find.text('Elbows in'), findsOneWidget);
+      expect(
+        find.text(
+          '60 kg × 5 (Warm-up), 105 kg × 5 (Failure), '
+          '80 kg × 5 (Drop, Failure)',
+        ),
+        findsOneWidget,
+      );
+      // Volume: the warm-up is left out (525 + 400).
+      expect(find.textContaining('925 kg'), findsWidgets);
+    });
+
     testWidgets('AC4 PRs listed at the top in text; none, no section', (
       tester,
     ) async {

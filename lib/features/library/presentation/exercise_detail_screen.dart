@@ -10,6 +10,7 @@ import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../app/widgets/rf_chip.dart';
+import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../logger/data/providers.dart';
 import '../../logger/domain/session_repository.dart';
@@ -318,13 +319,35 @@ class _History extends ConsumerWidget {
     if (entries.isEmpty) return line(l10n.exerciseNotDone, muted: true);
 
     String setText(ExerciseLogEntry x) {
-      final b = _best(x.sets);
+      // LOG-04 AC3, AC4: the best working set, if there is one.
+      final working = [
+        for (final s in x.sets)
+          if (s.kind == SetKind.working) s,
+      ];
+      // A workout with typed or flagged sets lists each one (AC8); a
+      // plain one keeps its best set (EXL-02).
+      if (x.sets.any((s) => s.kind != SetKind.working || s.toFailure)) {
+        return [
+          for (final s in x.sets) markedSetText(l10n, row, s, units),
+        ].join(', ');
+      }
+      final b = _best(working.isEmpty ? x.sets : working);
       return shortSetText(l10n, row, (
         kg: b.kg,
         reps: b.reps,
         seconds: b.seconds,
       ), units);
     }
+
+    // LOG-04 AC8: the latest note on this exercise.
+    final note = ref
+        .watch(
+          lastNoteProvider(
+            exercise.id,
+            ref.watch(todayProvider).add(const Duration(days: 1)),
+          ),
+        )
+        .value;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -347,6 +370,7 @@ class _History extends ConsumerWidget {
               ),
             ),
           ),
+        if (note != null) line(l10n.exerciseLastNote(note), muted: true),
       ],
     );
   }

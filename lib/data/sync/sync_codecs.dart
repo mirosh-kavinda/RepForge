@@ -196,7 +196,12 @@ class SessionCodec extends SyncCodec<$WorkoutSessionsTable, SessionRow> {
       b.insertAllOnConflictUpdate(db.sessionSets, [
         for (final s in sets)
           SessionSetRow.fromJson(
-            Map<String, dynamic>.from(s as Map),
+            // LOG-04 AC9: sets backed up before set kinds are working sets.
+            {
+              'kind': 'working',
+              'toFailure': false,
+              ...Map<String, dynamic>.from(s as Map),
+            },
             serializer: utc,
           ),
       ]);

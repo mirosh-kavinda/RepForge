@@ -1,6 +1,7 @@
 import '../../../core/metrics/strength.dart' as metrics;
 import '../../body/domain/body_snapshot.dart';
 import '../../logger/domain/session_repository.dart';
+import '../../logger/domain/set_kinds.dart';
 import '../../logger/domain/workout_session.dart';
 
 // AC1: counted back from today; null days = everything.
@@ -64,10 +65,9 @@ class StrengthSeries {
   double? get change => changeOf(points);
 }
 
-double? _e1rm(Iterable<LoggedSet> sets) => metrics.bestE1rm([
-  for (final s in sets)
-    if (s.reps case final r?) metrics.LoggedSet(kg: s.kg, reps: r),
-]);
+// LOG-04 AC3, AC4: working sets only.
+double? _e1rm(Iterable<LoggedSet> sets) =>
+    metrics.bestE1rm([for (final s in sets) ?forStrength(s)]);
 
 // AC2: one point per finished workout in the range.
 StrengthSeries strengthSeries(List<ExerciseLogEntry> entries, DateTime? from) {
@@ -75,7 +75,12 @@ StrengthSeries strengthSeries(List<ExerciseLogEntry> entries, DateTime? from) {
     for (final e in entries)
       if (_inRange(e.date, from)) e,
   ]..sort((a, b) => a.date.compareTo(b.date));
-  final all = [for (final e in inRange) ...e.sets];
+  // LOG-04 AC3, AC4: warm-ups and drop sets are never the best set.
+  final all = [
+    for (final e in inRange)
+      for (final s in e.sets)
+        if (s.kind == SetKind.working) s,
+  ];
 
   final measure = all.any((s) => _e1rm([s]) != null)
       ? StrengthMeasure.e1rm
@@ -114,7 +119,12 @@ StrengthSeries strengthSeries(List<ExerciseLogEntry> entries, DateTime? from) {
     measure: measure,
     points: [
       for (final e in inRange)
-        if (valueOf(e.sets) case final v?) ChartPoint(e.date, v),
+        if (valueOf([
+              for (final s in e.sets)
+                if (s.kind == SetKind.working) s,
+            ])
+            case final v?)
+          ChartPoint(e.date, v),
     ],
     bestSet: bestSet,
   );
@@ -144,10 +154,9 @@ List<ChartPoint> weeklyVolume(
   if (start == null) return const [];
   final byWeek = <DateTime, List<metrics.LoggedSet>>{};
   for (final x in kept) {
-    if (x.set.reps case final r?) {
-      (byWeek[weekStart(x.date)] ??= []).add(
-        metrics.LoggedSet(kg: x.set.kg, reps: r),
-      );
+    // LOG-04 AC3: warm-ups add nothing.
+    if (forVolume(x.set) case final v?) {
+      (byWeek[weekStart(x.date)] ??= []).add(v);
     }
   }
   return [

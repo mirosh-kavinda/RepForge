@@ -10,6 +10,7 @@ import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/library/presentation/exercise_picker_screen.dart';
 import 'package:repforge/features/logger/domain/workout_session.dart';
 import 'package:repforge/features/logger/presentation/logger_screen.dart';
+import 'package:repforge/features/logger/presentation/set_row.dart';
 import 'package:repforge/features/logger/presentation/summary_screen.dart';
 import 'package:repforge/features/schedule/domain/cycle.dart';
 import 'package:repforge/features/schedule/domain/day_record.dart';
@@ -582,7 +583,19 @@ void main() {
         },
       );
       expect(find.textContaining('Last: 110 kg'), findsOneWidget);
-      expect(find.textContaining('Last:'), findsNWidgets(2), reason: 'set 2');
+      // Set 2 had no set last time: no ghost line on it.
+      expect(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) =>
+                w is SetRow &&
+                w.row.exerciseId == 'Barbell_Squat' &&
+                w.setNo == 2,
+          ),
+          matching: find.textContaining('Last:'),
+        ),
+        findsNothing,
+      );
       await tester.scrollUntilVisible(
         find.text('Last: 40 s'),
         200,

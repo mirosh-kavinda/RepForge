@@ -2,16 +2,15 @@ import '../../../core/metrics/projection.dart';
 import '../../../core/metrics/strength.dart' as metrics;
 import '../../body/domain/body_snapshot.dart';
 import '../../logger/domain/session_repository.dart';
+import '../../logger/domain/set_kinds.dart';
 import 'goal.dart';
 
 // Edge: one point per finished workout, its best estimated 1RM; sets that
-// give none (> 12 reps, no weight) are left out. Oldest first.
+// give none (> 12 reps, no weight, LOG-04 warm-up or drop) are left out.
+// Oldest first.
 List<Measurement> strengthHistory(List<ExerciseLogEntry> log) => [
   for (final e in [...log]..sort((a, b) => a.date.compareTo(b.date)))
-    if (metrics.bestE1rm([
-          for (final x in e.sets)
-            if (x.reps case final r?) metrics.LoggedSet(kg: x.kg, reps: r),
-        ])
+    if (metrics.bestE1rm([for (final x in e.sets) ?forStrength(x)])
         case final v?)
       Measurement(e.date, v),
 ];

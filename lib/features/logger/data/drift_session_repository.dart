@@ -39,6 +39,12 @@ class DriftSessionRepository implements SessionRepository {
         'bodyweight': r.bodyweight,
         'restSec': r.restSec,
         'superset': r.superset,
+        if (r.note != null) 'note': r.note,
+        if (r.marks.isNotEmpty)
+          'marks': {
+            for (final MapEntry(key: n, value: m) in r.marks.entries)
+              '$n': {'kind': m.kind.name, 'toFailure': m.toFailure},
+          },
       },
   ]);
 
@@ -57,8 +63,21 @@ class DriftSessionRepository implements SessionRepository {
         bodyweight: j['bodyweight']! as bool,
         restSec: (j['restSec'] as int?) ?? 120,
         superset: j['superset'] as String?,
+        note: j['note'] as String?,
+        marks: {
+          for (final MapEntry(key: n, value: m)
+              in ((j['marks'] as Map?) ?? const {}).entries)
+            int.parse(n as String): SetMark(
+              kind: _kind((m as Map)['kind'] as String?),
+              toFailure: (m['toFailure'] as bool?) ?? false,
+            ),
+        },
       ),
   ];
+
+  // AC9: anything unknown or missing is a working set.
+  static SetKind _kind(String? name) =>
+      SetKind.values.asNameMap()[name] ?? SetKind.working;
 
   static String? _encodeRest(Rest? r) => r == null
       ? null
@@ -92,6 +111,8 @@ class DriftSessionRepository implements SessionRepository {
     reps: r.reps,
     seconds: r.seconds,
     isPr: r.isPr,
+    kind: _kind(r.kind),
+    toFailure: r.toFailure,
   );
 
   SimpleSelectStatement<$WorkoutSessionsTable, SessionRow> _inProgress() =>
@@ -297,6 +318,8 @@ class DriftSessionRepository implements SessionRepository {
           kg: s.kg,
           reps: Value(s.reps),
           seconds: Value(s.seconds),
+          kind: Value(s.kind.name),
+          toFailure: Value(s.toFailure),
           loggedAt: _now().toUtc(),
           updatedAt: _now().toUtc(),
         ),
@@ -316,6 +339,56 @@ class DriftSessionRepository implements SessionRepository {
       updatedAt: Value(_now().toUtc()),
     ),
   );
+
+  @override
+  Future<void> markSet(
+    String id, {
+    required SetKind kind,
+    required bool toFailure,
+  }) => (_db.update(_db.sessionSets)..where((s) => s.id.equals(id))).write(
+    SessionSetsCompanion(
+      kind: Value(kind.name),
+      toFailure: Value(toFailure),
+      updatedAt: Value(_now().toUtc()),
+    ),
+  );
+
+  @override
+  Future<Map<String, String>> lastNotes(
+    Iterable<String> exerciseIds,
+    DateTime before,
+  ) async {
+    final out = <String, String>{};
+    for (final exerciseId in exerciseIds.toSet()) {
+      final q =
+          _db.selectOnly(_db.workoutSessions, distinct: true).join([
+              innerJoin(
+                _db.sessionSets,
+                _db.sessionSets.sessionId.equalsExp(_db.workoutSessions.id),
+                useColumns: false,
+              ),
+            ])
+            ..addColumns([
+              _db.workoutSessions.exercises,
+              _db.workoutSessions.endedAt,
+            ])
+            ..where(
+              _db.sessionSets.exerciseId.equals(exerciseId) &
+                  _db.workoutSessions.endedAt.isSmallerThanValue(before) &
+                  _db.workoutSessions.deletedAt.isNull(),
+            )
+            ..orderBy([OrderingTerm.desc(_db.workoutSessions.endedAt)]);
+      q.limit(1);
+      final r = await q.getSingleOrNull();
+      if (r == null) continue;
+      final note = _decode(r.read(_db.workoutSessions.exercises)!)
+          .where((x) => x.exerciseId == exerciseId && x.note != null)
+          .firstOrNull
+          ?.note;
+      if (note != null) out[exerciseId] = note;
+    }
+    return out;
+  }
 
   @override
   Future<void> deleteSet(String id) =>

@@ -198,6 +198,41 @@ void main() {
       expect(await b.select(b.sessionSets).get(), hasLength(2));
     });
 
+    test(
+      'LOG-04 AC10 kinds ride in the workout; old documents read as working',
+      () async {
+        await seed(a);
+        await a.customStatement(
+          "UPDATE session_sets SET kind = 'warmUp', to_failure = 1",
+        );
+        final doc = await syncCodecs(
+          a,
+        )['session']!.toRemote(a, 's', withBody: true);
+        final sets = (doc!['sets']! as List).cast<Map<String, Object?>>();
+        expect(
+          {for (final x in sets) (x['kind'], x['toFailure'])},
+          {('warmUp', true)},
+        );
+        final old = {
+          ...doc,
+          'sets': [
+            for (final x in sets)
+              {...x}
+                ..remove('kind')
+                ..remove('toFailure'),
+          ],
+        };
+        await syncCodecs(b)['session']!.apply(b, 's', old);
+        expect(
+          {
+            for (final r in await b.select(b.sessionSets).get())
+              (r.kind, r.toFailure),
+          },
+          {('working', false)},
+        );
+      },
+    );
+
     test('AC7 body fields stay home; pulling keeps the local ones', () async {
       await seed(a);
       final codec = syncCodecs(a)['userProfile']!;

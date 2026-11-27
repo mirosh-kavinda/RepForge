@@ -23,6 +23,20 @@ abstract interface class SessionRepository {
 
   Future<void> deleteSet(String id);
 
+  // LOG-04 AC1: a logged set's kind and to-failure flag.
+  Future<void> markSet(
+    String id, {
+    required SetKind kind,
+    required bool toFailure,
+  });
+
+  // LOG-04 AC7: per exercise, its note in the last finished workout before
+  // [before] that has it, when that workout has a note on it.
+  Future<Map<String, String>> lastNotes(
+    Iterable<String> exerciseIds,
+    DateTime before,
+  );
+
   // Replaces the workout copy's rows (+ Set, add, swap; AC6, AC7).
   Future<void> setExercises(String sessionId, List<SessionExercise> rows);
 

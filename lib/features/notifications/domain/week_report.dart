@@ -1,6 +1,7 @@
 import '../../../core/metrics/adherence.dart' as m;
 import '../../../core/metrics/strength.dart' as metrics;
 import '../../body/domain/body_snapshot.dart';
+import '../../logger/domain/set_kinds.dart';
 import '../../progress/domain/adherence_rules.dart';
 import '../../progress/domain/progress_rules.dart';
 
@@ -38,10 +39,9 @@ class WeekReport {
 bool _within(DateTime d, DateTime from, DateTime to) =>
     !d.isBefore(from) && !d.isAfter(to);
 
-double _volume(Iterable<DatedSet> sets) => metrics.volume([
-  for (final x in sets)
-    if (x.set.reps case final r?) metrics.LoggedSet(kg: x.set.kg, reps: r),
-]);
+// LOG-04 AC3, AC4: drop sets count, warm-ups don't.
+double _volume(Iterable<DatedSet> sets) =>
+    metrics.volume([for (final x in sets) ?forVolume(x.set)]);
 
 // [history] oldest first as [dayHistory] gives it; [stillPlanned] the
 // week's training days not yet reached (they count as planned, AC2).

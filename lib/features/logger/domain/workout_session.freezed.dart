@@ -12,11 +12,273 @@ part of 'workout_session.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$SetMark {
+
+ SetKind get kind; bool get toFailure;
+/// Create a copy of SetMark
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SetMarkCopyWith<SetMark> get copyWith => _$SetMarkCopyWithImpl<SetMark>(this as SetMark, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SetMark&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.toFailure, toFailure) || other.toFailure == toFailure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,kind,toFailure);
+
+@override
+String toString() {
+  return 'SetMark(kind: $kind, toFailure: $toFailure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SetMarkCopyWith<$Res>  {
+  factory $SetMarkCopyWith(SetMark value, $Res Function(SetMark) _then) = _$SetMarkCopyWithImpl;
+@useResult
+$Res call({
+ SetKind kind, bool toFailure
+});
+
+
+
+
+}
+/// @nodoc
+class _$SetMarkCopyWithImpl<$Res>
+    implements $SetMarkCopyWith<$Res> {
+  _$SetMarkCopyWithImpl(this._self, this._then);
+
+  final SetMark _self;
+  final $Res Function(SetMark) _then;
+
+/// Create a copy of SetMark
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? toFailure = null,}) {
+  return _then(_self.copyWith(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SetKind,toFailure: null == toFailure ? _self.toFailure : toFailure // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SetMark].
+extension SetMarkPatterns on SetMark {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SetMark value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SetMark() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SetMark value)  $default,){
+final _that = this;
+switch (_that) {
+case _SetMark():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SetMark value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SetMark() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SetKind kind,  bool toFailure)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SetMark() when $default != null:
+return $default(_that.kind,_that.toFailure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SetKind kind,  bool toFailure)  $default,) {final _that = this;
+switch (_that) {
+case _SetMark():
+return $default(_that.kind,_that.toFailure);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SetKind kind,  bool toFailure)?  $default,) {final _that = this;
+switch (_that) {
+case _SetMark() when $default != null:
+return $default(_that.kind,_that.toFailure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _SetMark implements SetMark {
+  const _SetMark({this.kind = SetKind.working, this.toFailure = false});
+  
+
+@override@JsonKey() final  SetKind kind;
+@override@JsonKey() final  bool toFailure;
+
+/// Create a copy of SetMark
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SetMarkCopyWith<_SetMark> get copyWith => __$SetMarkCopyWithImpl<_SetMark>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SetMark&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.toFailure, toFailure) || other.toFailure == toFailure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,kind,toFailure);
+
+@override
+String toString() {
+  return 'SetMark(kind: $kind, toFailure: $toFailure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SetMarkCopyWith<$Res> implements $SetMarkCopyWith<$Res> {
+  factory _$SetMarkCopyWith(_SetMark value, $Res Function(_SetMark) _then) = __$SetMarkCopyWithImpl;
+@override @useResult
+$Res call({
+ SetKind kind, bool toFailure
+});
+
+
+
+
+}
+/// @nodoc
+class __$SetMarkCopyWithImpl<$Res>
+    implements _$SetMarkCopyWith<$Res> {
+  __$SetMarkCopyWithImpl(this._self, this._then);
+
+  final _SetMark _self;
+  final $Res Function(_SetMark) _then;
+
+/// Create a copy of SetMark
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? toFailure = null,}) {
+  return _then(_SetMark(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SetKind,toFailure: null == toFailure ? _self.toFailure : toFailure // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$SessionExercise {
 
  String get id; String get exerciseId; String get name; int get plannedSets; TargetKind get kind; int get repMin; int get repMax; int get seconds; double? get targetKg;// "Body only" equipment: 0 kg reads Bodyweight (edge).
  bool get bodyweight;// LOG-03: rest after its sets, and the superset group it belongs to.
- int get restSec; String? get superset;
+ int get restSec; String? get superset;// LOG-04 AC6: this workout's note on the exercise.
+ String? get note;// LOG-04 AC1: by set number, for sets not logged yet.
+ Map<int, SetMark> get marks;
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,16 +289,16 @@ $SessionExerciseCopyWith<SessionExercise> get copyWith => _$SessionExerciseCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.name, name) || other.name == name)&&(identical(other.plannedSets, plannedSets) || other.plannedSets == plannedSets)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.repMin, repMin) || other.repMin == repMin)&&(identical(other.repMax, repMax) || other.repMax == repMax)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.targetKg, targetKg) || other.targetKg == targetKg)&&(identical(other.bodyweight, bodyweight) || other.bodyweight == bodyweight)&&(identical(other.restSec, restSec) || other.restSec == restSec)&&(identical(other.superset, superset) || other.superset == superset));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.name, name) || other.name == name)&&(identical(other.plannedSets, plannedSets) || other.plannedSets == plannedSets)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.repMin, repMin) || other.repMin == repMin)&&(identical(other.repMax, repMax) || other.repMax == repMax)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.targetKg, targetKg) || other.targetKg == targetKg)&&(identical(other.bodyweight, bodyweight) || other.bodyweight == bodyweight)&&(identical(other.restSec, restSec) || other.restSec == restSec)&&(identical(other.superset, superset) || other.superset == superset)&&(identical(other.note, note) || other.note == note)&&const DeepCollectionEquality().equals(other.marks, marks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,exerciseId,name,plannedSets,kind,repMin,repMax,seconds,targetKg,bodyweight,restSec,superset);
+int get hashCode => Object.hash(runtimeType,id,exerciseId,name,plannedSets,kind,repMin,repMax,seconds,targetKg,bodyweight,restSec,superset,note,const DeepCollectionEquality().hash(marks));
 
 @override
 String toString() {
-  return 'SessionExercise(id: $id, exerciseId: $exerciseId, name: $name, plannedSets: $plannedSets, kind: $kind, repMin: $repMin, repMax: $repMax, seconds: $seconds, targetKg: $targetKg, bodyweight: $bodyweight, restSec: $restSec, superset: $superset)';
+  return 'SessionExercise(id: $id, exerciseId: $exerciseId, name: $name, plannedSets: $plannedSets, kind: $kind, repMin: $repMin, repMax: $repMax, seconds: $seconds, targetKg: $targetKg, bodyweight: $bodyweight, restSec: $restSec, superset: $superset, note: $note, marks: $marks)';
 }
 
 
@@ -47,7 +309,7 @@ abstract mixin class $SessionExerciseCopyWith<$Res>  {
   factory $SessionExerciseCopyWith(SessionExercise value, $Res Function(SessionExercise) _then) = _$SessionExerciseCopyWithImpl;
 @useResult
 $Res call({
- String id, String exerciseId, String name, int plannedSets, TargetKind kind, int repMin, int repMax, int seconds, double? targetKg, bool bodyweight, int restSec, String? superset
+ String id, String exerciseId, String name, int plannedSets, TargetKind kind, int repMin, int repMax, int seconds, double? targetKg, bool bodyweight, int restSec, String? superset, String? note, Map<int, SetMark> marks
 });
 
 
@@ -64,7 +326,7 @@ class _$SessionExerciseCopyWithImpl<$Res>
 
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? exerciseId = null,Object? name = null,Object? plannedSets = null,Object? kind = null,Object? repMin = null,Object? repMax = null,Object? seconds = null,Object? targetKg = freezed,Object? bodyweight = null,Object? restSec = null,Object? superset = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? exerciseId = null,Object? name = null,Object? plannedSets = null,Object? kind = null,Object? repMin = null,Object? repMax = null,Object? seconds = null,Object? targetKg = freezed,Object? bodyweight = null,Object? restSec = null,Object? superset = freezed,Object? note = freezed,Object? marks = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,exerciseId: null == exerciseId ? _self.exerciseId : exerciseId // ignore: cast_nullable_to_non_nullable
@@ -78,7 +340,9 @@ as int,targetKg: freezed == targetKg ? _self.targetKg : targetKg // ignore: cast
 as double?,bodyweight: null == bodyweight ? _self.bodyweight : bodyweight // ignore: cast_nullable_to_non_nullable
 as bool,restSec: null == restSec ? _self.restSec : restSec // ignore: cast_nullable_to_non_nullable
 as int,superset: freezed == superset ? _self.superset : superset // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,marks: null == marks ? _self.marks : marks // ignore: cast_nullable_to_non_nullable
+as Map<int, SetMark>,
   ));
 }
 
@@ -163,10 +427,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset,  String? note,  Map<int, SetMark> marks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionExercise() when $default != null:
-return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset);case _:
+return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset,_that.note,_that.marks);case _:
   return orElse();
 
 }
@@ -184,10 +448,10 @@ return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kin
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset,  String? note,  Map<int, SetMark> marks)  $default,) {final _that = this;
 switch (_that) {
 case _SessionExercise():
-return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset);case _:
+return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset,_that.note,_that.marks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +468,10 @@ return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kin
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String exerciseId,  String name,  int plannedSets,  TargetKind kind,  int repMin,  int repMax,  int seconds,  double? targetKg,  bool bodyweight,  int restSec,  String? superset,  String? note,  Map<int, SetMark> marks)?  $default,) {final _that = this;
 switch (_that) {
 case _SessionExercise() when $default != null:
-return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset);case _:
+return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kind,_that.repMin,_that.repMax,_that.seconds,_that.targetKg,_that.bodyweight,_that.restSec,_that.superset,_that.note,_that.marks);case _:
   return null;
 
 }
@@ -219,7 +483,7 @@ return $default(_that.id,_that.exerciseId,_that.name,_that.plannedSets,_that.kin
 
 
 class _SessionExercise implements SessionExercise {
-  const _SessionExercise({required this.id, required this.exerciseId, required this.name, this.plannedSets = 3, this.kind = TargetKind.reps, this.repMin = 8, this.repMax = 12, this.seconds = 45, this.targetKg, this.bodyweight = false, this.restSec = 120, this.superset});
+  const _SessionExercise({required this.id, required this.exerciseId, required this.name, this.plannedSets = 3, this.kind = TargetKind.reps, this.repMin = 8, this.repMax = 12, this.seconds = 45, this.targetKg, this.bodyweight = false, this.restSec = 120, this.superset, this.note, final  Map<int, SetMark> marks = const <int, SetMark>{}}): _marks = marks;
   
 
 @override final  String id;
@@ -236,6 +500,17 @@ class _SessionExercise implements SessionExercise {
 // LOG-03: rest after its sets, and the superset group it belongs to.
 @override@JsonKey() final  int restSec;
 @override final  String? superset;
+// LOG-04 AC6: this workout's note on the exercise.
+@override final  String? note;
+// LOG-04 AC1: by set number, for sets not logged yet.
+ final  Map<int, SetMark> _marks;
+// LOG-04 AC1: by set number, for sets not logged yet.
+@override@JsonKey() Map<int, SetMark> get marks {
+  if (_marks is EqualUnmodifiableMapView) return _marks;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_marks);
+}
+
 
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +522,16 @@ _$SessionExerciseCopyWith<_SessionExercise> get copyWith => __$SessionExerciseCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.name, name) || other.name == name)&&(identical(other.plannedSets, plannedSets) || other.plannedSets == plannedSets)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.repMin, repMin) || other.repMin == repMin)&&(identical(other.repMax, repMax) || other.repMax == repMax)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.targetKg, targetKg) || other.targetKg == targetKg)&&(identical(other.bodyweight, bodyweight) || other.bodyweight == bodyweight)&&(identical(other.restSec, restSec) || other.restSec == restSec)&&(identical(other.superset, superset) || other.superset == superset));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.name, name) || other.name == name)&&(identical(other.plannedSets, plannedSets) || other.plannedSets == plannedSets)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.repMin, repMin) || other.repMin == repMin)&&(identical(other.repMax, repMax) || other.repMax == repMax)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.targetKg, targetKg) || other.targetKg == targetKg)&&(identical(other.bodyweight, bodyweight) || other.bodyweight == bodyweight)&&(identical(other.restSec, restSec) || other.restSec == restSec)&&(identical(other.superset, superset) || other.superset == superset)&&(identical(other.note, note) || other.note == note)&&const DeepCollectionEquality().equals(other._marks, _marks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,exerciseId,name,plannedSets,kind,repMin,repMax,seconds,targetKg,bodyweight,restSec,superset);
+int get hashCode => Object.hash(runtimeType,id,exerciseId,name,plannedSets,kind,repMin,repMax,seconds,targetKg,bodyweight,restSec,superset,note,const DeepCollectionEquality().hash(_marks));
 
 @override
 String toString() {
-  return 'SessionExercise(id: $id, exerciseId: $exerciseId, name: $name, plannedSets: $plannedSets, kind: $kind, repMin: $repMin, repMax: $repMax, seconds: $seconds, targetKg: $targetKg, bodyweight: $bodyweight, restSec: $restSec, superset: $superset)';
+  return 'SessionExercise(id: $id, exerciseId: $exerciseId, name: $name, plannedSets: $plannedSets, kind: $kind, repMin: $repMin, repMax: $repMax, seconds: $seconds, targetKg: $targetKg, bodyweight: $bodyweight, restSec: $restSec, superset: $superset, note: $note, marks: $marks)';
 }
 
 
@@ -267,7 +542,7 @@ abstract mixin class _$SessionExerciseCopyWith<$Res> implements $SessionExercise
   factory _$SessionExerciseCopyWith(_SessionExercise value, $Res Function(_SessionExercise) _then) = __$SessionExerciseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String exerciseId, String name, int plannedSets, TargetKind kind, int repMin, int repMax, int seconds, double? targetKg, bool bodyweight, int restSec, String? superset
+ String id, String exerciseId, String name, int plannedSets, TargetKind kind, int repMin, int repMax, int seconds, double? targetKg, bool bodyweight, int restSec, String? superset, String? note, Map<int, SetMark> marks
 });
 
 
@@ -284,7 +559,7 @@ class __$SessionExerciseCopyWithImpl<$Res>
 
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? exerciseId = null,Object? name = null,Object? plannedSets = null,Object? kind = null,Object? repMin = null,Object? repMax = null,Object? seconds = null,Object? targetKg = freezed,Object? bodyweight = null,Object? restSec = null,Object? superset = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? exerciseId = null,Object? name = null,Object? plannedSets = null,Object? kind = null,Object? repMin = null,Object? repMax = null,Object? seconds = null,Object? targetKg = freezed,Object? bodyweight = null,Object? restSec = null,Object? superset = freezed,Object? note = freezed,Object? marks = null,}) {
   return _then(_SessionExercise(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,exerciseId: null == exerciseId ? _self.exerciseId : exerciseId // ignore: cast_nullable_to_non_nullable
@@ -298,7 +573,9 @@ as int,targetKg: freezed == targetKg ? _self.targetKg : targetKg // ignore: cast
 as double?,bodyweight: null == bodyweight ? _self.bodyweight : bodyweight // ignore: cast_nullable_to_non_nullable
 as bool,restSec: null == restSec ? _self.restSec : restSec // ignore: cast_nullable_to_non_nullable
 as int,superset: freezed == superset ? _self.superset : superset // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,marks: null == marks ? _self._marks : marks // ignore: cast_nullable_to_non_nullable
+as Map<int, SetMark>,
   ));
 }
 
@@ -311,7 +588,7 @@ mixin _$LoggedSet {
  String get id;// The SessionExercise row it belongs to.
  String get rowId; String get exerciseId;// 1-based within its row.
  int get setNo; double get kg; int? get reps; int? get seconds;// LOG-02: stored at Finish; worked out on screen while in progress.
- bool get isPr;
+ bool get isPr; SetKind get kind; bool get toFailure;
 /// Create a copy of LoggedSet
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -322,16 +599,16 @@ $LoggedSetCopyWith<LoggedSet> get copyWith => _$LoggedSetCopyWithImpl<LoggedSet>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoggedSet&&(identical(other.id, id) || other.id == id)&&(identical(other.rowId, rowId) || other.rowId == rowId)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.setNo, setNo) || other.setNo == setNo)&&(identical(other.kg, kg) || other.kg == kg)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.isPr, isPr) || other.isPr == isPr));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoggedSet&&(identical(other.id, id) || other.id == id)&&(identical(other.rowId, rowId) || other.rowId == rowId)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.setNo, setNo) || other.setNo == setNo)&&(identical(other.kg, kg) || other.kg == kg)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.isPr, isPr) || other.isPr == isPr)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.toFailure, toFailure) || other.toFailure == toFailure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,rowId,exerciseId,setNo,kg,reps,seconds,isPr);
+int get hashCode => Object.hash(runtimeType,id,rowId,exerciseId,setNo,kg,reps,seconds,isPr,kind,toFailure);
 
 @override
 String toString() {
-  return 'LoggedSet(id: $id, rowId: $rowId, exerciseId: $exerciseId, setNo: $setNo, kg: $kg, reps: $reps, seconds: $seconds, isPr: $isPr)';
+  return 'LoggedSet(id: $id, rowId: $rowId, exerciseId: $exerciseId, setNo: $setNo, kg: $kg, reps: $reps, seconds: $seconds, isPr: $isPr, kind: $kind, toFailure: $toFailure)';
 }
 
 
@@ -342,7 +619,7 @@ abstract mixin class $LoggedSetCopyWith<$Res>  {
   factory $LoggedSetCopyWith(LoggedSet value, $Res Function(LoggedSet) _then) = _$LoggedSetCopyWithImpl;
 @useResult
 $Res call({
- String id, String rowId, String exerciseId, int setNo, double kg, int? reps, int? seconds, bool isPr
+ String id, String rowId, String exerciseId, int setNo, double kg, int? reps, int? seconds, bool isPr, SetKind kind, bool toFailure
 });
 
 
@@ -359,7 +636,7 @@ class _$LoggedSetCopyWithImpl<$Res>
 
 /// Create a copy of LoggedSet
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? rowId = null,Object? exerciseId = null,Object? setNo = null,Object? kg = null,Object? reps = freezed,Object? seconds = freezed,Object? isPr = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? rowId = null,Object? exerciseId = null,Object? setNo = null,Object? kg = null,Object? reps = freezed,Object? seconds = freezed,Object? isPr = null,Object? kind = null,Object? toFailure = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,rowId: null == rowId ? _self.rowId : rowId // ignore: cast_nullable_to_non_nullable
@@ -369,6 +646,8 @@ as int,kg: null == kg ? _self.kg : kg // ignore: cast_nullable_to_non_nullable
 as double,reps: freezed == reps ? _self.reps : reps // ignore: cast_nullable_to_non_nullable
 as int?,seconds: freezed == seconds ? _self.seconds : seconds // ignore: cast_nullable_to_non_nullable
 as int?,isPr: null == isPr ? _self.isPr : isPr // ignore: cast_nullable_to_non_nullable
+as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SetKind,toFailure: null == toFailure ? _self.toFailure : toFailure // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -454,10 +733,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr,  SetKind kind,  bool toFailure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoggedSet() when $default != null:
-return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr);case _:
+return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr,_that.kind,_that.toFailure);case _:
   return orElse();
 
 }
@@ -475,10 +754,10 @@ return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr,  SetKind kind,  bool toFailure)  $default,) {final _that = this;
 switch (_that) {
 case _LoggedSet():
-return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr);case _:
+return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr,_that.kind,_that.toFailure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -495,10 +774,10 @@ return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String rowId,  String exerciseId,  int setNo,  double kg,  int? reps,  int? seconds,  bool isPr,  SetKind kind,  bool toFailure)?  $default,) {final _that = this;
 switch (_that) {
 case _LoggedSet() when $default != null:
-return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr);case _:
+return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that.reps,_that.seconds,_that.isPr,_that.kind,_that.toFailure);case _:
   return null;
 
 }
@@ -510,7 +789,7 @@ return $default(_that.id,_that.rowId,_that.exerciseId,_that.setNo,_that.kg,_that
 
 
 class _LoggedSet implements LoggedSet {
-  const _LoggedSet({required this.id, required this.rowId, required this.exerciseId, required this.setNo, required this.kg, this.reps, this.seconds, this.isPr = false});
+  const _LoggedSet({required this.id, required this.rowId, required this.exerciseId, required this.setNo, required this.kg, this.reps, this.seconds, this.isPr = false, this.kind = SetKind.working, this.toFailure = false});
   
 
 @override final  String id;
@@ -524,6 +803,8 @@ class _LoggedSet implements LoggedSet {
 @override final  int? seconds;
 // LOG-02: stored at Finish; worked out on screen while in progress.
 @override@JsonKey() final  bool isPr;
+@override@JsonKey() final  SetKind kind;
+@override@JsonKey() final  bool toFailure;
 
 /// Create a copy of LoggedSet
 /// with the given fields replaced by the non-null parameter values.
@@ -535,16 +816,16 @@ _$LoggedSetCopyWith<_LoggedSet> get copyWith => __$LoggedSetCopyWithImpl<_Logged
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoggedSet&&(identical(other.id, id) || other.id == id)&&(identical(other.rowId, rowId) || other.rowId == rowId)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.setNo, setNo) || other.setNo == setNo)&&(identical(other.kg, kg) || other.kg == kg)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.isPr, isPr) || other.isPr == isPr));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoggedSet&&(identical(other.id, id) || other.id == id)&&(identical(other.rowId, rowId) || other.rowId == rowId)&&(identical(other.exerciseId, exerciseId) || other.exerciseId == exerciseId)&&(identical(other.setNo, setNo) || other.setNo == setNo)&&(identical(other.kg, kg) || other.kg == kg)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.isPr, isPr) || other.isPr == isPr)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.toFailure, toFailure) || other.toFailure == toFailure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,rowId,exerciseId,setNo,kg,reps,seconds,isPr);
+int get hashCode => Object.hash(runtimeType,id,rowId,exerciseId,setNo,kg,reps,seconds,isPr,kind,toFailure);
 
 @override
 String toString() {
-  return 'LoggedSet(id: $id, rowId: $rowId, exerciseId: $exerciseId, setNo: $setNo, kg: $kg, reps: $reps, seconds: $seconds, isPr: $isPr)';
+  return 'LoggedSet(id: $id, rowId: $rowId, exerciseId: $exerciseId, setNo: $setNo, kg: $kg, reps: $reps, seconds: $seconds, isPr: $isPr, kind: $kind, toFailure: $toFailure)';
 }
 
 
@@ -555,7 +836,7 @@ abstract mixin class _$LoggedSetCopyWith<$Res> implements $LoggedSetCopyWith<$Re
   factory _$LoggedSetCopyWith(_LoggedSet value, $Res Function(_LoggedSet) _then) = __$LoggedSetCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String rowId, String exerciseId, int setNo, double kg, int? reps, int? seconds, bool isPr
+ String id, String rowId, String exerciseId, int setNo, double kg, int? reps, int? seconds, bool isPr, SetKind kind, bool toFailure
 });
 
 
@@ -572,7 +853,7 @@ class __$LoggedSetCopyWithImpl<$Res>
 
 /// Create a copy of LoggedSet
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? rowId = null,Object? exerciseId = null,Object? setNo = null,Object? kg = null,Object? reps = freezed,Object? seconds = freezed,Object? isPr = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? rowId = null,Object? exerciseId = null,Object? setNo = null,Object? kg = null,Object? reps = freezed,Object? seconds = freezed,Object? isPr = null,Object? kind = null,Object? toFailure = null,}) {
   return _then(_LoggedSet(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,rowId: null == rowId ? _self.rowId : rowId // ignore: cast_nullable_to_non_nullable
@@ -582,6 +863,8 @@ as int,kg: null == kg ? _self.kg : kg // ignore: cast_nullable_to_non_nullable
 as double,reps: freezed == reps ? _self.reps : reps // ignore: cast_nullable_to_non_nullable
 as int?,seconds: freezed == seconds ? _self.seconds : seconds // ignore: cast_nullable_to_non_nullable
 as int?,isPr: null == isPr ? _self.isPr : isPr // ignore: cast_nullable_to_non_nullable
+as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SetKind,toFailure: null == toFailure ? _self.toFailure : toFailure // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

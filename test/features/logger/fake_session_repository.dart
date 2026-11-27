@@ -79,6 +79,44 @@ class FakeSessionRepository implements SessionRepository {
   }
 
   @override
+  Future<void> markSet(
+    String id, {
+    required SetKind kind,
+    required bool toFailure,
+  }) async {
+    _fail();
+    _set(
+      _active!.copyWith(
+        sets: [
+          for (final s in _active!.sets)
+            s.id == id ? s.copyWith(kind: kind, toFailure: toFailure) : s,
+        ],
+      ),
+    );
+  }
+
+  @override
+  Future<Map<String, String>> lastNotes(
+    Iterable<String> exerciseIds,
+    DateTime before,
+  ) async {
+    final out = <String, String>{};
+    final done = [
+      for (final w in finishedList)
+        if (w.endedAt!.isBefore(before)) w,
+    ]..sort((a, b) => b.endedAt!.compareTo(a.endedAt!));
+    for (final id in exerciseIds) {
+      final w = done.where((w) => w.sets.any((x) => x.exerciseId == id));
+      final note = w.firstOrNull?.exercises
+          .where((r) => r.exerciseId == id && r.note != null)
+          .firstOrNull
+          ?.note;
+      if (note != null) out[id] = note;
+    }
+    return out;
+  }
+
+  @override
   Future<void> deleteSet(String id) async {
     _fail();
     _set(

@@ -51,6 +51,22 @@ String shortSetText(
   return v.reps == null ? w : l10n.loggerTimes(w, v.reps!);
 }
 
+// LOG-04 AC8: "60 kg × 5 (Warm-up)", "80 kg × 6 (Drop, Failure)".
+String markedSetText(
+  AppLocalizations l10n,
+  SessionExercise row,
+  LoggedSet s,
+  UnitSystem units,
+) {
+  final text = shortSetText(l10n, row, (
+    kg: s.kg,
+    reps: s.reps,
+    seconds: s.seconds,
+  ), units);
+  final words = markWords(l10n, SetMark(kind: s.kind, toFailure: s.toFailure));
+  return words.isEmpty ? text : l10n.loggerMarked(text, words.join(', '));
+}
+
 // Weight, then reps or seconds, as steppers in the user's unit.
 class SetSteppers extends StatelessWidget {
   static const platesKey = ValueKey('setSteppers.plates');
@@ -139,8 +155,19 @@ class SetSteppers extends StatelessWidget {
   }
 }
 
+// LOG-04 AC2: what a set's type and flag read as, in words.
+List<String> markWords(AppLocalizations l10n, SetMark m) => [
+  if (m.kind == SetKind.warmUp) l10n.loggerWarmUp,
+  if (m.kind == SetKind.drop) l10n.loggerDrop,
+  if (m.toFailure) l10n.loggerFailure,
+];
+
+// LOG-04 AC2: "W1" for a warm-up, else "Set 2".
+String setLabel(AppLocalizations l10n, ({bool warmUp, int n}) number) =>
+    number.warmUp ? l10n.loggerWarmUpNo(number.n) : l10n.loggerSet(number.n);
+
 // LOG-01 AC3–AC5: a pending set (steppers + Log) or a logged one (Done, tap
-// to edit).
+// to edit). LOG-04 AC1, AC2: its type, and long-press to change it.
 class SetRow extends StatefulWidget {
   const SetRow({
     required this.row,
@@ -149,6 +176,10 @@ class SetRow extends StatefulWidget {
     required this.units,
     required this.onLog,
     required this.onEdit,
+    required this.label,
+    required this.onMark,
+    this.logLabel,
+    this.mark = const SetMark(),
     this.logged,
     this.ghost,
     this.target,
@@ -167,6 +198,15 @@ class SetRow extends StatefulWidget {
   final bool isPr;
   final Future<void> Function(SetValues values) onLog;
   final VoidCallback onEdit;
+  // "W1" or "Set 2" (LOG-04 AC2).
+  final String label;
+  // "Log W1" / "Log set 1" for screen readers (LOG-04 AC2).
+  final String? logLabel;
+  final SetMark mark;
+  final VoidCallback onMark;
+
+  static ValueKey<String> typeKey(String rowId, int n) =>
+      ValueKey('setRow.type.$rowId.$n');
 
   @override
   State<SetRow> createState() => _SetRowState();
@@ -203,6 +243,9 @@ class _SetRowState extends State<SetRow> {
           );
     Widget muted(String text) =>
         Text(text, style: t.label.copyWith(color: c.textMuted));
+    final words = markWords(l10n, widget.mark);
+    Widget wordsChip() =>
+        RfChip.status(label: words.join(' · '), role: RfRole.rest);
 
     if (logged != null) {
       final values = (
@@ -216,17 +259,20 @@ class _SetRowState extends State<SetRow> {
         button: true,
         label: [
           widget.row.name,
-          l10n.loggerSet(widget.setNo),
+          widget.label,
+          ...words,
           text,
           l10n.homeDone,
           if (widget.isPr) l10n.loggerPr,
           ?ghost,
         ].join(', '),
         onTap: widget.onEdit,
+        onLongPress: widget.onMark,
         excludeSemantics: true,
         child: RfTappable(
           radius: RfRadius.md,
           onTap: widget.onEdit,
+          onLongPressStart: (_) => widget.onMark(),
           child: Container(
             constraints: const BoxConstraints(minHeight: RfSize.minTarget),
             padding: const EdgeInsets.all(RfSpace.s12),
@@ -239,7 +285,8 @@ class _SetRowState extends State<SetRow> {
               spacing: RfSpace.s8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(l10n.loggerSet(widget.setNo), style: t.labelStrong),
+                Text(widget.label, style: t.labelStrong),
+                if (words.isNotEmpty) wordsChip(),
                 Text(text, style: t.label.copyWith(color: c.textPrimary)),
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -259,55 +306,77 @@ class _SetRowState extends State<SetRow> {
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.all(RfSpace.s12),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(RfRadius.md),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.loggerSet(widget.setNo), style: t.labelStrong),
-          if (ghost != null || target != null) ...[
-            const SizedBox(height: RfSpace.s4),
-            Wrap(
-              spacing: RfSpace.s12,
+    return GestureDetector(
+      onLongPress: widget.onMark,
+      child: Container(
+        padding: const EdgeInsets.all(RfSpace.s12),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(RfRadius.md),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
               children: [
-                ?(ghost == null ? null : muted(ghost)),
-                ?(target == null ? null : muted(target)),
+                Text(widget.label, style: t.labelStrong),
+                if (words.isNotEmpty) ...[
+                  const SizedBox(width: RfSpace.s8),
+                  Flexible(child: wordsChip()),
+                ],
+                const Spacer(),
+                IconButton(
+                  key: SetRow.typeKey(widget.row.id, widget.setNo),
+                  tooltip: l10n.loggerSetTypeOf(widget.label),
+                  constraints: const BoxConstraints(
+                    minWidth: RfSize.minTarget,
+                    minHeight: RfSize.minTarget,
+                  ),
+                  icon: const Icon(Icons.tune),
+                  onPressed: widget.onMark,
+                ),
               ],
             ),
-          ],
-          const SizedBox(height: RfSpace.s8),
-          SetSteppers(
-            row: widget.row,
-            values: _values,
-            units: widget.units,
-            onChanged: (v) => setState(() {
-              _values = v;
-              _touched = true;
-            }),
-          ),
-          const SizedBox(height: RfSpace.s8),
-          Semantics(
-            label: l10n.loggerLogSet(widget.setNo),
-            excludeSemantics: true,
-            button: true,
-            child: RfButton(
-              label: l10n.loggerLog,
-              loading: _busy,
-              onPressed: () async {
-                setState(() => _busy = true);
-                try {
-                  await widget.onLog(_values);
-                } finally {
-                  if (mounted) setState(() => _busy = false);
-                }
-              },
+            if (ghost != null || target != null) ...[
+              const SizedBox(height: RfSpace.s4),
+              Wrap(
+                spacing: RfSpace.s12,
+                children: [
+                  ?(ghost == null ? null : muted(ghost)),
+                  ?(target == null ? null : muted(target)),
+                ],
+              ),
+            ],
+            const SizedBox(height: RfSpace.s8),
+            SetSteppers(
+              row: widget.row,
+              values: _values,
+              units: widget.units,
+              onChanged: (v) => setState(() {
+                _values = v;
+                _touched = true;
+              }),
             ),
-          ),
-        ],
+            const SizedBox(height: RfSpace.s8),
+            Semantics(
+              label: widget.logLabel ?? l10n.loggerLogSet(widget.setNo),
+              excludeSemantics: true,
+              button: true,
+              child: RfButton(
+                label: l10n.loggerLog,
+                loading: _busy,
+                onPressed: () async {
+                  setState(() => _busy = true);
+                  try {
+                    await widget.onLog(_values);
+                  } finally {
+                    if (mounted) setState(() => _busy = false);
+                  }
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

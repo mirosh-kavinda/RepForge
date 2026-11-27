@@ -422,14 +422,11 @@ class _ExerciseLine extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
+    // LOG-04 AC8: each set's type and failure flag, in words.
     final sets = [
-      for (final x in e.sets)
-        shortSetText(l10n, e.row, (
-          kg: x.kg,
-          reps: x.reps,
-          seconds: x.seconds,
-        ), units),
+      for (final x in e.sets) markedSetText(l10n, e.row, x, units),
     ].join(', ');
+    final note = e.row.note;
     final total = amountText(l10n, e.measure, e.amount, units);
     final change = e.change == null
         ? null
@@ -439,6 +436,7 @@ class _ExerciseLine extends StatelessWidget {
       excludeSemantics: true,
       label: [
         e.row.name,
+        ?note,
         sets,
         total,
         if (change != null) l10n.summaryVsLast(change.label),
@@ -452,6 +450,8 @@ class _ExerciseLine extends StatelessWidget {
               e.row.name,
               style: t.labelStrong.copyWith(color: c.textPrimary),
             ),
+            if (note != null)
+              Text(note, style: t.body.copyWith(color: c.textPrimary)),
             Text(sets, style: t.body.copyWith(color: c.textSecondary)),
             Text(
               [

@@ -24,7 +24,27 @@ double _plusStep(double kg, UnitSystem units) => switch (units) {
 
 // LOG-02 AC2–AC4: the suggested target per set number that [last] (last
 // session's sets of this row, by set number) had. Today's range is used.
+// LOG-04 AC5: only working sets progress; a warm-up or drop set comes back
+// as it was.
 Map<int, SetValues> targets(
+  SessionExercise row,
+  Map<int, LoggedSet> last,
+  UnitSystem units,
+) {
+  if (last.isEmpty) return const {};
+  final working = {
+    for (final MapEntry(key: n, value: s) in last.entries)
+      if (s.kind == SetKind.working) n: s,
+  };
+  return {
+    for (final MapEntry(key: n, value: s) in last.entries)
+      if (s.kind != SetKind.working)
+        n: (kg: s.kg, reps: s.reps, seconds: s.seconds),
+    ..._progress(row, working, units),
+  };
+}
+
+Map<int, SetValues> _progress(
   SessionExercise row,
   Map<int, LoggedSet> last,
   UnitSystem units,
@@ -84,12 +104,14 @@ bool _countPr(LoggedSet s, List<LoggedSet> before) {
 
 // LOG-02 AC6, AC7: ids of the PR sets among [sets] (this workout's sets of one
 // exercise, in logged order) against [history] (its finished sets). The first
-// time an exercise is done has nothing to beat.
+// time an exercise is done has nothing to beat. LOG-04 AC3, AC4: only
+// working sets are PRs or count as ones to beat.
 Set<String> prSets(List<LoggedSet> sets, List<LoggedSet> history) {
-  if (history.isEmpty) return const {};
-  final seen = [...history];
+  bool working(LoggedSet s) => s.kind == SetKind.working;
+  final seen = [...history.where(working)];
+  if (seen.isEmpty) return const {};
   final out = <String>{};
-  for (final s in sets) {
+  for (final s in sets.where(working)) {
     final mine = _e1rm(s);
     final best = m.bestE1rm([
       for (final b in seen)

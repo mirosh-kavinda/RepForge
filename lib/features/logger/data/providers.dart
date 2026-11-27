@@ -1,11 +1,11 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/metrics/strength.dart' as metrics;
-
 import '../../../data/local/database_provider.dart';
 import '../../schedule/data/providers.dart';
 import '../domain/rest_alarm.dart';
 import '../domain/session_repository.dart';
+import '../domain/set_kinds.dart';
 import '../domain/summary.dart';
 import '../domain/summary_share.dart';
 import '../domain/workout_session.dart';
@@ -39,6 +39,14 @@ Future<List<LoggedSet>> exerciseHistory(Ref ref, String exerciseId) =>
 @riverpod
 Future<Map<int, LoggedSet>> lastSets(Ref ref, String exerciseId) =>
     ref.watch(sessionRepositoryProvider).lastSets(exerciseId);
+
+// LOG-04 AC7: the exercise's note from its last finished workout before
+// [before], if that one has a note.
+@riverpod
+Future<String?> lastNote(Ref ref, String exerciseId, DateTime before) async =>
+    (await ref.watch(sessionRepositoryProvider).lastNotes([
+      exerciseId,
+    ], before))[exerciseId];
 
 // LOG-05 AC7.
 @Riverpod(keepAlive: true)
@@ -76,8 +84,5 @@ Future<List<ExerciseLogEntry>> exerciseLog(Ref ref, String exerciseId) =>
 @riverpod
 Future<double?> exerciseBestE1rm(Ref ref, String exerciseId) async {
   final sets = await ref.watch(exerciseHistoryProvider(exerciseId).future);
-  return metrics.bestE1rm([
-    for (final s in sets)
-      if (s.reps case final r?) metrics.LoggedSet(kg: s.kg, reps: r),
-  ]);
+  return metrics.bestE1rm([for (final s in sets) ?forStrength(s)]);
 }

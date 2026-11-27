@@ -190,6 +190,9 @@ class SessionSets extends Table {
   IntColumn get seconds => integer().nullable()();
   // LOG-02: set at Finish.
   BoolColumn get isPr => boolean().withDefault(const Constant(false))();
+  // LOG-04: working / warmUp / drop.
+  TextColumn get kind => text().withDefault(const Constant('working'))();
+  BoolColumn get toFailure => boolean().withDefault(const Constant(false))();
   DateTimeColumn get loggedAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -252,7 +255,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 20;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -344,6 +347,14 @@ class AppDatabase extends _$AppDatabase {
       if (from < 19) {
         await m.createTable(goalCheckIns);
         await _checkInIndex();
+      }
+      // v9 created session_sets without them; later creates have them.
+      if (from >= 9 && from < 20) {
+        for (final c in [sessionSets.kind, sessionSets.toFailure]) {
+          if (!await _has('session_sets', c.name)) {
+            await m.addColumn(sessionSets, c);
+          }
+        }
       }
       if (from < 12) {
         await customStatement(

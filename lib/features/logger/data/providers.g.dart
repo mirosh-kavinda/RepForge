@@ -288,6 +288,75 @@ final class LastSetsFamily extends $Family
   String toString() => r'lastSetsProvider';
 }
 
+@ProviderFor(lastNote)
+final lastNoteProvider = LastNoteFamily._();
+
+final class LastNoteProvider
+    extends $FunctionalProvider<AsyncValue<String?>, String?, FutureOr<String?>>
+    with $FutureModifier<String?>, $FutureProvider<String?> {
+  LastNoteProvider._({
+    required LastNoteFamily super.from,
+    required (String, DateTime) super.argument,
+  }) : super(
+         retry: null,
+         name: r'lastNoteProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$lastNoteHash();
+
+  @override
+  String toString() {
+    return r'lastNoteProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<String?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<String?> create(Ref ref) {
+    final argument = this.argument as (String, DateTime);
+    return lastNote(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LastNoteProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$lastNoteHash() => r'63ee817158a85a751c5f4d82e1e8f78721489664';
+
+final class LastNoteFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<String?>, (String, DateTime)> {
+  LastNoteFamily._()
+    : super(
+        retry: null,
+        name: r'lastNoteProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  LastNoteProvider call(String exerciseId, DateTime before) =>
+      LastNoteProvider._(argument: (exerciseId, before), from: this);
+
+  @override
+  String toString() => r'lastNoteProvider';
+}
+
 @ProviderFor(summaryShare)
 final summaryShareProvider = SummaryShareProvider._();
 
@@ -650,7 +719,7 @@ final class ExerciseBestE1rmProvider
   }
 }
 
-String _$exerciseBestE1rmHash() => r'00f3962554be128547562fe23f5fb532b0cd8107';
+String _$exerciseBestE1rmHash() => r'e3e1e56e4462cda0110d59aded8d4e1dd62ad3a3';
 
 final class ExerciseBestE1rmFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<double?>, String> {

@@ -7,6 +7,7 @@ import '../../body/data/providers.dart';
 import '../../library/data/providers.dart';
 import '../../library/domain/exercise.dart';
 import '../../logger/data/providers.dart';
+import '../../logger/domain/set_kinds.dart';
 import '../../schedule/data/providers.dart';
 import '../domain/adherence_rules.dart';
 import '../domain/muscle_rules.dart';
@@ -184,7 +185,11 @@ Future<Map<Muscle, double>> muscleSetsIn(
   final sets = await ref
       .read(sessionRepositoryProvider)
       .finishedSetsSince(from, before: to);
-  final ids = [for (final s in sets) s.set.exerciseId];
+  // LOG-04 AC3: warm-ups count for no muscle.
+  final ids = [
+    for (final s in sets)
+      if (countsForMuscles(s.set)) s.set.exerciseId,
+  ];
   final catalog = await ref.watch(exerciseCatalogProvider.future);
   final unique = ids.toSet().toList();
   final found = await Future.wait(unique.map(catalog.byId));

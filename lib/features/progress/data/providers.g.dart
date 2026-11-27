@@ -504,7 +504,7 @@ final class MuscleSetsInProvider
   }
 }
 
-String _$muscleSetsInHash() => r'8b5b70f7964150fbebf087d92895800ca860705d';
+String _$muscleSetsInHash() => r'7be623c54b99ad91bba4bf7724da761b0a45be24';
 
 final class MuscleSetsInFamily extends $Family
     with

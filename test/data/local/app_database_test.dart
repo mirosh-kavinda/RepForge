@@ -462,11 +462,44 @@ void main() {
               .map((r) => r.read<String>('name'));
       expect(indexes, contains('goal_check_ins_goal'));
     });
+
+    test('v19 -> v20 gives sets a kind and failure flag', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v19 = AppDatabase(NativeDatabase(file));
+      await v19
+          .into(v19.sessionSets)
+          .insert(
+            SessionSetsCompanion.insert(
+              id: 'x',
+              sessionId: 's',
+              rowId: 'r',
+              exerciseId: 'e',
+              setNo: 1,
+              kg: 60,
+              loggedAt: DateTime.utc(2026, 11, 1),
+              updatedAt: DateTime.utc(2026, 11, 1),
+            ),
+          );
+      await v19.customStatement('ALTER TABLE session_sets DROP COLUMN kind');
+      await v19.customStatement(
+        'ALTER TABLE session_sets DROP COLUMN to_failure',
+      );
+      await v19.customStatement('PRAGMA user_version = 19');
+      await v19.close();
+
+      final v20 = AppDatabase(NativeDatabase(file));
+      addTearDown(v20.close);
+      final row = (await v20.select(v20.sessionSets).get()).single;
+      expect((row.kind, row.toFailure), ('working', false));
+    });
   });
 
   group('FND-03 AppDatabase', () {
     test('schema v1 creates catalog, muscles, FTS, meta and outbox', () async {
-      expect(db.schemaVersion, 19);
+      expect(db.schemaVersion, 20);
       final names =
           (await db
                   .customSelect(

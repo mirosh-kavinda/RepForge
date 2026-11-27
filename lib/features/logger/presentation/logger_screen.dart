@@ -19,9 +19,11 @@ import '../data/providers.dart';
 import '../domain/ghost.dart';
 import '../domain/logger_rules.dart';
 import '../domain/session_repository.dart';
+import '../domain/set_kinds.dart';
 import '../domain/workout_session.dart';
 import 'edit_set_sheet.dart';
 import 'rest_bar.dart';
+import 'set_kind_sheet.dart';
 import 'set_row.dart';
 
 enum _RowAction { swap }
@@ -234,7 +236,7 @@ class _ExerciseCard extends ConsumerWidget {
     final repo = ref.read(sessionRepositoryProvider);
     final last = ref.watch(lastSetsProvider(row.exerciseId)).value ?? const {};
     final logged = session.setsOf(row.id);
-    final count = setCount(row, logged);
+    final count = setCount(row, logged, last: last);
     // LOG-02: worked out on screen, so edits and deletes re-evaluate (AC7).
     final goals = targets(row, last, units);
     final prs = prSets([
@@ -245,6 +247,49 @@ class _ExerciseCard extends ConsumerWidget {
       final g? => (kg: g.kg, reps: g.reps, seconds: g.seconds),
       null => null,
     };
+    LoggedSet? doneAt(int n) => logged.where((x) => x.setNo == n).firstOrNull;
+    // LOG-04 AC1, AC2, AC5: a logged set's own type, else what it will log as.
+    SetMark markOf(int n) => switch (doneAt(n)) {
+      final d? => SetMark(kind: d.kind, toFailure: d.toFailure),
+      null => plannedMark(row, n, last),
+    };
+    final kinds = [for (var n = 1; n <= count; n++) markOf(n).kind];
+    String labelOf(int n) => setLabel(l10n, setNumber(kinds, n - 1));
+    // "Edit W1" / "Edit set 1", "Log W1" / "Log set 1": the shown number.
+    String editOf(int n) => switch (setNumber(kinds, n - 1)) {
+      (warmUp: true, :final n) => l10n.loggerEditNamed(l10n.loggerWarmUpNo(n)),
+      (warmUp: false, :final n) => l10n.loggerEditSet(n),
+    };
+    String logOf(int n) => switch (setNumber(kinds, n - 1)) {
+      (warmUp: true, :final n) => l10n.loggerLogNamed(l10n.loggerWarmUpNo(n)),
+      (warmUp: false, :final n) => l10n.loggerLogSet(n),
+    };
+
+    Future<void> mark(int n) async {
+      final done = doneAt(n);
+      final picked = await pickSetKind(
+        context,
+        title: '${row.name} · ${labelOf(n)}',
+        current: markOf(n),
+      );
+      if (picked == null) return;
+      if (done != null) {
+        await guard(
+          () => repo.markSet(
+            done.id,
+            kind: picked.kind,
+            toFailure: picked.toFailure,
+          ),
+        );
+      } else {
+        await guard(
+          () => repo.setExercises(session.id, [
+            for (final r in session.exercises)
+              r.id == row.id ? r.copyWith(marks: {...r.marks, n: picked}) : r,
+          ]),
+        );
+      }
+    }
 
     return Padding(
       padding: const EdgeInsets.only(bottom: RfSpace.s16),
@@ -272,6 +317,7 @@ class _ExerciseCard extends ConsumerWidget {
               ),
             ],
           ),
+          _ExerciseNote(session: session, row: row, guard: guard),
           for (var n = 1; n <= count; n++)
             Padding(
               padding: const EdgeInsets.only(top: RfSpace.s8),
@@ -285,12 +331,23 @@ class _ExerciseCard extends ConsumerWidget {
                   row: row,
                   setNo: n,
                   units: units,
+                  label: labelOf(n),
+                  logLabel: logOf(n),
+                  mark: markOf(n),
+                  onMark: () => mark(n),
                   logged: done.isEmpty ? null : done.first,
                   ghost: ghostOf(n),
                   target: goals[n],
                   isPr: done.isNotEmpty && prs.contains(done.first.id),
-                  prefill: prefill(row, n, loggedInRow: logged, targets: goals),
+                  prefill: prefill(
+                    row,
+                    n,
+                    loggedInRow: logged,
+                    targets: goals,
+                    kind: markOf(n).kind,
+                  ),
                   onLog: (v) async {
+                    final m = markOf(n);
                     final set = LoggedSet(
                       id: newId(),
                       rowId: row.id,
@@ -299,6 +356,8 @@ class _ExerciseCard extends ConsumerWidget {
                       kg: v.kg,
                       reps: v.reps,
                       seconds: v.seconds,
+                      kind: m.kind,
+                      toFailure: m.toFailure,
                     );
                     if (!await guard(() => repo.logSet(session.id, set))) {
                       return;
@@ -312,17 +371,30 @@ class _ExerciseCard extends ConsumerWidget {
                     );
                   },
                   onEdit: () async {
-                    final edit = await editSet(context, row, done.first, units);
+                    final edit = await editSet(
+                      context,
+                      row,
+                      done.first,
+                      units,
+                      label: editOf(n),
+                    );
                     switch (edit) {
-                      case SetChanged(:final values):
-                        await guard(
-                          () => repo.updateSet(
+                      case SetChanged(:final values, mark: final m):
+                        await guard(() async {
+                          await repo.updateSet(
                             done.first.id,
                             kg: values.kg,
                             reps: values.reps,
                             seconds: values.seconds,
-                          ),
-                        );
+                          );
+                          if (m != markOf(n)) {
+                            await repo.markSet(
+                              done.first.id,
+                              kind: m.kind,
+                              toFailure: m.toFailure,
+                            );
+                          }
+                        });
                       case SetDeleted():
                         await guard(() => repo.deleteSet(done.first.id));
                       case null:
@@ -350,6 +422,128 @@ class _ExerciseCard extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+// LOG-04 AC6, AC7: this workout's note on the exercise, or last time's.
+class _ExerciseNote extends ConsumerWidget {
+  const _ExerciseNote({
+    required this.session,
+    required this.row,
+    required this.guard,
+  });
+
+  final WorkoutSession session;
+  final SessionExercise row;
+  final Future<bool> Function(Future<void> Function() write) guard;
+
+  static const maxLength = 500;
+
+  static ValueKey<String> buttonKey(String rowId) =>
+      ValueKey('logger.note.$rowId');
+  static const fieldKey = ValueKey('logger.note.field');
+
+  Future<void> _edit(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final text = await showDialog<String>(
+      context: context,
+      builder: (context) => _NoteDialog(
+        title: l10n.loggerNoteTitle(row.name),
+        initial: row.note ?? '',
+      ),
+    );
+    if (text == null) return;
+    var note = text.trim();
+    if (note.length > maxLength) {
+      note = note.substring(0, maxLength);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.loggerNoteCut)));
+    }
+    await guard(
+      () => ref.read(sessionRepositoryProvider).setExercises(session.id, [
+        for (final r in session.exercises)
+          r.id == row.id ? r.copyWith(note: note.isEmpty ? null : note) : r,
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = RfColors.of(context);
+    final t = RfTextStyles.of(context);
+    final mine = row.note;
+    final last = mine == null
+        ? ref.watch(lastNoteProvider(row.exerciseId, session.startedAt)).value
+        : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (mine != null)
+          Text(mine, style: t.body.copyWith(color: c.textPrimary))
+        else if (last != null)
+          Text(
+            l10n.loggerLastNote(last),
+            style: t.label.copyWith(color: c.textSecondary),
+          ),
+        TextButton.icon(
+          key: buttonKey(row.id),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
+            foregroundColor: c.actionInk,
+          ),
+          onPressed: () => _edit(context, ref),
+          icon: const Icon(Icons.edit_note),
+          label: Text(mine == null ? l10n.loggerAddNote : l10n.loggerEditNote),
+        ),
+      ],
+    );
+  }
+}
+
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog({required this.title, required this.initial});
+
+  final String title;
+  final String initial;
+
+  @override
+  State<_NoteDialog> createState() => _NoteDialogState();
+}
+
+class _NoteDialogState extends State<_NoteDialog> {
+  late final _text = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        key: _ExerciseNote.fieldKey,
+        controller: _text,
+        autofocus: true,
+        minLines: 2,
+        maxLines: 5,
+        decoration: InputDecoration(hintText: l10n.loggerNoteHint),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.editorDiscard),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(_text.text),
+          child: Text(l10n.editorSave),
+        ),
+      ],
     );
   }
 }
