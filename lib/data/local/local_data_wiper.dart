@@ -18,6 +18,10 @@ class LocalDataWiper {
 
   Future<void> wipeUserData() async {
     await _wipeRows();
+    await wipeFiles();
+  }
+
+  Future<void> wipeFiles() async {
     for (final wipe in fileWipes) {
       // The rows are gone; a file that won't delete must not stop sign-out.
       try {

@@ -59,4 +59,4 @@ final class ExerciseImageProvider
   }
 }
 
-String _$exerciseImageHash() => r'01a66859e07e23a0de6f026c5f852f0d7b6dbff7';
+String _$exerciseImageHash() => r'8a16e4566f6ae990905a31ea1efbd702ca458ddd';

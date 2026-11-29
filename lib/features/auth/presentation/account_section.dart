@@ -67,7 +67,8 @@ class AccountSection extends ConsumerWidget {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     // AC13 edge: with "Use my name and photo" off, initials only, no name.
-    final useProfile = ref.watch(useProviderProfileProvider).value ?? true;
+    final profile = ref.watch(useProviderProfileProvider).value;
+    final useProfile = profile ?? true;
     final button = SizedBox(
       width: double.infinity,
       child: guest
@@ -89,7 +90,8 @@ class AccountSection extends ConsumerWidget {
           if (!guest) ...[
             Row(
               children: [
-                UserAvatar(user: user, showPhoto: useProfile),
+                // Not until the choice is known (IMG-01 edge).
+                UserAvatar(user: user, showPhoto: profile ?? false),
                 const SizedBox(width: RfSpace.s12),
                 Expanded(
                   child: Column(

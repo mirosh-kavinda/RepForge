@@ -28,12 +28,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   var _failed = false;
   // A late load must not undo switches the user already flipped.
   var _touched = false;
+  var _loaded = false;
 
   @override
   void initState() {
     super.initState();
     ref.read(accountPreferencesStoreProvider).load().then((p) {
-      if (mounted && !_touched) setState(() => _prefs = p);
+      if (!mounted) return;
+      setState(() {
+        _loaded = true;
+        if (!_touched) _prefs = p;
+      });
     });
   }
 
@@ -118,7 +123,10 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     ),
                     child: Row(
                       children: [
-                        UserAvatar(user: user, showPhoto: true),
+                        UserAvatar(
+                          user: user,
+                          showPhoto: _loaded && _prefs.useProviderProfile,
+                        ),
                         const SizedBox(width: RfSpace.s12),
                         Expanded(
                           child: Column(

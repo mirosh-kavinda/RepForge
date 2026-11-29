@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -564,6 +566,62 @@ void main() {
       await repo.start();
       expect(repo.currentUser, AuthUser.localGuest(id: 'local-1'));
       await repo.dispose();
+    });
+  });
+
+  group('IMG-01 sign-out', () {
+    late int wipes;
+    FirebaseAuthRepository make() => FirebaseAuthRepository(
+      auth: Future.value(auth),
+      providers: providers,
+      store: store,
+      wiper: LocalDataWiper(db, fileWipes: [() async => wipes++]),
+      isOnline: () async => online,
+    );
+    setUp(() => wipes = 0);
+
+    test('AC4 a refresh in flight never brings the user back', () async {
+      final reload = Completer<void>();
+      final user = signedIn = FakeUser('u1');
+      user.onReload = () => reload.future;
+      // Firebase stays signed in until the wipe has finished.
+      final out = Completer<void>();
+      when(() => auth.signOut()).thenAnswer((_) async {
+        await out.future;
+        signedIn = null;
+      });
+      final r = make();
+      final seen = <AuthUser?>[];
+      final sub = r.userChanges().listen(seen.add);
+      await pumpEventQueue();
+      final refreshing = r.refresh();
+      final leaving = r.signOut();
+      reload.complete();
+      await refreshing;
+      out.complete();
+      await leaving;
+      await pumpEventQueue();
+      expect(seen.whereType<AuthUser>(), isEmpty);
+      expect(r.currentUser, isNull);
+      await sub.cancel();
+    });
+
+    test('AC4 files are wiped, and again once Firebase is out', () async {
+      signedIn = FakeUser('u1');
+      var before = -1;
+      when(() => auth.signOut()).thenAnswer((_) async {
+        before = wipes;
+        signedIn = null;
+      });
+      await make().signOut();
+      expect((before, wipes), (1, 2));
+    });
+
+    test('AC4 edge wiped again also when Firebase sign-out fails', () async {
+      signedIn = FakeUser('u1');
+      when(() => auth.signOut()).thenThrow(Exception('offline'));
+      await make().signOut();
+      expect(wipes, 2);
     });
   });
 }

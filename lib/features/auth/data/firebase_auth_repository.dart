@@ -250,13 +250,21 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<void> signOut() async {
     // Signed out first, so a sync run in progress stops writing; the wipe
     // then runs after any page already being written (SYN-02 edge).
+    // Firebase stays signed in until after the wipe; a late refresh must not
+    // bring the user, and their photo, back (IMG-01 AC4).
+    _signingOut = true;
     _emit(null);
-    await _wiper.wipeUserData();
     try {
-      await (await _auth)?.signOut();
-      await _providers.signOut();
-    } on Object {
-      // Local state is already clean; the gate returns to Sign in regardless.
+      await _wiper.wipeUserData();
+      try {
+        await (await _auth)?.signOut();
+        await _providers.signOut();
+      } on Object {
+        // Local state is already clean; the gate returns to Sign in regardless.
+      }
+      await _wiper.wipeFiles();
+    } finally {
+      _signingOut = false;
     }
   }
 
@@ -310,7 +318,10 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<FirebaseAuth?> _onlineAuth() async =>
       await _isOnline() ? await _auth : null;
 
+  var _signingOut = false;
+
   void _emit(AuthUser? user) {
+    if (_signingOut && user != null) return;
     _current = user;
     if (!_users.isClosed) _users.add(user);
   }

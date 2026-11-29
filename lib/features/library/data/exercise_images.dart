@@ -1,6 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../data/images/image_caches.dart';
 
 part 'exercise_images.g.dart';
 
@@ -16,5 +17,7 @@ Uri exerciseImageUrl(String path) => Uri.https(
 
 // Kept on disk after the first load (AC6); tests override it.
 @Riverpod(keepAlive: true)
-ImageProvider Function(String path) exerciseImage(Ref ref) =>
-    (path) => CachedNetworkImageProvider(exerciseImageUrl(path).toString());
+ImageProvider Function(String path) exerciseImage(Ref ref) {
+  final load = ref.watch(catalogImageProvider);
+  return (path) => load(exerciseImageUrl(path).toString());
+}

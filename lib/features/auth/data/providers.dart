@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../app/firebase_bootstrap.dart';
 import '../../../app/flavor.dart';
+import '../../../data/images/image_caches.dart';
 import '../../../data/local/database_provider.dart';
 import '../../../data/local/local_data_wiper.dart';
 import '../../../data/local/photo_folder.dart';
@@ -49,6 +50,15 @@ Stream<bool> authChoiceMade(Ref ref) =>
 Future<bool> _isOnline() async => !(await Connectivity().checkConnectivity())
     .contains(ConnectivityResult.none);
 
+// IMG-01 AC4: a clear that failed or was cut short is finished next time.
+Future<void> _clearIfSignedOut(AuthLocalStore store) async {
+  try {
+    if (!await store.choiceMade()) await clearAccountImages();
+  } on Object {
+    // Tried again on the next start.
+  }
+}
+
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) {
   final repo = FirebaseAuthRepository(
@@ -61,11 +71,12 @@ AuthRepository authRepository(Ref ref) {
     store: ref.watch(authLocalStoreProvider),
     wiper: LocalDataWiper(
       ref.watch(appDatabaseProvider),
-      fileWipes: const [deletePhotoFolder],
+      fileWipes: const [deletePhotoFolder, clearAccountImages],
     ),
     isOnline: _isOnline,
   );
   unawaited(repo.start());
+  unawaited(_clearIfSignedOut(ref.read(authLocalStoreProvider)));
   final online = Connectivity().onConnectivityChanged.listen(
     (_) => repo.upgradeLocalGuest(),
   );
