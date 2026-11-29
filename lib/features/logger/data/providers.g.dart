@@ -136,6 +136,39 @@ final class ActiveSessionProvider
 
 String _$activeSessionHash() => r'4ce54ae5062fc8fa3617b8ce005ec96088ede9ce';
 
+@ProviderFor(finishedVersion)
+final finishedVersionProvider = FinishedVersionProvider._();
+
+final class FinishedVersionProvider
+    extends $FunctionalProvider<AsyncValue<String>, String, Stream<String>>
+    with $FutureModifier<String>, $StreamProvider<String> {
+  FinishedVersionProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'finishedVersionProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$finishedVersionHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<String> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<String> create(Ref ref) {
+    return finishedVersion(ref);
+  }
+}
+
+String _$finishedVersionHash() => r'8145f02eaa9f59f61b3caf76f99c705b5b5d1937';
+
 @ProviderFor(exerciseHistory)
 final exerciseHistoryProvider = ExerciseHistoryFamily._();
 
@@ -268,7 +301,7 @@ final class LastSetsProvider
   }
 }
 
-String _$lastSetsHash() => r'ef64dc87e964aa4c76d81e0d95e6a1154a460885';
+String _$lastSetsHash() => r'515e26ea06078e10d02cdb42e91fc9e7e85956cf';
 
 final class LastSetsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Map<int, LoggedSet>>, String> {
@@ -355,6 +388,75 @@ final class LastNoteFamily extends $Family
 
   @override
   String toString() => r'lastNoteProvider';
+}
+
+@ProviderFor(prCount)
+final prCountProvider = PrCountFamily._();
+
+final class PrCountProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  PrCountProvider._({
+    required PrCountFamily super.from,
+    required DateTime super.argument,
+  }) : super(
+         retry: null,
+         name: r'prCountProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$prCountHash();
+
+  @override
+  String toString() {
+    return r'prCountProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    final argument = this.argument as DateTime;
+    return prCount(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PrCountProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$prCountHash() => r'81ce94e959c7df0f3f1727747dd4af6572ad4694';
+
+final class PrCountFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<int>, DateTime> {
+  PrCountFamily._()
+    : super(
+        retry: null,
+        name: r'prCountProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  PrCountProvider call(DateTime from) =>
+      PrCountProvider._(argument: from, from: this);
+
+  @override
+  String toString() => r'prCountProvider';
 }
 
 @ProviderFor(summaryShare)

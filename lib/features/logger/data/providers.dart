@@ -30,6 +30,13 @@ RestAlarm restAlarm(Ref ref) => LocalRestAlarm();
 Stream<WorkoutSession?> activeSession(Ref ref) =>
     ref.watch(sessionRepositoryProvider).watchActive();
 
+// UI-01: Home keeps history providers alive, so they must refresh themselves.
+@riverpod
+Stream<String> finishedVersion(Ref ref) =>
+    ref.watch(sessionRepositoryProvider).watchFinishedVersion();
+
+void _refreshWithFinished(Ref ref) => ref.watch(finishedVersionProvider);
+
 // LOG-02 AC6: every finished set of one exercise, for PRs.
 @riverpod
 Future<List<LoggedSet>> exerciseHistory(Ref ref, String exerciseId) =>
@@ -37,8 +44,10 @@ Future<List<LoggedSet>> exerciseHistory(Ref ref, String exerciseId) =>
 
 // LOG-01 AC2: last finished session's sets of one exercise.
 @riverpod
-Future<Map<int, LoggedSet>> lastSets(Ref ref, String exerciseId) =>
-    ref.watch(sessionRepositoryProvider).lastSets(exerciseId);
+Future<Map<int, LoggedSet>> lastSets(Ref ref, String exerciseId) {
+  _refreshWithFinished(ref);
+  return ref.watch(sessionRepositoryProvider).lastSets(exerciseId);
+}
 
 // LOG-04 AC7: the exercise's note from its last finished workout before
 // [before], if that one has a note.
@@ -47,6 +56,16 @@ Future<String?> lastNote(Ref ref, String exerciseId, DateTime before) async =>
     (await ref.watch(sessionRepositoryProvider).lastNotes([
       exerciseId,
     ], before))[exerciseId];
+
+// UI-01 AC6: PR sets in workouts dated on or after [from].
+@riverpod
+Future<int> prCount(Ref ref, DateTime from) async {
+  _refreshWithFinished(ref);
+  final sets = await ref
+      .read(sessionRepositoryProvider)
+      .finishedSetsSince(from);
+  return sets.where((s) => s.set.isPr).length;
+}
 
 // LOG-05 AC7.
 @Riverpod(keepAlive: true)

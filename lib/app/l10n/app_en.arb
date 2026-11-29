@@ -4527,5 +4527,131 @@
   "focusAllMet": "Every trained group got 10+ sets.",
   "@focusAllMet": {
     "description": "Weekly report tip when every trained group reached 10 sets."
+  },
+  "homeMorning": "Good morning",
+  "@homeMorning": {
+    "description": "Home (UI-01)."
+  },
+  "homeAfternoon": "Good afternoon",
+  "@homeAfternoon": {
+    "description": "Home (UI-01)."
+  },
+  "homeEvening": "Good evening",
+  "@homeEvening": {
+    "description": "Home (UI-01)."
+  },
+  "homeCycle": "{name} cycle",
+  "@homeCycle": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStripNext": "Next",
+  "@homeStripNext": {
+    "description": "Home (UI-01)."
+  },
+  "homeStripThen": "Then",
+  "@homeStripThen": {
+    "description": "Home (UI-01)."
+  },
+  "homeExercises": "{count, plural, =1{1 exercise} other{{count} exercises}}",
+  "@homeExercises": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMore": "+ {count} more",
+  "@homeMore": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLast": "last {set}",
+  "@homeLast": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeight": "Body weight",
+  "@homeWeight": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeightChange": "{change} vs last",
+  "@homeWeightChange": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoValue": "–",
+  "@homeNoValue": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeek": "This week",
+  "@homeWeek": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeekHint": "days done",
+  "@homeWeekHint": {
+    "description": "Home (UI-01)."
+  },
+  "homePrs": "PRs (30 d)",
+  "@homePrs": {
+    "description": "Home (UI-01)."
+  },
+  "homePrsHint": "sets beaten",
+  "@homePrsHint": {
+    "description": "Home (UI-01)."
+  },
+  "restHeadline": "Recovery builds the gains.",
+  "@restHeadline": {
+    "description": "Home (UI-01)."
+  },
+  "restMobility": "10-min mobility flow",
+  "@restMobility": {
+    "description": "Home (UI-01)."
+  },
+  "restMobilityBody": "Hips, hamstrings, upper back",
+  "@restMobilityBody": {
+    "description": "Home (UI-01)."
+  },
+  "restWalk": "Easy walk",
+  "@restWalk": {
+    "description": "Home (UI-01)."
+  },
+  "restWalkBody": "20–30 min keeps blood moving",
+  "@restWalkBody": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshot": "Log a Body Snapshot",
+  "@restSnapshot": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshotNone": "Your first one sets the baseline",
+  "@restSnapshotNone": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshotAgo": "{days, plural, =0{Last one was today} =1{Last one was yesterday} other{Last one was {days} days ago}}",
+  "@restSnapshotAgo": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

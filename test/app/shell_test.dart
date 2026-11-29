@@ -41,9 +41,9 @@ void main() {
       final l10n = AppLocalizations.of(context);
       expect(l10n.localeName, 'en');
       expect(l10n.appTitle, 'RepForge');
-      expect(find.text(l10n.appTitle), findsOneWidget);
 
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.onGenerateTitle!(context), l10n.appTitle);
       expect(app.supportedLocales, [const Locale('en')]);
     });
 

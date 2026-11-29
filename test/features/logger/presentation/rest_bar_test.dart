@@ -127,6 +127,8 @@ Future<void> open(
     ),
   );
   await tester.pumpAndSettle();
+  await tester.ensureVisible(find.byKey(TodayCard.startKey));
+  await tester.pump();
   await tester.tap(find.byKey(TodayCard.startKey));
   await tester.pumpAndSettle();
 }
@@ -332,6 +334,8 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       now = now.add(const Duration(seconds: 70));
+      await tester.ensureVisible(find.byKey(TodayCard.startKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.startKey));
       await tester.pumpAndSettle();
       expect(find.text('Rest 0:50'), findsOneWidget);
@@ -347,6 +351,8 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       now = now.add(const Duration(minutes: 5));
+      await tester.ensureVisible(find.byKey(TodayCard.startKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.startKey));
       await tester.pumpAndSettle();
       expect(find.text('Rest over'), findsOneWidget);

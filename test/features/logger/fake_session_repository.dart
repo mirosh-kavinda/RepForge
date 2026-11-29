@@ -235,6 +235,18 @@ class FakeSessionRepository implements SessionRepository {
     }
   }
 
+  @override
+  Stream<String> watchFinishedVersion() async* {
+    yield '${finishedList.length}';
+    await for (final _ in _changes.stream) {
+      yield '${finishedList.length}';
+    }
+  }
+
+  // Tests change what "last time" was, then notify().
+  void setLast(String exerciseId, Map<int, LoggedSet> sets) =>
+      _last[exerciseId] = sets;
+
   Object? logFails;
 
   @override

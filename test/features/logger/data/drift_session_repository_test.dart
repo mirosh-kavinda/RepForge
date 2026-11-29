@@ -783,4 +783,21 @@ void main() {
       },
     );
   });
+
+  test(
+    'UI-01 watchFinishedVersion changes on finish, not on logging',
+    () async {
+      final seen = <String>[];
+      final sub = repo.watchFinishedVersion().listen(seen.add);
+      await pumpEventQueue();
+      await repo.start(draft('s1'));
+      await repo.logSet('s1', set('a', 1, 60));
+      await pumpEventQueue();
+      expect(seen, hasLength(1));
+      await repo.finish('s1');
+      await pumpEventQueue();
+      expect(seen, hasLength(2));
+      await sub.cancel();
+    },
+  );
 }

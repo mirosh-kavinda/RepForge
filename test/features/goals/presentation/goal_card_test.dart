@@ -66,7 +66,8 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      await scrollToCard(tester, find.byKey(GoalCard.cardKey));
+      await tester.ensureVisible(find.byKey(GoalCard.cardKey));
+      await tester.pumpAndSettle();
       expect(
         tester.getSemantics(find.byKey(GoalCard.cardKey)),
         matchesSemantics(

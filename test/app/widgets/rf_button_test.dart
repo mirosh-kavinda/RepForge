@@ -44,6 +44,24 @@ void main() {
       expect(tester.getSize(find.byType(RfButton)).height, 48);
     });
 
+    testWidgets('UI-01 AC9 fills a given width, else fits its label', (
+      tester,
+    ) async {
+      await pumpThemed(tester, RfButton(label: 'Go', onPressed: () {}));
+      expect(
+        tester.getSize(find.byKey(RfButton.surfaceKey)).width,
+        lessThan(120),
+      );
+      await pumpThemed(
+        tester,
+        SizedBox(
+          width: 300,
+          child: RfButton(label: 'Go', onPressed: () {}),
+        ),
+      );
+      expect(tester.getSize(find.byKey(RfButton.surfaceKey)).width, 300);
+    });
+
     testWidgets('AC8 pressed darkens the fill by 8 % lightness', (
       tester,
     ) async {

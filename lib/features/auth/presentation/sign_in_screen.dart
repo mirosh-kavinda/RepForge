@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../body/data/providers.dart';
 import '../domain/auth_failure.dart';
@@ -108,6 +109,8 @@ class SignInScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const RfArt(RfArtwork.heroSignIn),
+                    const SizedBox(height: RfSpace.s16),
                     Semantics(
                       header: true,
                       child: Text(l10n.signInHeadline, style: t.title),

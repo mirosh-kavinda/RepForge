@@ -89,31 +89,57 @@ class SetSteppers extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final metric = units == UnitSystem.metric;
     final v = values;
+    final weight = RfStepper(
+      label: l10n.loggerWeight,
+      value: displayWeight(v.kg, units),
+      step: weightStep(units),
+      min: 0,
+      max: metric ? 500 : 1100,
+      unit: metric ? l10n.unitKg : l10n.unitLb,
+      format: row.bodyweight
+          ? (d) => d == 0
+                ? l10n.loggerBodyweight
+                : weightText(
+                    l10n,
+                    metric ? d : lbToKg(d),
+                    units,
+                    bodyweight: false,
+                  )
+          : null,
+      onChanged: (d) => onChanged((
+        kg: metric ? d : lbToKg(d),
+        reps: v.reps,
+        seconds: v.seconds,
+      )),
+    );
+    final count = v.seconds != null
+        ? RfStepper(
+            label: l10n.loggerSeconds,
+            value: v.seconds!.toDouble(),
+            step: countStep,
+            min: 1,
+            max: 3600,
+            onChanged: (d) =>
+                onChanged((kg: v.kg, reps: null, seconds: d.round())),
+          )
+        : RfStepper(
+            label: l10n.loggerReps,
+            value: (v.reps ?? 1).toDouble(),
+            step: countStep,
+            min: 1,
+            max: 100,
+            onChanged: (d) =>
+                onChanged((kg: v.kg, reps: d.round(), seconds: null)),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RfStepper(
-          label: l10n.loggerWeight,
-          value: displayWeight(v.kg, units),
-          step: weightStep(units),
-          min: 0,
-          max: metric ? 500 : 1100,
-          unit: metric ? l10n.unitKg : l10n.unitLb,
-          format: row.bodyweight
-              ? (d) => d == 0
-                    ? l10n.loggerBodyweight
-                    : weightText(
-                        l10n,
-                        metric ? d : lbToKg(d),
-                        units,
-                        bodyweight: false,
-                      )
-              : null,
-          onChanged: (d) => onChanged((
-            kg: metric ? d : lbToKg(d),
-            reps: v.reps,
-            seconds: v.seconds,
-          )),
+        // UI-01 AC11: one line while they fit.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: RfSpace.s8,
+          runSpacing: RfSpace.s8,
+          children: [weight, count],
         ),
         // SET-01 AC6: what to load for a barbell weight.
         if (!row.bodyweight && v.kg > 0)
@@ -128,27 +154,6 @@ class SetSteppers extends StatelessWidget {
               icon: const Icon(Icons.fitness_center),
               label: Text(l10n.settingsPlates),
             ),
-          ),
-        const SizedBox(height: RfSpace.s8),
-        if (v.seconds != null)
-          RfStepper(
-            label: l10n.loggerSeconds,
-            value: v.seconds!.toDouble(),
-            step: countStep,
-            min: 1,
-            max: 3600,
-            onChanged: (d) =>
-                onChanged((kg: v.kg, reps: null, seconds: d.round())),
-          )
-        else
-          RfStepper(
-            label: l10n.loggerReps,
-            value: (v.reps ?? 1).toDouble(),
-            step: countStep,
-            min: 1,
-            max: 100,
-            onChanged: (d) =>
-                onChanged((kg: v.kg, reps: d.round(), seconds: null)),
           ),
       ],
     );

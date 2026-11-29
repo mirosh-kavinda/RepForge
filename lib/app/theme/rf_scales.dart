@@ -34,6 +34,11 @@ abstract final class RfSize {
   static const barChartHeight = 160.0;
   static const chartLineWidth = 3.0;
   static const chartBarWidth = 8.0;
+  // Pose tiles (UI-01).
+  static const poseSm = 40.0;
+  static const poseMd = 56.0;
+  static const poseLg = 72.0;
+  static const logo = 44.0;
   // Muscle heat map figures (PRG-03).
   static const bodyFigureMaxHeight = 170.0;
 }

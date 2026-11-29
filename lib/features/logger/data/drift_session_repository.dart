@@ -469,6 +469,22 @@ class DriftSessionRepository implements SessionRepository {
       .asyncMap((_) => recentExerciseIds(limit: limit));
 
   @override
+  Stream<String> watchFinishedVersion() {
+    final n = _db.workoutSessions.id.count();
+    final updated = _db.workoutSessions.updatedAt.max();
+    final q = _db.selectOnly(_db.workoutSessions)
+      ..addColumns([n, updated])
+      ..where(
+        _db.workoutSessions.endedAt.isNotNull() &
+            _db.workoutSessions.deletedAt.isNull(),
+      );
+    return q
+        .watchSingle()
+        .map((r) => '${r.read(n)} ${r.read(updated)}')
+        .distinct();
+  }
+
+  @override
   Future<List<String>> recentExerciseIds({int limit = 10}) async {
     final last = _db.workoutSessions.endedAt.max();
     final q =

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/app.dart';
 import 'package:repforge/app/theme/rf_scales.dart';
+import 'package:repforge/app/widgets/rf_stepper.dart';
 import 'package:repforge/core/clock.dart';
 import 'package:repforge/core/metrics/units.dart';
 import 'package:repforge/features/home/presentation/today_card.dart';
@@ -17,6 +18,7 @@ import 'package:repforge/features/schedule/domain/day_record.dart';
 import 'package:repforge/features/workout/domain/workout_template.dart';
 
 import '../../../helpers/app_overrides.dart';
+import '../../../helpers/pump_themed.dart';
 import '../../schedule/fake_cycle_repository.dart';
 import '../../schedule/fake_day_record_repository.dart';
 import '../../workout/fakes.dart';
@@ -114,6 +116,8 @@ Future<void> openLogger(
   );
   await tester.pumpAndSettle();
   if (start) {
+    await tester.ensureVisible(find.byKey(TodayCard.startKey));
+    await tester.pump();
     await tester.tap(find.byKey(TodayCard.startKey));
     await tester.pumpAndSettle();
   }
@@ -192,6 +196,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Resume workout'), findsOneWidget);
       expect(find.text('Start workout'), findsNothing);
+      await tester.ensureVisible(find.byKey(TodayCard.startKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.startKey));
       await tester.pumpAndSettle();
       expect(sessions.active!.sets, hasLength(1));
@@ -417,6 +423,29 @@ void main() {
       );
       handle.dispose();
     });
+
+    for (final (width, shared) in [(600.0, true), (240.0, false)]) {
+      testWidgets('UI-01 AC11 steppers share a line only if they fit, $width', (
+        tester,
+      ) async {
+        await pumpThemed(
+          tester,
+          SizedBox(
+            width: width,
+            child: SetSteppers(
+              row: const SessionExercise(id: 'r', exerciseId: 'x', name: 'X'),
+              values: (kg: 100, reps: 8, seconds: null),
+              units: UnitSystem.metric,
+              onChanged: (_) {},
+            ),
+          ),
+          size: Size(width + 32, 800),
+        );
+        expect(tester.takeException(), isNull);
+        double top(int i) => tester.getTopLeft(find.byType(RfStepper).at(i)).dy;
+        expect(top(0) == top(1), shared);
+      });
+    }
 
     testWidgets('NFR-06 set rows fit at 200 % text with 48 dp controls', (
       tester,

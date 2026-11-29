@@ -118,9 +118,9 @@ class _RfButtonState extends State<RfButton> {
             minHeight: RfSize.minTarget,
             minWidth: RfSize.minTarget,
           ),
-          child: Center(
-            heightFactor: 1,
-            widthFactor: 1,
+          // Passes a given width down, so a stretched button fills it.
+          child: ConstraintsTransformBox(
+            constraintsTransform: (c) => c.copyWith(minHeight: 0),
             child: Opacity(
               opacity: widget.onPressed == null ? 0.4 : 1,
               child: surface,

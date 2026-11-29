@@ -62,8 +62,9 @@ List<Override> signedInOverrides({
   RestoreState? restore,
   BackupSummary? backup,
   UnitSystem units = UnitSystem.metric,
+  bool signedIn = true,
 }) => [
-  authChoiceMadeProvider.overrideWith((ref) => Stream.value(true)),
+  authChoiceMadeProvider.overrideWith((ref) => Stream.value(signedIn)),
   onboardingRepositoryProvider.overrideWithValue(
     FakeOnboardingRepository(done: true, units: units),
   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'rf_scales.dart';
 import 'rf_tokens.dart';
 import 'rf_typography.dart';
 
@@ -7,6 +8,12 @@ Color rfPressed(Color color) {
   final hsl = HSLColor.fromColor(color);
   return hsl.withLightness((hsl.lightness - 0.08).clamp(0.0, 1.0)).toColor();
 }
+
+OutlineInputBorder _field(Color color, [double width = RfStroke.thin]) =>
+    OutlineInputBorder(
+      borderRadius: BorderRadius.circular(RfRadius.md),
+      borderSide: BorderSide(color: color, width: width),
+    );
 
 ThemeData rfTheme(Brightness brightness) {
   final c = brightness == Brightness.dark ? RfColors.dark : RfColors.light;
@@ -88,6 +95,24 @@ ThemeData rfTheme(Brightness brightness) {
               : c.textSecondary,
         ),
       ),
+    ),
+    // The default, Ember itself, is under AA on light surfaces (UI-01 AC10).
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: c.actionInk,
+        minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: c.surface,
+      labelStyle: t.body.copyWith(color: c.textSecondary),
+      hintStyle: t.body.copyWith(color: c.textMuted),
+      border: _field(c.textMuted),
+      enabledBorder: _field(c.textMuted),
+      focusedBorder: _field(c.actionInk, RfStroke.thick),
+      errorBorder: _field(c.missedInk),
+      focusedErrorBorder: _field(c.missedInk, RfStroke.thick),
     ),
     extensions: [c, t],
   );

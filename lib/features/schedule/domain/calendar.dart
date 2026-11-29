@@ -47,10 +47,28 @@ List<DateTime> monthDates(DateTime month, int firstDay) {
   ];
 }
 
-// [records] are every cycle's records over the grid, by date then last update.
 List<CalendarDay> buildMonth({
   required DateTime month,
   required int firstDay,
+  required DateTime today,
+  required List<DayRecord> records,
+  required Cycle? active,
+  required CycleToday? rolled,
+  required Map<String, Cycle> cycles,
+}) => buildDays(
+  dates: monthDates(month, firstDay),
+  month: month,
+  today: today,
+  records: records,
+  active: active,
+  rolled: rolled,
+  cycles: cycles,
+);
+
+// [records] are every cycle's records over the grid, by date then last update.
+List<CalendarDay> buildDays({
+  required List<DateTime> dates,
+  required DateTime month,
   required DateTime today,
   required List<DayRecord> records,
   required Cycle? active,
@@ -81,7 +99,7 @@ List<CalendarDay> buildMonth({
   }
 
   return [
-    for (final date in monthDates(month, firstDay))
+    for (final date in dates)
       () {
         final recs = byDate[date] ?? const <DayRecord>[];
         final mine = recs.where((r) => r.cycleId == active?.id);

@@ -52,6 +52,10 @@ abstract interface class SessionRepository {
   // Re-emits when workouts change, so an open Library stays current.
   Stream<List<String>> watchRecentExerciseIds({int limit = 10});
 
+  // UI-01: a value that changes when the finished workouts do (one finished,
+  // restored or removed), and not while a workout is being logged.
+  Stream<String> watchFinishedVersion();
+
   // EXL-02 AC7: the last [limit] finished workouts with [exerciseId], newest
   // first, each with its date and that exercise's sets.
   // A null [limit] returns every one; [since] keeps workouts on or after

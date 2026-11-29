@@ -90,7 +90,10 @@ Future<void> returnOn(WidgetTester tester, DateTime when) async {
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
-  await tester.tap(find.text(text));
+  final f = find.text(text).last;
+  await tester.ensureVisible(f);
+  await tester.pump();
+  await tester.tap(f);
   await tester.pumpAndSettle();
 }
 
@@ -273,6 +276,8 @@ void main() {
         tester.getSize(find.byKey(TodayCard.actionKey)).height,
         greaterThanOrEqualTo(RfSize.minTarget),
       );
+      await tester.ensureVisible(find.byKey(TodayCard.actionKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.actionKey));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -394,6 +399,8 @@ void main() {
     );
 
     Future<void> dayAction(WidgetTester tester, String action) async {
+      await tester.ensureVisible(find.byKey(TodayCard.dayActionsKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.dayActionsKey));
       await tester.pumpAndSettle();
       await tapText(tester, action);
@@ -403,6 +410,8 @@ void main() {
       final f = find.byKey(TodayCard.undoKey).evaluate().isEmpty
           ? find.byKey(TodayCard.actionKey)
           : find.byKey(TodayCard.undoKey);
+      await tester.ensureVisible(f);
+      await tester.pump();
       await tester.tap(f);
       await tester.pumpAndSettle();
     }
@@ -411,6 +420,8 @@ void main() {
       'AC1 Rolling offers Swap, Skip, Unplanned rest, each explained',
       (tester) async {
         await pumpHome(tester);
+        await tester.ensureVisible(find.byKey(TodayCard.dayActionsKey));
+        await tester.pump();
         await tester.tap(find.byKey(TodayCard.dayActionsKey));
         await tester.pumpAndSettle();
         expect(find.text('Change today'), findsOneWidget);
@@ -430,6 +441,8 @@ void main() {
 
     testWidgets('AC1 Weekdays also offers Move', (tester) async {
       await pumpHome(tester, cycle: week);
+      await tester.ensureVisible(find.byKey(TodayCard.dayActionsKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.dayActionsKey));
       await tester.pumpAndSettle();
       expect(find.text('Move to another day'), findsOneWidget);
@@ -441,7 +454,14 @@ void main() {
     ) async {
       final days = await pumpHome(tester);
       await dayAction(tester, 'Swap workout');
-      expect(find.text('Push'), findsNothing, reason: 'planned one hidden');
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('Push'),
+        ),
+        findsNothing,
+        reason: 'planned one hidden',
+      );
       await tapText(tester, 'Pull');
       expect(find.text('Day 1 of 3 · Pull'), findsOneWidget);
       expect(find.text('Swapped from Push'), findsOneWidget);
@@ -611,6 +631,8 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       await pumpHome(tester, cycle: week, textScale: 2);
+      await tester.ensureVisible(find.byKey(TodayCard.dayActionsKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.dayActionsKey));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -705,6 +727,8 @@ void main() {
         tester.getSize(find.byKey(TodayCard.dayActionsKey)).height,
         greaterThanOrEqualTo(RfSize.minTarget),
       );
+      await tester.ensureVisible(find.byKey(TodayCard.dayActionsKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.dayActionsKey));
       await tester.pumpAndSettle();
       for (final s in ['Swap workout', 'Skip']) {
