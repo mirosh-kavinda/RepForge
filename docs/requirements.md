@@ -55,6 +55,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 |---|---|---|---|---|
 | UI-01 | Illustrations; Home and rest day to the canvas; shared control fixes | P3 | 01, 08, 09, 15 | Done |
 | UI-02 | Art on every screen; logger progress; grouped settings | P3 | 02–05, 10, 13, 14, 16, 18, 22, 23 | Done |
+| UI-03 | Progress, Goals, Notifications, Backup to the canvas | P3 | 06, 07, 21, 24 | Done |
 
 ## Non-functional requirements
 

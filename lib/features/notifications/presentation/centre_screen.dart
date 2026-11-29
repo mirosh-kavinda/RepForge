@@ -10,6 +10,7 @@ import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../core/clock.dart';
 import '../data/providers.dart';
+import '../domain/centre_groups.dart';
 import '../domain/notification_log.dart';
 import 'notifications_settings_screen.dart';
 
@@ -111,8 +112,29 @@ class _CentreScreenState extends ConsumerState<CentreScreen>
                     style: t.body.copyWith(color: c.textSecondary),
                   ),
                 ),
-              for (final e in value)
-                _EntryTile(entry: e, isNew: _new?.contains(e.key) ?? false),
+              for (final (g, list) in groupEntries(
+                value,
+                ref.watch(todayProvider),
+              )) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    RfSpace.s16,
+                    RfSpace.s12,
+                    RfSpace.s16,
+                    RfSpace.s4,
+                  ),
+                  child: Semantics(
+                    header: true,
+                    child: Text(switch (g) {
+                      CentreGroup.today => l10n.centreToday,
+                      CentreGroup.thisWeek => l10n.centreThisWeek,
+                      CentreGroup.earlier => l10n.centreEarlier,
+                    }, style: t.overline.copyWith(color: c.textMuted)),
+                  ),
+                ),
+                for (final e in list)
+                  _EntryTile(entry: e, isNew: _new?.contains(e.key) ?? false),
+              ],
             ],
           ),
           AsyncError() => Center(
@@ -141,16 +163,28 @@ class _EntryTile extends StatelessWidget {
     final t = RfTextStyles.of(context);
     final locale = Localizations.localeOf(context).toString();
     final when = DateFormat.MMMEd(locale).add_jm().format(entry.at.toLocal());
-    return ListTile(
+    final (icon, role) = switch (entry.type) {
+      NotificationType.reminder => (Icons.fitness_center, RfRole.action),
+      NotificationType.streak => (
+        Icons.local_fire_department_outlined,
+        RfRole.success,
+      ),
+      NotificationType.weekly => (Icons.insights_outlined, RfRole.rest),
+      NotificationType.goal => (Icons.flag_outlined, RfRole.missed),
+    };
+    final tile = ListTile(
       key: ValueKey('centre.${entry.key}'),
       minTileHeight: RfSize.minTarget,
       contentPadding: const EdgeInsets.symmetric(horizontal: RfSpace.s16),
-      leading: Icon(switch (entry.type) {
-        NotificationType.reminder => Icons.fitness_center,
-        NotificationType.streak => Icons.local_fire_department_outlined,
-        NotificationType.weekly => Icons.insights_outlined,
-        NotificationType.goal => Icons.flag_outlined,
-      }, color: c.textPrimary),
+      leading: Container(
+        width: RfSize.poseSm,
+        height: RfSize.poseSm,
+        decoration: BoxDecoration(
+          color: c.tint(role),
+          borderRadius: BorderRadius.circular(RfRadius.md),
+        ),
+        child: Icon(icon, size: RfSpace.s20, color: c.onTint(role)),
+      ),
       title: Text(
         entry.title,
         style: t.body.copyWith(
@@ -189,6 +223,19 @@ class _EntryTile extends StatelessWidget {
           : null,
       // Targets may sit in the tab shell, which can't be pushed over.
       onTap: () => context.go(entry.target),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: RfSpace.s16,
+        vertical: RfSpace.s4,
+      ),
+      // A Material, so the tile's ink shows on the card.
+      child: Material(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(RfRadius.lg),
+        clipBehavior: Clip.antiAlias,
+        child: tile,
+      ),
     );
   }
 }

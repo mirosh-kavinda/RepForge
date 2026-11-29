@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/l10n/generated/app_localizations.dart';
+import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
@@ -39,6 +41,8 @@ class BackupScreen extends ConsumerWidget {
   const BackupScreen({super.key});
 
   static const nowKey = ValueKey('backup.now');
+  static const exportKey = ValueKey('backup.export');
+  static const stateKey = ValueKey('backup.state');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +55,19 @@ class BackupScreen extends ConsumerWidget {
     final restoring = ref.watch(restoreProgressProvider).value;
     final can = user?.canBackUp ?? false;
     final now = ref.read(clockProvider)();
+
+    // UI-03 AC6: the text beside it always says the same in words.
+    final error = status?.error;
+    final (icon, role) = !can
+        ? (Icons.cloud_off_outlined, RfRole.rest)
+        : error != null
+        ? (Icons.error_outline, RfRole.missed)
+        : restoring != null ||
+              status == null ||
+              status.backedUpAt == null ||
+              status.waiting > 0
+        ? (Icons.cloud_upload_outlined, RfRole.rest)
+        : (Icons.cloud_done_outlined, RfRole.success);
 
     Widget line(String text, {bool strong = false}) => Padding(
       padding: const EdgeInsets.only(bottom: RfSpace.s8),
@@ -68,32 +85,62 @@ class BackupScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(RfSpace.s16),
           children: [
-            if (user == null || user.isGuest)
-              line(l10n.backupGuest, strong: true)
-            else if (!can)
-              line(l10n.accountBackupAfterVerify, strong: true)
-            else ...[
-              line(
-                backedUpText(l10n, locale, status?.backedUpAt, now),
-                strong: true,
+            Container(
+              key: stateKey,
+              padding: const EdgeInsets.all(RfSpace.s16),
+              decoration: BoxDecoration(
+                color: c.surface,
+                borderRadius: BorderRadius.circular(RfRadius.lg),
               ),
-            ],
-            // SYN-02 AC3.
-            if (restoring != null)
-              line(l10n.restoringProgress(restoring.done, restoring.total)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icon, color: c.ink(role)),
+                  const SizedBox(width: RfSpace.s12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (user == null || user.isGuest)
+                          line(l10n.backupGuest, strong: true)
+                        else if (!can)
+                          line(l10n.accountBackupAfterVerify, strong: true)
+                        else
+                          line(
+                            backedUpText(l10n, locale, status?.backedUpAt, now),
+                            strong: true,
+                          ),
+                        // SYN-02 AC3.
+                        if (restoring != null)
+                          line(
+                            l10n.restoringProgress(
+                              restoring.done,
+                              restoring.total,
+                            ),
+                          ),
+                        if (status != null && status.waiting > 0)
+                          line(l10n.backupWaiting(status.waiting))
+                        // Never beside "not backed up yet" or "sign in".
+                        else if (can &&
+                            restoring == null &&
+                            status?.backedUpAt != null)
+                          line(l10n.backupAllDone)
+                        else if (status != null)
+                          line(l10n.backupNoneWaiting),
+                        if (can && error != null) ...[
+                          line(l10n.backupFailed),
+                          line(_reason(l10n, error)),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
             // SYN-02 AC1: still undecided, choose here.
             RestoreCard(onDone: () {}),
-            if (status != null)
-              line(
-                status.waiting == 0
-                    ? l10n.backupAllDone
-                    : l10n.backupWaiting(status.waiting),
-              ),
-            if (can)
-              if (status?.error case final e?) ...[
-                line(l10n.backupFailed),
-                line(_reason(l10n, e)),
-              ],
+            const SizedBox(height: RfSpace.s12),
+            line(l10n.backupPhoneFirst),
             const SizedBox(height: RfSpace.s16),
             RfButton(
               key: nowKey,
@@ -101,6 +148,13 @@ class BackupScreen extends ConsumerWidget {
               onPressed: can
                   ? () => ref.read(syncSchedulerProvider).backUpNow()
                   : null,
+            ),
+            const SizedBox(height: RfSpace.s8),
+            RfButton(
+              key: exportKey,
+              label: l10n.exportTitle,
+              variant: RfButtonVariant.secondary,
+              onPressed: () => context.push(Routes.export),
             ),
           ],
         ),

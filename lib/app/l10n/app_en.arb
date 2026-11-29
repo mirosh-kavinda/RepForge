@@ -4681,5 +4681,33 @@
   "settingsApp": "App",
   "@settingsApp": {
     "description": "UI-02."
+  },
+  "goalTypeStrength": "Strength",
+  "@goalTypeStrength": {
+    "description": "UI-03."
+  },
+  "goalTypeBody": "Body",
+  "@goalTypeBody": {
+    "description": "UI-03."
+  },
+  "centreToday": "Today",
+  "@centreToday": {
+    "description": "UI-03."
+  },
+  "centreThisWeek": "This week",
+  "@centreThisWeek": {
+    "description": "UI-03."
+  },
+  "centreEarlier": "Earlier",
+  "@centreEarlier": {
+    "description": "UI-03."
+  },
+  "backupPhoneFirst": "Workouts save on your phone first, so you can log with no signal. They upload the next time you are online.",
+  "@backupPhoneFirst": {
+    "description": "UI-03."
+  },
+  "backupNoneWaiting": "No changes waiting",
+  "@backupNoneWaiting": {
+    "description": "UI-03."
   }
 }

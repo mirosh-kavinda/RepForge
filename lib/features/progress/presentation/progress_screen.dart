@@ -44,31 +44,24 @@ class ProgressScreen extends ConsumerWidget {
               },
             ),
             const SizedBox(height: RfSpace.s8),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: ProgressScreen.goalsKey,
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
+            Wrap(
+              spacing: RfSpace.s8,
+              children: [
+                TextButton.icon(
+                  key: ProgressScreen.goalsKey,
+                  onPressed: () => context.push(Routes.goals),
+                  icon: const Icon(Icons.flag_outlined),
+                  label: Text(l10n.goalsOpen),
                 ),
-                onPressed: () => context.push(Routes.goals),
-                icon: const Icon(Icons.flag_outlined),
-                label: Text(l10n.goalsOpen),
-              ),
-            ),
-            // NTF-01 AC3.
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: ProgressScreen.weekKey,
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
+                // NTF-01 AC3.
+                TextButton.icon(
+                  key: ProgressScreen.weekKey,
+                  onPressed: () =>
+                      context.push(Routes.report(ref.read(todayProvider))),
+                  icon: const Icon(Icons.insights_outlined),
+                  label: Text(l10n.progressThisWeek),
                 ),
-                onPressed: () =>
-                    context.push(Routes.report(ref.read(todayProvider))),
-                icon: const Icon(Icons.insights_outlined),
-                label: Text(l10n.progressThisWeek),
-              ),
+              ],
             ),
             const SizedBox(height: RfSpace.s8),
             const AdherenceSection(),

@@ -124,6 +124,11 @@ class StrengthSection extends ConsumerWidget {
         if (!enoughForLine(points))
           ProgressNote(l10n.strengthNeedTwo)
         else ...[
+          Text(
+            format(points.last.value),
+            style: t.statXl.copyWith(color: c.textPrimary),
+          ),
+          const SizedBox(height: RfSpace.s8),
           ProgressLineChart(
             lines: [
               ChartLine(

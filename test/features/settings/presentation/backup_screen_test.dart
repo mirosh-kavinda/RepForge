@@ -68,7 +68,7 @@ void main() {
     testWidgets('AC9 not backed up yet; nothing waiting', (tester) async {
       await openBackup(tester);
       expect(find.text('Not backed up yet'), findsOneWidget);
-      expect(find.text('Everything is backed up'), findsOneWidget);
+      expect(find.text('No changes waiting'), findsOneWidget);
     });
 
     testWidgets('AC9 last backed up and changes waiting', (tester) async {

@@ -8,12 +8,14 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_chip.dart';
 import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../onboarding/data/providers.dart';
 import '../data/providers.dart';
 import '../domain/check_in_rules.dart';
 import '../domain/goal.dart';
+import '../domain/goal_rules.dart';
 import 'drift_badge.dart';
 import 'goal_text.dart';
 
@@ -175,9 +177,26 @@ class GoalTile extends ConsumerWidget {
     final change = goal.isActive && checkIns != null
         ? changeSince(status?.current, checkIns)
         : null;
-    final drift = goal.isActive
-        ? ref.watch(goalDriftOfProvider(goal.id)).value
+    final driftAsync = goal.isActive
+        ? ref.watch(goalDriftOfProvider(goal.id))
         : null;
+    final drift = driftAsync?.value;
+
+    // UI-03 AC3.
+    // A drifting goal has GOL-02's badge instead.
+    // Waits for it, so a chip never turns into the badge.
+    final chip =
+        driftAsync == null ||
+            drift != null ||
+            !(driftAsync.hasValue || driftAsync.hasError)
+        ? null
+        : switch (status?.pace) {
+            final pace? => (
+              paceText(l10n, pace),
+              pace == Pace.onPace ? RfRole.success : RfRole.missed,
+            ),
+            null => null,
+          };
 
     final lines = [
       goalPath(l10n, goal, status?.current, units),
@@ -221,9 +240,26 @@ class GoalTile extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Wrap(
+                        spacing: RfSpace.s8,
+                        runSpacing: RfSpace.s4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(switch (goal.type) {
+                            GoalType.strength => l10n.goalTypeStrength,
+                            GoalType.bodyWeight => l10n.goalTypeBody,
+                          }, style: t.overline.copyWith(color: c.textMuted)),
+                          if (chip case (final text, final role))
+                            // The deadline line already reads it out.
+                            ExcludeSemantics(
+                              child: RfChip.status(label: text, role: role),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: RfSpace.s4),
                       Text(
                         name,
-                        style: t.labelStrong.copyWith(color: c.textPrimary),
+                        style: t.heading.copyWith(color: c.textPrimary),
                       ),
                       const SizedBox(height: RfSpace.s4),
                       Row(
