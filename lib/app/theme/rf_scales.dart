@@ -38,6 +38,9 @@ abstract final class RfSize {
   static const poseSm = 40.0;
   static const poseMd = 56.0;
   static const poseLg = 72.0;
+  static const poseXl = 160.0;
+  static const bodyOutline = 200.0;
+  static const progressBar = 4.0;
   static const logo = 44.0;
   // Muscle heat map figures (PRG-03).
   static const bodyFigureMaxHeight = 170.0;

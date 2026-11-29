@@ -6,6 +6,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../app/widgets/rf_segmented.dart';
 import '../domain/onboarding_answers.dart';
@@ -64,6 +65,12 @@ class GoalLevelScreen extends ConsumerWidget {
                         in goals.entries) ...[
                       GoalCard(
                         title: title,
+                        art: switch (goal) {
+                          TrainingGoal.buildMuscle => RfArtwork.curl,
+                          TrainingGoal.getStronger => RfArtwork.deadlift,
+                          TrainingGoal.loseFat => RfArtwork.run,
+                          TrainingGoal.stayConsistent => RfArtwork.plank,
+                        },
                         hint: hint,
                         selected: draft.goal == goal,
                         onTap: () => controller.update(

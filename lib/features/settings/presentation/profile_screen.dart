@@ -123,7 +123,7 @@ class ProfileScreen extends ConsumerWidget {
         ListTile(
           key: key,
           minTileHeight: RfSize.minTarget,
-          contentPadding: EdgeInsets.zero,
+          contentPadding: const EdgeInsets.symmetric(horizontal: RfSpace.s16),
           title: Text(title, style: t.body.copyWith(color: c.textPrimary)),
           subtitle: Text(
             value,
@@ -132,6 +132,26 @@ class ProfileScreen extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: onTap,
         );
+
+    // A Material, so the rows' ink shows on the card (UI-02 AC9).
+    Widget group(String title, List<Widget> rows) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: RfSpace.s16, bottom: RfSpace.s8),
+          child: Semantics(
+            header: true,
+            child: Text(title, style: t.overline.copyWith(color: c.textMuted)),
+          ),
+        ),
+        Material(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(RfRadius.lg),
+          clipBehavior: Clip.antiAlias,
+          child: Column(children: rows),
+        ),
+      ],
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabProfile)),
@@ -182,56 +202,60 @@ class ProfileScreen extends ConsumerWidget {
                   },
                 ),
                 const SizedBox(height: RfSpace.s8),
-                row(
-                  restKey,
-                  l10n.settingsRest,
-                  restText(settings.restSec),
-                  () => _editRest(context, ref, settings.restSec),
-                ),
-                row(
-                  platesKey,
-                  l10n.settingsPlates,
-                  l10n.settingsPlatesSummary(
-                    plateWeight(l10n, inUnit(settings.barKg(u), u), u),
-                    settings.platesKg(u).length,
+                group(l10n.settingsTraining, [
+                  row(
+                    restKey,
+                    l10n.settingsRest,
+                    restText(settings.restSec),
+                    () => _editRest(context, ref, settings.restSec),
                   ),
-                  () => context.push(Routes.plates),
-                ),
-                // NTF-01 AC6.
-                row(
-                  notificationsKey,
-                  l10n.notificationsTitle,
-                  l10n.settingsNotificationsSummary(
-                    [
-                      reminder?.on ?? false,
-                      notif?.streakOn ?? false,
-                      notif?.weeklyOn ?? false,
-                      notif?.restOn ?? false,
-                      notif?.goalOn ?? false,
-                    ].where((on) => on).length,
-                    5,
+                  row(
+                    platesKey,
+                    l10n.settingsPlates,
+                    l10n.settingsPlatesSummary(
+                      plateWeight(l10n, inUnit(settings.barKg(u), u), u),
+                      settings.platesKg(u).length,
+                    ),
+                    () => context.push(Routes.plates),
                   ),
-                  () => context.push(Routes.notificationSettings),
-                ),
-                // SYN-01 AC9.
-                row(
-                  backupKey,
-                  l10n.backupTitle,
-                  backedUpText(
-                    l10n,
-                    Localizations.localeOf(context).toString(),
-                    ref.watch(syncStatusProvider).value?.backedUpAt,
-                    ref.read(clockProvider)(),
+                ]),
+                group(l10n.settingsApp, [
+                  // NTF-01 AC6.
+                  row(
+                    notificationsKey,
+                    l10n.notificationsTitle,
+                    l10n.settingsNotificationsSummary(
+                      [
+                        reminder?.on ?? false,
+                        notif?.streakOn ?? false,
+                        notif?.weeklyOn ?? false,
+                        notif?.restOn ?? false,
+                        notif?.goalOn ?? false,
+                      ].where((on) => on).length,
+                      5,
+                    ),
+                    () => context.push(Routes.notificationSettings),
                   ),
-                  () => context.push(Routes.backup),
-                ),
-                // SYN-03 AC1.
-                row(
-                  exportKey,
-                  l10n.exportTitle,
-                  l10n.exportSummary,
-                  () => context.push(Routes.export),
-                ),
+                  // SYN-01 AC9.
+                  row(
+                    backupKey,
+                    l10n.backupTitle,
+                    backedUpText(
+                      l10n,
+                      Localizations.localeOf(context).toString(),
+                      ref.watch(syncStatusProvider).value?.backedUpAt,
+                      ref.read(clockProvider)(),
+                    ),
+                    () => context.push(Routes.backup),
+                  ),
+                  // SYN-03 AC1.
+                  row(
+                    exportKey,
+                    l10n.exportTitle,
+                    l10n.exportSummary,
+                    () => context.push(Routes.export),
+                  ),
+                ]),
               ],
             ),
           ),

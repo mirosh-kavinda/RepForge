@@ -48,7 +48,7 @@ Future<void> openLibrary(
 }) async {
   tester.view
     ..devicePixelRatio = 1
-    ..physicalSize = const Size(390, 844);
+    ..physicalSize = const Size(390, 1100);
   addTearDown(tester.view.reset);
   sessions = FakeSessionRepository()..finishedList.addAll(finished);
   custom = FakeCustomExerciseRepository(mine);

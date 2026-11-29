@@ -89,7 +89,7 @@ Future<void> openLogger(
 }) async {
   tester.view
     ..devicePixelRatio = 1
-    ..physicalSize = const Size(390, 844);
+    ..physicalSize = const Size(390, 1100);
   addTearDown(tester.view.reset);
   days = FakeDayRecordRepository(records);
   sessions = FakeSessionRepository(days: days, last: last, active: active)
@@ -298,6 +298,8 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(find.byKey(LoggerScreen.addExerciseKey));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(LoggerScreen.addExerciseKey));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Leg Press'));

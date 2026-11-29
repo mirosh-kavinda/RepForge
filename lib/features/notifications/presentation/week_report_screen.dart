@@ -6,6 +6,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../body/presentation/body_results.dart';
@@ -161,6 +162,20 @@ class _WeekPage extends ConsumerWidget {
       AsyncValue(:final value?) => ListView(
         padding: const EdgeInsets.all(RfSpace.s16),
         children: [
+          if (value.planned > 0 && value.done >= value.planned) ...[
+            const Center(
+              child: RfArt(
+                RfArtwork.trophy,
+                width: RfSize.poseLg,
+                height: RfSize.poseLg,
+              ),
+            ),
+            Text(
+              l10n.reportPerfect,
+              textAlign: TextAlign.center,
+              style: t.heading,
+            ),
+          ],
           ..._rows(l10n, value, units),
           const SizedBox(height: RfSpace.s16),
           _WeekMuscles(week: weekStart(week)),

@@ -13,8 +13,10 @@ import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../core/metrics/units.dart';
+import '../../library/presentation/pose_art.dart';
 import '../../onboarding/data/providers.dart';
 import '../data/providers.dart';
 import '../domain/summary.dart';
@@ -275,6 +277,14 @@ class _SummaryBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (s.prs.isNotEmpty) ...[
+                    const RfArt(
+                      RfArtwork.trophy,
+                      width: RfSize.poseLg,
+                      height: RfSize.poseLg,
+                    ),
+                    const SizedBox(height: RfSpace.s8),
+                  ],
                   Text(
                     l10n.summaryDate(s.session.name, date),
                     style: t.heading.copyWith(color: c.textPrimary),
@@ -443,22 +453,30 @@ class _ExerciseLine extends StatelessWidget {
       ].join(', '),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: RfSpace.s8),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              e.row.name,
-              style: t.labelStrong.copyWith(color: c.textPrimary),
-            ),
-            if (note != null)
-              Text(note, style: t.body.copyWith(color: c.textPrimary)),
-            Text(sets, style: t.body.copyWith(color: c.textSecondary)),
-            Text(
-              [
-                total,
-                if (change != null) l10n.summaryVsLast(change.text),
-              ].join(' · '),
-              style: t.label.copyWith(color: c.textMuted),
+            LeadingPose.byId(e.row.exerciseId),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    e.row.name,
+                    style: t.labelStrong.copyWith(color: c.textPrimary),
+                  ),
+                  if (note != null)
+                    Text(note, style: t.body.copyWith(color: c.textPrimary)),
+                  Text(sets, style: t.body.copyWith(color: c.textSecondary)),
+                  Text(
+                    [
+                      total,
+                      if (change != null) l10n.summaryVsLast(change.text),
+                    ].join(' · '),
+                    style: t.label.copyWith(color: c.textMuted),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

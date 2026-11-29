@@ -10,6 +10,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../core/clock.dart';
 import '../../../core/metrics/body.dart';
@@ -216,6 +217,8 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
                 error: weightError,
               ),
               const SizedBox(height: RfSpace.s16),
+              const RfArt(RfArtwork.bodyOutline, height: RfSize.bodyOutline),
+              const SizedBox(height: RfSpace.s8),
               Text(
                 l10n.bodyTapeHint,
                 style: t.label.copyWith(color: c.textSecondary),

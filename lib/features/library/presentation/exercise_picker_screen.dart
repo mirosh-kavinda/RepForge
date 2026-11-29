@@ -14,6 +14,7 @@ import 'custom_exercise_form.dart';
 import 'exercise_filters.dart';
 import 'exercise_search.dart';
 import 'muscle_groups.dart';
+import 'pose_art.dart';
 
 // Screen 04 in pick mode (WKT-01 AC3). Pops with the picked ids, in pick order.
 class ExercisePickerScreen extends ConsumerStatefulWidget {
@@ -279,6 +280,7 @@ class _PickRow extends StatelessWidget {
             ),
             child: Row(
               children: [
+                LeadingPose.exercise(exercise),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

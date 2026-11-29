@@ -15,6 +15,7 @@ import '../domain/exercise.dart';
 import 'exercise_filters.dart';
 import 'exercise_search.dart';
 import 'muscle_groups.dart';
+import 'pose_art.dart';
 
 // Screen 04 (EXL-01): browse, search and filter the catalog.
 class LibraryScreen extends ConsumerStatefulWidget {
@@ -255,6 +256,7 @@ class ExerciseRow extends StatelessWidget {
           ),
           child: Row(
             children: [
+              LeadingPose.exercise(exercise),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

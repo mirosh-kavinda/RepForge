@@ -11,6 +11,7 @@ import '../../../app/widgets/rf_tappable.dart';
 import '../../../core/metrics/units.dart';
 import '../../library/presentation/exercise_picker_screen.dart';
 import '../../library/presentation/muscle_groups.dart';
+import '../../library/presentation/pose_art.dart';
 import '../../onboarding/data/providers.dart';
 import '../domain/template_rules.dart' as rules;
 import 'exercise_targets_sheet.dart';
@@ -389,6 +390,7 @@ class _Row extends StatelessWidget {
                 ),
                 const SizedBox(width: RfSpace.s12),
               ],
+              if (!state.selecting) LeadingPose.byId(e.exerciseId),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -22,10 +22,15 @@ import '../data/providers.dart';
 import '../domain/exercise.dart';
 import 'add_to_workout_sheet.dart';
 import 'muscle_groups.dart';
+import 'pose_art.dart';
 
 // Screen 14 (EXL-02).
 class ExerciseDetailScreen extends ConsumerWidget {
-  const ExerciseDetailScreen({required this.id, super.key});
+  const ExerciseDetailScreen({
+    required this.id,
+    this.readOnly = false,
+    super.key,
+  });
 
   static const addKey = ValueKey('exercise.add');
   static const editKey = ValueKey('exercise.edit');
@@ -63,6 +68,10 @@ class ExerciseDetailScreen extends ConsumerWidget {
   }
 
   final String id;
+
+  // UI-02 AC6: over a workout in progress. Its actions open routes inside the
+  // tabs, which can't be pushed above the logger.
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -112,7 +121,7 @@ class ExerciseDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          if (e.custom) ...[
+          if (e.custom && !readOnly) ...[
             IconButton(
               key: editKey,
               tooltip: l10n.customEdit,
@@ -128,16 +137,18 @@ class ExerciseDetailScreen extends ConsumerWidget {
           ],
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(RfSpace.s16),
-          child: RfButton(
-            key: addKey,
-            label: l10n.exerciseAdd,
-            onPressed: () => showAddToWorkout(context, ref, e),
-          ),
-        ),
-      ),
+      bottomNavigationBar: readOnly
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(RfSpace.s16),
+                child: RfButton(
+                  key: addKey,
+                  label: l10n.exerciseAdd,
+                  onPressed: () => showAddToWorkout(context, ref, e),
+                ),
+              ),
+            ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(RfSpace.s16),
@@ -159,7 +170,13 @@ class ExerciseDetailScreen extends ConsumerWidget {
                 ),
               ),
             const SizedBox(height: RfSpace.s12),
-            if (e.images.isNotEmpty) _Pictures(exercise: e),
+            if (e.images.isNotEmpty)
+              _Pictures(exercise: e)
+            else
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ExercisePose(e, size: RfSize.poseXl),
+              ),
             if (e.primaryMuscles.isNotEmpty)
               fact(l10n.exerciseMain, muscles(e.primaryMuscles)),
             if (e.secondaryMuscles.isNotEmpty)

@@ -57,7 +57,7 @@ lib/
       <feature>/presentation/  screens, widgets, controllers
 assets/
   exercises/seed.json         built by tool/build_exercise_seed.dart
-  illustrations/*.svg
+  illustrations/*.svg         recoloured from RfColors by lib/app/widgets/rf_art.dart
 specs/            one folder per requirement ID
 test/             mirrors lib/ ; acceptance tests named <ID>_test.dart
 tool/             build scripts (exercise seed pipeline)

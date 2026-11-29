@@ -54,7 +54,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | ID | Slice | Phase | Screens | Status |
 |---|---|---|---|---|
 | UI-01 | Illustrations; Home and rest day to the canvas; shared control fixes | P3 | 01, 08, 09, 15 | Done |
-| UI-02 | Art on every screen; logger progress; grouped settings | P3 | 02–05, 10, 13, 14, 16, 18, 22, 23 | Spec |
+| UI-02 | Art on every screen; logger progress; grouped settings | P3 | 02–05, 10, 13, 14, 16, 18, 22, 23 | Done |
 
 ## Non-functional requirements
 

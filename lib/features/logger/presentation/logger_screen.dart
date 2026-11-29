@@ -10,11 +10,15 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_tappable.dart';
 import '../../../core/ids.dart';
 import '../../../core/metrics/units.dart';
 import '../../library/data/providers.dart';
+import '../../library/presentation/exercise_detail_screen.dart';
 import '../../library/presentation/exercise_picker_screen.dart';
+import '../../library/presentation/pose_art.dart';
 import '../../onboarding/data/providers.dart';
+import '../../workout/domain/workout_template.dart';
 import '../data/providers.dart';
 import '../domain/ghost.dart';
 import '../domain/logger_rules.dart';
@@ -25,6 +29,7 @@ import 'edit_set_sheet.dart';
 import 'rest_bar.dart';
 import 'set_kind_sheet.dart';
 import 'set_row.dart';
+import 'workout_progress.dart';
 
 enum _RowAction { swap }
 
@@ -187,23 +192,30 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
       ),
       bottomNavigationBar: RestBar(session: s),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(RfSpace.s16),
+        child: Column(
           children: [
-            for (final row in s.exercises)
-              _ExerciseCard(
-                key: ValueKey(row.id),
-                session: s,
-                row: row,
-                units: units,
-                guard: _guard,
-                onSwap: () => _swap(s, row),
+            WorkoutProgress(session: s),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(RfSpace.s16),
+                children: [
+                  for (final row in s.exercises)
+                    _ExerciseCard(
+                      key: ValueKey(row.id),
+                      session: s,
+                      row: row,
+                      units: units,
+                      guard: _guard,
+                      onSwap: () => _swap(s, row),
+                    ),
+                  RfButton(
+                    key: LoggerScreen.addExerciseKey,
+                    label: l10n.loggerAddExercise,
+                    variant: RfButtonVariant.secondary,
+                    onPressed: () => _addExercise(s),
+                  ),
+                ],
               ),
-            RfButton(
-              key: LoggerScreen.addExerciseKey,
-              label: l10n.loggerAddExercise,
-              variant: RfButtonVariant.secondary,
-              onPressed: () => _addExercise(s),
             ),
           ],
         ),
@@ -291,6 +303,21 @@ class _ExerciseCard extends ConsumerWidget {
       }
     }
 
+    // UI-02 AC6.
+    final range = row.kind == TargetKind.time
+        ? l10n.fmtSeconds(row.seconds)
+        : row.repMin == row.repMax
+        ? '${row.repMin}'
+        : '${row.repMin}–${row.repMax}';
+    final plan = '${row.plannedSets} × $range';
+    // Not the Library tab's route: Back must return to the workout.
+    void openDetail() => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ExerciseDetailScreen(id: row.exerciseId, readOnly: true),
+      ),
+    );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: RfSpace.s16),
       child: Column(
@@ -298,10 +325,36 @@ class _ExerciseCard extends ConsumerWidget {
         children: [
           Row(
             children: [
+              LeadingPose.byId(row.exerciseId),
               Expanded(
                 child: Semantics(
+                  container: true,
                   header: true,
-                  child: Text(row.name, style: t.heading),
+                  button: true,
+                  label: '${row.name}, $plan',
+                  hint: l10n.loggerOpenExercise,
+                  onTap: openDetail,
+                  excludeSemantics: true,
+                  child: RfTappable(
+                    radius: RfRadius.md,
+                    onTap: openDetail,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: RfSize.minTarget,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(row.name, style: t.heading),
+                          Text(
+                            plan,
+                            style: t.label.copyWith(color: c.textMuted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
               PopupMenuButton<_RowAction>(

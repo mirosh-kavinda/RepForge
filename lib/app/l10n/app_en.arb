@@ -4653,5 +4653,33 @@
         "type": "int"
       }
     }
+  },
+  "loggerSetsDone": "{done} of {total} sets",
+  "@loggerSetsDone": {
+    "description": "UI-02.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "loggerOpenExercise": "Opens exercise details",
+  "@loggerOpenExercise": {
+    "description": "UI-02."
+  },
+  "reportPerfect": "Perfect week",
+  "@reportPerfect": {
+    "description": "UI-02."
+  },
+  "settingsTraining": "Training",
+  "@settingsTraining": {
+    "description": "UI-02."
+  },
+  "settingsApp": "App",
+  "@settingsApp": {
+    "description": "UI-02."
   }
 }

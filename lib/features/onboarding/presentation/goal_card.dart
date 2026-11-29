@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_tappable.dart';
+import '../../library/presentation/pose_art.dart';
 
 // A goal option (design canvas 10): title, one-line meaning, radio mark.
 // Selected adds a thicker accent border and a filled check, not colour only.
@@ -11,6 +13,7 @@ class GoalCard extends StatelessWidget {
   const GoalCard({
     required this.title,
     required this.hint,
+    required this.art,
     required this.selected,
     required this.onTap,
     super.key,
@@ -18,6 +21,7 @@ class GoalCard extends StatelessWidget {
 
   final String title;
   final String hint;
+  final RfArtwork art;
   final bool selected;
   final VoidCallback onTap;
 
@@ -48,6 +52,7 @@ class GoalCard extends StatelessWidget {
           ),
           child: Row(
             children: [
+              LeadingPose(RfPose(art)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -34,3 +34,23 @@ class ExercisePoseById extends ConsumerWidget {
         null => SizedBox.square(dimension: size),
       };
 }
+
+// UI-02: a pose before a row's text, with its gap. Gone at large text, where
+// the words need the width.
+class LeadingPose extends StatelessWidget {
+  const LeadingPose(this.pose, {super.key});
+
+  final Widget pose;
+
+  static Widget exercise(Exercise e) => LeadingPose(ExercisePose(e));
+  static Widget byId(String id) => LeadingPose(ExercisePoseById(id));
+
+  @override
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) > 1.3
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsetsDirectional.only(end: RfSpace.s12),
+          child: pose,
+        );
+}
