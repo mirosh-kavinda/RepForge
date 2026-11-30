@@ -49,6 +49,8 @@ it got, so a closed app knows to offer to finish and the sync engine knows to st
 - **Guest (AC8).** A local guest id is stored before the anonymous account is deleted; one left beside
   a live session is cleared, so a crash between leaves a working guest.
 - **Files.** The export folder joins the wipe, and every file wipe is repeated at a signed-out start.
+- **Android backup (owner, 2026-12-01).** Google's cloud backup gets nothing, or reinstalling could bring
+  back deleted data. A direct move to a new phone still copies it (not on Android 8).
 - **Apple.** The authorization code from confirming is revoked before the sign-in is deleted.
 
 ## Packages

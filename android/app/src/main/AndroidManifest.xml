@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sign-in and backup; Flutter adds it only to debug and profile builds. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- LOG-03 rest timer: alert when rest is over, also after a reboot. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -8,7 +10,7 @@
     <!-- BOD-02 progress photo camera; not required, so phones without one can still install. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <!-- BOD-02 AC10: progress photos stay on the phone, so Auto Backup skips files/photos/. -->
+    <!-- DEL-01, BOD-02 AC10: nothing goes to Google's cloud backup; photos go nowhere. -->
     <application
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"

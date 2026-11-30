@@ -65,10 +65,6 @@ Waiting on a phone or a real Firebase project, not on code:
 - DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
 - NFR-01: measure cold start again (Home loads more since UI-01).
 
-Known bug, not started (SYN-02): pull, summary and last read with Firestore's default source, which
-reads as empty when the server is out of reach; a new phone could decide there is no backup. Found
-while building DEL-01, whose erase reads from the server only. Fix before release.
-
 ## Open questions (decide before the slice that needs it)
 
 | Question | Blocks |

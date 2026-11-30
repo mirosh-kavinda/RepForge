@@ -34,6 +34,10 @@ class FirestoreRemoteStore implements RemoteStore {
         _ => SyncErrorKind.server,
       });
 
+  // The default falls back to the (empty) cache when the server is out of
+  // reach, so a backup would look like no backup at all.
+  static const _server = GetOptions(source: Source.server);
+
   // Without the offline cache a commit can wait forever on a network that
   // only looks connected (captive portal).
   static const _timeout = Duration(seconds: 30);
@@ -97,7 +101,7 @@ class FirestoreRemoteStore implements RemoteStore {
         after.id,
       ]);
     }
-    final snap = await _guard(() => q.limit(limit).get());
+    final snap = await _guard(() => q.limit(limit).get(_server));
     return [for (final d in snap.docs) (id: d.id, data: _plain(d.data()))];
   }
 
@@ -109,7 +113,7 @@ class FirestoreRemoteStore implements RemoteStore {
           .orderBy(syncedAtField, descending: true)
           .orderBy(FieldPath.documentId, descending: true)
           .limit(1)
-          .get(),
+          .get(_server),
     );
     if (snap.docs.isEmpty) return null;
     final d = snap.docs.single;
@@ -145,7 +149,7 @@ class FirestoreRemoteStore implements RemoteStore {
           db,
           uid,
           c,
-        ).orderBy(syncedAtField, descending: true).limit(1).get(),
+        ).orderBy(syncedAtField, descending: true).limit(1).get(_server),
       );
       if (snap.docs.isEmpty) continue;
       final t = snap.docs.single.data()[syncedAtField];
@@ -172,13 +176,8 @@ class FirestoreRemoteStore implements RemoteStore {
       for (final c in collections) {
         while (true) {
           // Unordered: ordering by syncedAt would skip documents without it.
-          // From the server: the default reads as empty when it's unreachable.
           final page = await _guard(
-            () => _col(
-              db,
-              uid,
-              c,
-            ).limit(pageSize).get(const GetOptions(source: Source.server)),
+            () => _col(db, uid, c).limit(pageSize).get(_server),
           );
           if (page.docs.isEmpty) break;
           found = true;
