@@ -8,7 +8,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
-import '../../../app/widgets/rf_segmented.dart';
+import '../../../app/widgets/rf_chip.dart';
 import '../../../core/clock.dart';
 import '../../../core/ids.dart';
 import '../../../core/metrics/units.dart';
@@ -55,10 +55,13 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
   UnitSystem get _units =>
       ref.read(unitSystemProvider).value ?? UnitSystem.metric;
 
+  bool get _mass => _type == GoalType.strength || _type == GoalType.bodyWeight;
+
   double? _targetKg() {
     final v = double.tryParse(_target.text.trim().replaceAll(',', '.'));
     if (v == null) return null;
-    return _units == UnitSystem.metric ? v : lbToKg(v);
+    if (_type == GoalType.habit) return v.roundToDouble();
+    return !_mass || _units == UnitSystem.metric ? v : lbToKg(v);
   }
 
   // Edit: load once, with the target shown in the display unit (AC8, AC11).
@@ -68,8 +71,10 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
     _type = g.type;
     _lift = g.exerciseId;
     _deadline = g.deadline;
-    final v = _units == UnitSystem.metric ? g.target : kgToLb(g.target);
-    _target.text = v.toStringAsFixed(1);
+    final v = !_mass || _units == UnitSystem.metric
+        ? g.target
+        : kgToLb(g.target);
+    _target.text = v.toStringAsFixed(_type == GoalType.habit ? 0 : 1);
     if (widget.focus == GoalFormFocus.deadline) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _pickDeadline();
@@ -192,14 +197,27 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
         : ref.watch(goalLiftNameProvider(_lift!)).value;
     final history = switch (_type) {
       GoalType.strength when _lift == null => null,
-      _ => ref.watch(goalHistoryProvider(_type, _lift)).value,
+      _ =>
+        ref
+            .watch(
+              _editing == null
+                  ? goalHistoryProvider(
+                      _type,
+                      _type == GoalType.strength ? _lift : null,
+                    )
+                  : goalHistoryFor(_editing!),
+            )
+            .value,
     };
-    final current = history?.lastOrNull?.value;
+    // A habit not set yet has nothing to count from.
+    final current =
+        history?.lastOrNull?.value ??
+        (_type == GoalType.habit && history != null ? 0.0 : null);
     final target = _targetKg();
     // Edge: compare as shown (one decimal, display unit), so a target typed
     // as the shown current value is "already there".
     double shown(double kg) {
-      final v = units == UnitSystem.metric ? kg : kgToLb(kg);
+      final v = !_mass || units == UnitSystem.metric ? kg : kgToLb(kg);
       return (v * 10).round() / 10;
     }
 
@@ -228,9 +246,16 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
             today,
           )
         : null;
-    final unitWord = units == UnitSystem.metric
-        ? l10n.unitKilograms
-        : l10n.unitPounds;
+    final unitWord = switch (_type) {
+      GoalType.bodyFat => l10n.goalUnitPercent,
+      GoalType.habit => l10n.goalUnitWorkouts,
+      _ => units == UnitSystem.metric ? l10n.unitKilograms : l10n.unitPounds,
+    };
+    final unitShort = switch (_type) {
+      GoalType.bodyFat => '%',
+      GoalType.habit => l10n.goalUnitWorkouts,
+      _ => units == UnitSystem.metric ? l10n.unitKg : l10n.unitLb,
+    };
 
     Widget note(String text) => Padding(
       padding: const EdgeInsets.only(top: RfSpace.s8),
@@ -257,16 +282,33 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
           padding: const EdgeInsets.all(RfSpace.s16),
           children: [
             if (_editing == null)
-              RfSegmented<GoalType>(
+              Semantics(
+                container: true,
                 label: l10n.goalTypeLabel,
-                options: {
-                  GoalType.strength: l10n.goalStrength,
-                  GoalType.bodyWeight: l10n.goalBodyWeight,
-                },
-                selected: _type,
-                onChanged: (v) {
-                  if (v != null) setState(() => _type = v);
-                },
+                explicitChildNodes: true,
+                child: Wrap(
+                  spacing: RfSpace.s8,
+                  children: [
+                    for (final (type, label) in [
+                      (GoalType.strength, l10n.goalStrength),
+                      (GoalType.bodyWeight, l10n.goalBodyWeight),
+                      (GoalType.bodyFat, l10n.goalBodyFat),
+                      (GoalType.habit, l10n.goalHabit),
+                    ])
+                      RfChip.filter(
+                        label: label,
+                        selected: _type == type,
+                        onSelected: (_) {
+                          if (type == _type) return;
+                          setState(() {
+                            _type = type;
+                            // The number was in the other type's unit.
+                            _target.clear();
+                          });
+                        },
+                      ),
+                  ],
+                ),
               )
             else
               Text(
@@ -294,8 +336,11 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                 history != null &&
                 current == null)
               note(l10n.goalNoWeight),
+            if (_type == GoalType.bodyFat && history != null && current == null)
+              note(l10n.goalNoBodyFat),
+            if (_type == GoalType.habit) note(l10n.goalHabitHint),
             if (current != null) ...[
-              note(l10n.goalNow(goalValue(l10n, current, units))),
+              note(l10n.goalNow(goalValue(l10n, _type, current, units))),
               const SizedBox(height: RfSpace.s12),
               Semantics(
                 hint: l10n.fieldInUnit(l10n.goalTarget, unitWord),
@@ -303,17 +348,17 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                   key: GoalFormScreen.targetKey,
                   controller: _target,
                   autofocus: widget.focus == GoalFormFocus.target,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                  keyboardType: TextInputType.numberWithOptions(
+                    decimal: _type != GoalType.habit,
                   ),
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+                    FilteringTextInputFormatter.allow(
+                      RegExp(_type == GoalType.habit ? '[0-9]' : '[0-9.,]'),
+                    ),
                   ],
                   decoration: InputDecoration(
                     labelText: l10n.goalTarget,
-                    suffixText: units == UnitSystem.metric
-                        ? l10n.unitKg
-                        : l10n.unitLb,
+                    suffixText: unitShort,
                     errorText: targetProblemText(l10n, problem),
                   ),
                   onChanged: (_) => setState(() {}),

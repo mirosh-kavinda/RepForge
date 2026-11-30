@@ -293,6 +293,12 @@ class FakeSessionRepository implements SessionRepository {
   ];
 
   @override
+  Future<List<DateTime>> finishedSince(DateTime since) async => [
+    for (final w in finishedList)
+      if (!w.endedAt!.isBefore(since)) w.endedAt!,
+  ];
+
+  @override
   Future<void> setReview(String id, {String? note, int? effort}) async {
     if (noteFails case final e?) throw e;
     final t = note?.trim();

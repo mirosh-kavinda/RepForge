@@ -311,7 +311,7 @@ void main() {
       await typeNote(tester, 'Hi');
       await tester.tap(find.byKey(SummaryScreen.doneKey));
       await tester.pumpAndSettle();
-      expect(find.text("Couldn't save the note"), findsOneWidget);
+      expect(find.text("Couldn't save. Try again."), findsOneWidget);
       expect(find.byType(SummaryScreen), findsOneWidget);
     });
 

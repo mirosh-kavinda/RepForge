@@ -30,13 +30,15 @@ GoalRepository goalRepository(Ref ref) =>
 Stream<List<Goal>> goals(Ref ref) =>
     ref.watch(goalRepositoryProvider).watchAll();
 
-// AC3, AC4: a lift's per-workout best e1RM, or body weight; oldest first.
+// AC3, AC4: a lift's per-workout best e1RM, body weight, or a GOL-03 type;
+// oldest first. [since] only for habits; without it they have no history.
 @riverpod
 Future<List<Measurement>> goalHistory(
   Ref ref,
   GoalType type,
-  String? exerciseId,
-) async {
+  String? exerciseId, {
+  DateTime? since,
+}) async {
   switch (type) {
     case GoalType.strength:
       // A finished workout changes it.
@@ -47,14 +49,31 @@ Future<List<Measurement>> goalHistory(
       return strengthHistory(log);
     case GoalType.bodyWeight:
       return weightHistory(await ref.watch(bodySnapshotsProvider.future));
+    case GoalType.bodyFat:
+      return bodyFatHistory(await ref.watch(bodySnapshotsProvider.future));
+    case GoalType.habit:
+      if (since == null) return const [];
+      final today = ref.watch(todayProvider);
+      // Also workouts a restore or another phone brings.
+      ref.watch(finishedVersionProvider);
+      final done = await ref
+          .read(sessionRepositoryProvider)
+          .finishedSince(since);
+      return habitHistory(since, done, today);
   }
 }
+
+GoalHistoryProvider goalHistoryFor(Goal g) => goalHistoryProvider(
+  g.type,
+  g.exerciseId,
+  since: g.type == GoalType.habit ? g.createdAt : null,
+);
 
 // AC4, AC5.
 @riverpod
 Future<GoalStatus> goalStatusOf(Ref ref, Goal goal) async => goalStatus(
   goal,
-  await ref.watch(goalHistoryProvider(goal.type, goal.exerciseId).future),
+  await ref.watch(goalHistoryFor(goal).future),
   ref.watch(todayProvider),
 );
 
@@ -65,9 +84,7 @@ Future<void> goalSettler(Ref ref) async {
   final all = await ref.watch(goalsProvider.future);
   final repo = ref.read(goalRepositoryProvider);
   for (final g in all.where((g) => g.isActive)) {
-    final history = await ref.watch(
-      goalHistoryProvider(g.type, g.exerciseId).future,
-    );
+    final history = await ref.watch(goalHistoryFor(g).future);
     if (reachedOn(g, history) case final date?) {
       try {
         await repo.achieve(g.id, date);
@@ -150,9 +167,7 @@ Future<void> goalCheckInRecorder(Ref ref) async {
   final histories = <String, List<Measurement>>{};
   for (final g in waiting) {
     try {
-      histories[g.id] = await ref.watch(
-        goalHistoryProvider(g.type, g.exerciseId).future,
-      );
+      histories[g.id] = await ref.watch(goalHistoryFor(g).future);
     } on Object {
       // That goal waits for the next run.
     }

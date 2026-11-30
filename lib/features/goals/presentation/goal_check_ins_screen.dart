@@ -80,9 +80,9 @@ class GoalCheckInsScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: RfSpace.s4),
                         Text(
-                          ci.value == null
+                          ci.value == null || goal == null
                               ? l10n.goalCheckInNoData
-                              : goalValue(l10n, ci.value!, units),
+                              : goalValue(l10n, goal.type, ci.value!, units),
                           style: t.body.copyWith(color: c.textPrimary),
                         ),
                         Text(

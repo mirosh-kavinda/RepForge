@@ -3,6 +3,7 @@ import '../../../core/metrics/strength.dart' as metrics;
 import '../../body/domain/body_snapshot.dart';
 import '../../logger/domain/session_repository.dart';
 import '../../logger/domain/set_kinds.dart';
+import '../../progress/domain/progress_rules.dart' show bodyTrends;
 import 'goal.dart';
 
 // Edge: one point per finished workout, its best estimated 1RM; sets that
@@ -21,7 +22,37 @@ List<Measurement> weightHistory(List<BodySnapshot> snapshots) => [
     if (x.weightKg case final w?) Measurement(x.date, w),
 ];
 
-enum TargetProblem { invalid, already, mustBeAbove, mustBeBelow }
+// GOL-03 AC2: as Progress charts it.
+List<Measurement> bodyFatHistory(List<BodySnapshot> snapshots) => [
+  for (final p in bodyTrends(snapshots, null).bodyFat)
+    Measurement(p.date, p.value),
+];
+
+DateTime _localDay(DateTime t) {
+  final l = t.toLocal();
+  return DateTime.utc(l.year, l.month, l.day);
+}
+
+// GOL-03 AC4: the running count, one point a day, from 0 when the goal was
+// set. Ends today, so a break shows as a flat line and the projection moves.
+List<Measurement> habitHistory(
+  DateTime since,
+  List<DateTime> finishedAt,
+  DateTime today,
+) {
+  final first = _localDay(since);
+  final counts = <DateTime, int>{first: 0};
+  var n = 0;
+  for (final t in [...finishedAt]..sort()) {
+    if (t.isBefore(since)) continue;
+    counts[_localDay(t)] = ++n;
+  }
+  if (!today.isBefore(first)) counts.putIfAbsent(today, () => n);
+  final days = counts.keys.toList()..sort();
+  return [for (final d in days) Measurement(d, counts[d]!.toDouble())];
+}
+
+enum TargetProblem { invalid, tooHigh, already, mustBeAbove, mustBeBelow }
 
 // AC2, edges. [rising] is an edited goal's direction (AC8): its target must
 // stay on that side of the current value, so an edit neither flips the goal
@@ -33,8 +64,11 @@ TargetProblem? validateTarget(
   bool? rising,
 }) {
   if (!target.isFinite || target <= 0) return TargetProblem.invalid;
+  if (type == GoalType.bodyFat && target >= 100) return TargetProblem.tooHigh;
   if (target == current) return TargetProblem.already;
-  final up = rising ?? (type == GoalType.strength ? true : null);
+  final up =
+      rising ??
+      (type == GoalType.strength || type == GoalType.habit ? true : null);
   if (up == true && target < current) return TargetProblem.mustBeAbove;
   if (up == false && target > current) return TargetProblem.mustBeBelow;
   return null;

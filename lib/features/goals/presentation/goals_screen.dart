@@ -212,7 +212,7 @@ class GoalTile extends ConsumerWidget {
             l10n.goalDeadlineOn(goalDate(locale, d)),
             if (status?.pace case final p?) paceText(l10n, p),
           ].join(' · '),
-        if (change != null) changeText(l10n, change, units),
+        if (change != null) changeText(l10n, goal.type, change, units),
         if (goal.pinned) l10n.goalPinned,
       ],
     ];
@@ -247,7 +247,9 @@ class GoalTile extends ConsumerWidget {
                         children: [
                           Text(switch (goal.type) {
                             GoalType.strength => l10n.goalTypeStrength,
-                            GoalType.bodyWeight => l10n.goalTypeBody,
+                            GoalType.bodyWeight ||
+                            GoalType.bodyFat => l10n.goalTypeBody,
+                            GoalType.habit => l10n.goalTypeHabit,
                           }, style: t.overline.copyWith(color: c.textMuted)),
                           if (chip case (final text, final role))
                             // The deadline line already reads it out.

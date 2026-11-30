@@ -51,9 +51,9 @@ Owner decided on 2026-11-30. Build in this order.
 | # | Slice | Decision |
 |---|---|---|
 | 1 | Account deletion, DEL-01 (NFR-05; before release) | Built 2026-11-30, phone check open. At once, app only, type DELETE and sign in again |
-| 2 | Logger: one exercise at a time with Next (02) | Yes, full list one tap away for supersets |
-| 3 | Session effort on the summary (16) | 1–5, optional |
-| 4 | Body-fat and habit goals (07, 19) | Both: body fat from the Body Snapshot estimate; habit counts completed workouts |
+| 2 | UI-04, logger: one exercise at a time with Next (02) | Built, hand check open. Yes, full list one tap away for supersets |
+| 3 | LOG-06, session effort on the summary (16) | Built, hand check open; deploy firestore.rules before release. 1–5, optional |
+| 4 | GOL-03, body-fat and habit goals (07, 19) | Built, hand check open. Both: body fat from the Body Snapshot estimate; habit counts completed workouts |
 
 Dropped this round: library filters by level and compound / isolation (04).
 

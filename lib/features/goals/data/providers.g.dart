@@ -103,7 +103,7 @@ final class GoalHistoryProvider
         $FutureProvider<List<Measurement>> {
   GoalHistoryProvider._({
     required GoalHistoryFamily super.from,
-    required (GoalType, String?) super.argument,
+    required (GoalType, String?, {DateTime? since}) super.argument,
   }) : super(
          retry: null,
          name: r'goalHistoryProvider',
@@ -130,8 +130,8 @@ final class GoalHistoryProvider
 
   @override
   FutureOr<List<Measurement>> create(Ref ref) {
-    final argument = this.argument as (GoalType, String?);
-    return goalHistory(ref, argument.$1, argument.$2);
+    final argument = this.argument as (GoalType, String?, {DateTime? since});
+    return goalHistory(ref, argument.$1, argument.$2, since: argument.since);
   }
 
   @override
@@ -145,13 +145,13 @@ final class GoalHistoryProvider
   }
 }
 
-String _$goalHistoryHash() => r'3ea346678a50e60a9b3500c9b1819df8205b88b7';
+String _$goalHistoryHash() => r'f5e476fab71f13976d001263fda2057e7d4c0cce';
 
 final class GoalHistoryFamily extends $Family
     with
         $FunctionalFamilyOverride<
           FutureOr<List<Measurement>>,
-          (GoalType, String?)
+          (GoalType, String?, {DateTime? since})
         > {
   GoalHistoryFamily._()
     : super(
@@ -162,8 +162,14 @@ final class GoalHistoryFamily extends $Family
         isAutoDispose: true,
       );
 
-  GoalHistoryProvider call(GoalType type, String? exerciseId) =>
-      GoalHistoryProvider._(argument: (type, exerciseId), from: this);
+  GoalHistoryProvider call(
+    GoalType type,
+    String? exerciseId, {
+    DateTime? since,
+  }) => GoalHistoryProvider._(
+    argument: (type, exerciseId, since: since),
+    from: this,
+  );
 
   @override
   String toString() => r'goalHistoryProvider';
@@ -223,7 +229,7 @@ final class GoalStatusOfProvider
   }
 }
 
-String _$goalStatusOfHash() => r'dc489335e8cb171af893d8716f7ea05f13feb0cf';
+String _$goalStatusOfHash() => r'aa7c33fe7a425021fd8f325312dfdd3785976821';
 
 final class GoalStatusOfFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<GoalStatus>, Goal> {
@@ -274,7 +280,7 @@ final class GoalSettlerProvider
   }
 }
 
-String _$goalSettlerHash() => r'37c2ef769e7b81bd486947a829443ee7af612625';
+String _$goalSettlerHash() => r'0ca5919dfb73de6237c19ac31ddbe0fe67bb99d5';
 
 @ProviderFor(homeGoalOf)
 final homeGoalOfProvider = HomeGoalOfProvider._();
@@ -713,7 +719,7 @@ final class GoalCheckInRecorderProvider
 }
 
 String _$goalCheckInRecorderHash() =>
-    r'0c340c9dba912b67252208adb51f4a0b325248b1';
+    r'fb52c9f96bfab52c1f2b5f353494460fb1bf64ba';
 
 @ProviderFor(goalsNewlyDrifting)
 final goalsNewlyDriftingProvider = GoalsNewlyDriftingProvider._();

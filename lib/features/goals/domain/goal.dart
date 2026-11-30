@@ -2,9 +2,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'goal.freezed.dart';
 
-enum GoalType { strength, bodyWeight }
+// GOL-03: bodyFat in %, habit in workouts finished since it was set.
+enum GoalType { strength, bodyWeight, bodyFat, habit }
 
-// What the user set (GOL-01). Values in kg: a lift's estimated 1RM, or body
+// What the user set (GOL-01). Values in kg (GOL-03 types: their own unit): a lift's estimated 1RM, or body
 // weight. Current value, progress and projection are worked out on read.
 @freezed
 abstract class Goal with _$Goal {

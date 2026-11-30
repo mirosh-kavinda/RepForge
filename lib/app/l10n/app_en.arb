@@ -4864,5 +4864,41 @@
     "description": "LOG-06."
   },
   "summaryEffortChoice": "{n} {word}",
-  "@summaryEffortChoice": {"description": "LOG-06.", "placeholders": {"n": {"type": "int"}, "word": {"type": "String"}}}
+  "@summaryEffortChoice": {"description": "LOG-06.", "placeholders": {"n": {"type": "int"}, "word": {"type": "String"}}},
+  "goalBodyFat": "Body fat",
+  "@goalBodyFat": {
+    "description": "GOL-03."
+  },
+  "goalHabit": "Workouts done",
+  "@goalHabit": {
+    "description": "GOL-03."
+  },
+  "goalTypeHabit": "Habit",
+  "@goalTypeHabit": {
+    "description": "GOL-03."
+  },
+  "goalNoBodyFat": "Save a body snapshot with your waist, neck and (for women) hips, or a scale body fat reading, first",
+  "@goalNoBodyFat": {
+    "description": "GOL-03."
+  },
+  "goalHabitHint": "Counts every workout you finish from now on.",
+  "@goalHabitHint": {
+    "description": "GOL-03."
+  },
+  "goalUnitPercent": "percent",
+  "@goalUnitPercent": {
+    "description": "GOL-03."
+  },
+  "goalUnitWorkouts": "workouts",
+  "@goalUnitWorkouts": {
+    "description": "GOL-03."
+  },
+  "goalTargetTooHigh": "Enter less than 100 %",
+  "@goalTargetTooHigh": {
+    "description": "GOL-03."
+  },
+  "goalPercentValue": "{n} %",
+  "@goalPercentValue": {"description": "GOL-03.", "placeholders": {"n": {"type": "String"}}},
+  "goalWorkouts": "{n, plural, =1{1 workout} other{{n} workouts}}",
+  "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}}
 }

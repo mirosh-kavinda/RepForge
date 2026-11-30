@@ -190,6 +190,10 @@ String _body(ExportData d, bool imp) => toCsv(
   ],
 );
 
+// GOL-03 AC6: body-fat and habit goals aren't in kg.
+bool _isMass(Map<String, Object?>? goal) =>
+    goal?['type'] != 'bodyFat' && goal?['type'] != 'habit';
+
 String _goals(ExportData d, bool imp) => toCsv(
   _cols([
     'id',
@@ -202,6 +206,8 @@ String _goals(ExportData d, bool imp) => toCsv(
     'pinned',
     'created_at',
     'achieved_at',
+    'start_value',
+    'target_value',
   ], imp),
   [
     for (final g in d.goals)
@@ -210,39 +216,51 @@ String _goals(ExportData d, bool imp) => toCsv(
         g['type'],
         g['exerciseId'],
         d.exerciseNames[g['exerciseId']],
-        ..._kg(_num(g, 'startValue'), imp),
-        ..._kg(_num(g, 'targetValue'), imp),
+        ..._kg(_isMass(g) ? _num(g, 'startValue') : null, imp),
+        ..._kg(_isMass(g) ? _num(g, 'targetValue') : null, imp),
         _day(g, 'deadline'),
         g['pinned'] == true,
         _at(g, 'createdAt'),
         _at(g, 'achievedAt'),
+        if (_isMass(g)) ...[
+          null,
+          null,
+        ] else ...[
+          _num(g, 'startValue'),
+          _num(g, 'targetValue'),
+        ],
       ],
   ],
 );
 
-String _checkIns(ExportData d, bool imp) => toCsv(
-  _cols([
-    'id',
-    'goal_id',
-    'week',
-    'value_kg',
-    'projected_on',
-    'reason',
-    'pace',
-  ], imp),
-  [
-    for (final c in d.goalCheckIns)
-      [
-        c['id'],
-        c['goalId'],
-        _day(c, 'week'),
-        ..._kg(_num(c, 'value'), imp),
-        _day(c, 'projectedOn'),
-        c['reason'],
-        c['pace'],
-      ],
-  ],
-);
+String _checkIns(ExportData d, bool imp) {
+  final goals = {for (final g in d.goals) g['id']: g};
+  return toCsv(
+    _cols([
+      'id',
+      'goal_id',
+      'week',
+      'value_kg',
+      'projected_on',
+      'reason',
+      'pace',
+      'value',
+    ], imp),
+    [
+      for (final c in d.goalCheckIns)
+        [
+          c['id'],
+          c['goalId'],
+          _day(c, 'week'),
+          ..._kg(_isMass(goals[c['goalId']]) ? _num(c, 'value') : null, imp),
+          _day(c, 'projectedOn'),
+          c['reason'],
+          c['pace'],
+          if (_isMass(goals[c['goalId']])) null else _num(c, 'value'),
+        ],
+    ],
+  );
+}
 
 String _templates(ExportData d, bool imp) => toCsv(
   _cols([
