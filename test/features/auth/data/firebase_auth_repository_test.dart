@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:repforge/data/local/app_database.dart';
 import 'package:repforge/data/local/local_data_wiper.dart';
+import 'package:repforge/data/sync/deletion_marker.dart';
 import 'package:repforge/features/auth/data/auth_local_store.dart';
 import 'package:repforge/features/auth/data/firebase_auth_repository.dart';
 import 'package:repforge/features/auth/data/provider_credentials.dart';
 import 'package:repforge/features/auth/domain/auth_failure.dart';
+import 'package:repforge/features/auth/domain/auth_repository.dart';
 import 'package:repforge/features/auth/domain/auth_user.dart';
 
 class MockAuth extends Mock implements FirebaseAuth {}
@@ -47,6 +51,35 @@ class FakeUser extends Fake implements User {
 
   Future<UserCredential> Function(AuthCredential)? onLink;
   Future<void> Function()? onReload;
+  Object? reauthError;
+  Object? deleteError;
+  Object? tokenError;
+  AuthCredential? reauthed;
+  Future<void> Function()? onDelete;
+  var deleted = false;
+
+  @override
+  Future<UserCredential> reauthenticateWithCredential(
+    AuthCredential credential,
+  ) async {
+    if (reauthError case final e?) throw e;
+    reauthed = credential;
+    return FakeCredential();
+  }
+
+  @override
+  Future<void> delete() async {
+    if (deleteError case final e?) throw e;
+    await onDelete?.call();
+    deleted = true;
+  }
+
+  @override
+  Future<String?> getIdToken([bool forceRefresh = false]) async {
+    if (tokenError case final e?) throw e;
+    return 't';
+  }
+
   var linkCalls = 0;
   var verificationsSent = 0;
 
@@ -565,5 +598,254 @@ void main() {
       expect(repo.currentUser, AuthUser.localGuest(id: 'local-1'));
       await repo.dispose();
     });
+  });
+
+  group('IMG-01 sign-out', () {
+    late int wipes;
+    FirebaseAuthRepository make() => FirebaseAuthRepository(
+      auth: Future.value(auth),
+      providers: providers,
+      store: store,
+      wiper: LocalDataWiper(db, fileWipes: [() async => wipes++]),
+      isOnline: () async => online,
+    );
+    setUp(() => wipes = 0);
+
+    test('AC4 a refresh in flight never brings the user back', () async {
+      final reload = Completer<void>();
+      final user = signedIn = FakeUser('u1');
+      user.onReload = () => reload.future;
+      // Firebase stays signed in until the wipe has finished.
+      final out = Completer<void>();
+      when(() => auth.signOut()).thenAnswer((_) async {
+        await out.future;
+        signedIn = null;
+      });
+      final r = make();
+      final seen = <AuthUser?>[];
+      final sub = r.userChanges().listen(seen.add);
+      await pumpEventQueue();
+      final refreshing = r.refresh();
+      final leaving = r.signOut();
+      reload.complete();
+      await refreshing;
+      out.complete();
+      await leaving;
+      await pumpEventQueue();
+      expect(seen.whereType<AuthUser>(), isEmpty);
+      expect(r.currentUser, isNull);
+      await sub.cancel();
+    });
+
+    test('AC4 files are wiped, and again once Firebase is out', () async {
+      signedIn = FakeUser('u1');
+      var before = -1;
+      when(() => auth.signOut()).thenAnswer((_) async {
+        before = wipes;
+        signedIn = null;
+      });
+      await make().signOut();
+      expect((before, wipes), (1, 2));
+    });
+
+    test('AC4 edge wiped again also when Firebase sign-out fails', () async {
+      signedIn = FakeUser('u1');
+      when(() => auth.signOut()).thenThrow(Exception('offline'));
+      await make().signOut();
+      expect(wipes, 2);
+    });
+  });
+
+  group('DEL-01 account deletion', () {
+    test('AC5 Google confirms with its own sheet', () async {
+      final u = signedIn = FakeUser('u1', providers: ['google.com']);
+      expect(await repo.reauthenticate(), isNull);
+      expect(providers.calls, 1);
+      expect(u.reauthed, same(providers.next));
+    });
+
+    test('AC5 email confirms with the password, no sheet', () async {
+      final u = signedIn = FakeUser(
+        'u1',
+        email: 'a@b.co',
+        providers: ['password'],
+      );
+      expect(await repo.reauthenticate(password: 'secret-1'), isNull);
+      expect(providers.calls, 0);
+      expect((u.reauthed! as EmailAuthCredential).password, 'secret-1');
+    });
+
+    test('AC5 cancelling, a wrong password and another account', () async {
+      final u = signedIn = FakeUser('u1', providers: ['google.com']);
+      providers.next = null;
+      expect(await repo.reauthenticate(), const AuthFailure.cancelled());
+      providers.next = GoogleAuthProvider.credential(idToken: 'g');
+      u.reauthError = FirebaseAuthException(code: 'user-mismatch');
+      expect(
+        await repo.reauthenticate(),
+        const AuthFailure.unknown('user-mismatch'),
+      );
+      // A provider's refusal is never called a wrong password.
+      u.reauthError = FirebaseAuthException(code: 'invalid-credential');
+      expect(await repo.reauthenticate(), isA<AuthUnknown>());
+      signedIn = FakeUser('u2', email: 'a@b.co', providers: ['password'])
+        ..reauthError = FirebaseAuthException(code: 'invalid-credential');
+      expect(
+        await repo.reauthenticate(password: 'nope'),
+        const AuthFailure.wrongPassword(),
+      );
+    });
+
+    test('AC4 offline nothing is asked or deleted', () async {
+      final u = signedIn = FakeUser('u1', providers: ['google.com']);
+      online = false;
+      expect(await repo.reauthenticate(), const AuthFailure.offline());
+      expect(await repo.deleteSignIn('u1'), const AuthFailure.offline());
+      expect(providers.calls, 0);
+      expect(u.deleted, isFalse);
+    });
+
+    test('AC6 AC7 only the sign-in goes; the phone is left as it is', () async {
+      final u = signedIn = FakeUser('u1', providers: ['google.com']);
+      await addLocalData();
+      expect(await repo.deleteSignIn('u1'), isNull);
+      expect(u.deleted, isTrue);
+      expect(await outboxRows(), 1);
+    });
+
+    test('AC6 Apple also has its token revoked', () async {
+      signedIn = FakeUser('u1', providers: ['apple.com']);
+      providers.next = OAuthProvider(
+        'apple.com',
+      ).credential(idToken: 'i', accessToken: 'code-1');
+      when(
+        () => auth.revokeTokenWithAuthorizationCode(any()),
+      ).thenAnswer((_) async {});
+      await repo.reauthenticate();
+      await repo.deleteSignIn('u1');
+      verify(() => auth.revokeTokenWithAuthorizationCode('code-1')).called(1);
+    });
+
+    test('AC7 refused, already gone, no session, another account', () async {
+      final u = signedIn = FakeUser('u1')
+        ..deleteError = FirebaseAuthException(code: 'requires-recent-login');
+      expect(await repo.deleteSignIn('u1'), isA<AuthUnknown>());
+      u.deleteError = FirebaseAuthException(code: 'user-not-found');
+      expect(await repo.deleteSignIn('u1'), isNull);
+      final other = signedIn = FakeUser('other');
+      expect(await repo.deleteSignIn('u1'), isA<AuthUnknown>());
+      expect(other.deleted, isFalse);
+      signedIn = null;
+      expect(await repo.deleteSignIn('u1'), isA<AuthUnknown>());
+    });
+
+    test('AC8 a guest is erased offline', () async {
+      final u = signedInGuest();
+      online = false;
+      await addLocalData();
+      await repo.eraseGuest();
+      expect(u.deleted, isFalse);
+      expect(await outboxRows(), 0);
+    });
+
+    test(
+      'AC8 online the anonymous account goes too; a refusal is fine',
+      () async {
+        String? idAtDelete;
+        final u = signedInGuest();
+        u.onDelete = () async => idAtDelete = await store.localGuestId();
+        await repo.eraseGuest();
+        expect(u.deleted, isTrue);
+        expect(idAtDelete, isNotNull, reason: 'a crash leaves a local guest');
+        expect(await store.localGuestId(), isNull);
+        signedInGuest().deleteError = FirebaseAuthException(code: 'x');
+        await addLocalData();
+        await repo.eraseGuest();
+        expect(await outboxRows(), 0);
+      },
+    );
+
+    test('AC8 edge an erase cut short still lets the guest sign in', () async {
+      signedInGuest().onLink = (_) async {
+        signedIn = FakeUser('anon', providers: ['google.com']);
+        return FakeCredential();
+      };
+      await store.setLocalGuestId('left-behind');
+      expect(await repo.signInWithGoogle(), isNull);
+      expect(await store.localGuestId(), isNull);
+    });
+
+    test(
+      'edge discarding guest data reports signed out before the wipe',
+      () async {
+        signedInGuest().onLink = (_) async =>
+            throw FirebaseAuthException(code: 'credential-already-in-use');
+        final failure = await repo.signInWithGoogle();
+        stubSignInWithCredential('u9', p: ['google.com']);
+        final seen = <String?>[];
+        final sub = repo.userChanges().skip(1).listen((u) => seen.add(u?.uid));
+        await pumpEventQueue();
+        await repo.completeExistingAccount(
+          (failure! as AuthAccountExists).pending,
+          keepGuestData: false,
+        );
+        await pumpEventQueue();
+        expect(seen, [null, 'u9']);
+        await sub.cancel();
+      },
+    );
+
+    test('edge what the server says about the account', () async {
+      Future<AccountState> on(String code) {
+        signedIn!.tokenError = FirebaseAuthException(code: code);
+        return repo.accountState();
+      }
+
+      signedIn = FakeUser('u1');
+      expect(await repo.accountState(), AccountState.exists);
+      expect(await on('user-not-found'), AccountState.gone);
+      for (final c in [
+        'user-disabled',
+        'user-token-expired',
+        'invalid-user-token',
+      ]) {
+        expect(await on(c), AccountState.expired, reason: c);
+      }
+      expect(await on('network-request-failed'), AccountState.unknown);
+      signedIn = null;
+      expect(await repo.accountState(), AccountState.signedOut);
+      online = false;
+      expect(await repo.accountState(), AccountState.unknown);
+    });
+  });
+
+  for (final (who, kept) in [('u9', true), ('someone', false)]) {
+    test(
+      'DEL-01 edge discarding guest data: deletion of $who kept: $kept',
+      () async {
+        signedInGuest().onLink = (_) async =>
+            throw FirebaseAuthException(code: 'credential-already-in-use');
+        final failure = await repo.signInWithGoogle();
+        stubSignInWithCredential('u9', p: ['google.com']);
+        await DeletionMarker(db).write(DeletionStage.erased, who);
+        await addLocalData();
+        await repo.completeExistingAccount(
+          (failure! as AuthAccountExists).pending,
+          keepGuestData: false,
+        );
+        expect(await outboxRows(), 0);
+        expect(
+          await DeletionMarker(db).read(),
+          kept ? (stage: DeletionStage.erased, uid: who) : isNull,
+        );
+      },
+    );
+  }
+
+  test('DEL-01 AC6 signing out never keeps it', () async {
+    signedIn = FakeUser('u1');
+    await DeletionMarker(db).write(DeletionStage.erased, 'u1');
+    await repo.signOut();
+    expect(await DeletionMarker(db).read(), isNull);
   });
 }

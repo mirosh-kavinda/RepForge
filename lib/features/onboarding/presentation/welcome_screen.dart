@@ -6,9 +6,10 @@ import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 
-// Screen 08. Hero art comes with the illustration set.
+// Screen 08.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -53,8 +54,20 @@ class WelcomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.appTitle, style: t.heading),
-                    const SizedBox(height: RfSpace.s24),
+                    Row(
+                      children: [
+                        const RfArt(
+                          RfArtwork.logo,
+                          width: RfSize.logo,
+                          height: RfSize.logo,
+                        ),
+                        const SizedBox(width: RfSpace.s12),
+                        Flexible(child: Text(l10n.appTitle, style: t.heading)),
+                      ],
+                    ),
+                    const SizedBox(height: RfSpace.s16),
+                    const RfArt(RfArtwork.heroWelcome),
+                    const SizedBox(height: RfSpace.s16),
                     Semantics(
                       header: true,
                       child: Text(l10n.welcomeHeadline, style: t.title),

@@ -40,5 +40,20 @@ flutter run --flavor dev --dart-define-from-file=config/dev.json
 ```
 
 Without a config file the app still runs, local-only: guests work, sign-in reports offline.
+
+Release build (Google Play): put the upload key details in `android/key.properties` (gitignored;
+`storeFile` is relative to `android/`), then build. Keep the key and its passwords backed up.
+
+```
+storeFile=../../repforge-upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+```
+flutter build appbundle --release --flavor prod --dart-define-from-file=config/prod.json
+```
+
 Firestore rules test: `firebase emulators:exec --only firestore --project demo-repforge "npm --prefix test/firestore_rules test"`
 (after `npm ci --prefix test/firestore_rules`).

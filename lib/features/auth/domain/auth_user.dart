@@ -31,6 +31,13 @@ abstract class AuthUser with _$AuthUser {
       !emailVerified &&
       !providers.any((p) => p != SignInProvider.password);
 
+  // Google first: it works on both platforms, Apple only on iOS.
+  SignInProvider? get confirmWith => [
+    SignInProvider.google,
+    SignInProvider.password,
+    SignInProvider.apple,
+  ].where(providers.contains).firstOrNull;
+
   bool get canBackUp => kind == AuthKind.account && !needsEmailVerification;
 
   // Up to two initials from the name, else the email; '' if neither (AC13).

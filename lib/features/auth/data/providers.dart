@@ -6,8 +6,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../app/firebase_bootstrap.dart';
 import '../../../app/flavor.dart';
+import '../../../data/images/image_caches.dart';
 import '../../../data/local/database_provider.dart';
 import '../../../data/local/local_data_wiper.dart';
+import '../../../data/local/photo_folder.dart';
 import '../domain/account_preferences.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
@@ -48,8 +50,22 @@ Stream<bool> authChoiceMade(Ref ref) =>
 Future<bool> _isOnline() async => !(await Connectivity().checkConnectivity())
     .contains(ConnectivityResult.none);
 
+// IMG-01 AC4, DEL-01 AC6: a wipe that failed or was cut short after the rows
+// went is finished next time.
+Future<void> finishFileWipe(AuthLocalStore store, LocalDataWiper wiper) async {
+  try {
+    if (!await store.choiceMade()) await wiper.wipeFiles();
+  } on Object {
+    // Tried again on the next start.
+  }
+}
+
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) {
+  final wiper = LocalDataWiper(
+    ref.watch(appDatabaseProvider),
+    fileWipes: const [deletePhotoFolder, deleteExports, clearAccountImages],
+  );
   final repo = FirebaseAuthRepository(
     auth: ref
         .watch(firebaseReadyProvider.future)
@@ -58,10 +74,11 @@ AuthRepository authRepository(Ref ref) {
       serverClientId: googleServerClientId,
     ),
     store: ref.watch(authLocalStoreProvider),
-    wiper: LocalDataWiper(ref.watch(appDatabaseProvider)),
+    wiper: wiper,
     isOnline: _isOnline,
   );
   unawaited(repo.start());
+  unawaited(finishFileWipe(ref.read(authLocalStoreProvider), wiper));
   final online = Connectivity().onConnectivityChanged.listen(
     (_) => repo.upgradeLocalGuest(),
   );

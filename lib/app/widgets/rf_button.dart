@@ -7,7 +7,7 @@ import '../theme/rf_tokens.dart';
 import '../theme/rf_typography.dart';
 import 'rf_tappable.dart';
 
-enum RfButtonVariant { primary, secondary, ghost }
+enum RfButtonVariant { primary, secondary, ghost, danger }
 
 enum RfButtonSize { lg, md }
 
@@ -48,13 +48,19 @@ class _RfButtonState extends State<RfButton> {
     final t = RfTextStyles.of(context);
     final l10n = AppLocalizations.of(context);
 
-    // Pressed darkens the colour that carries the variant: fill for primary,
-    // ink (text + outline) for secondary and ghost.
-    final primary = widget.variant == RfButtonVariant.primary;
-    final base = primary ? c.actionFill : c.actionInk;
+    // Pressed darkens the colour that carries the variant: fill for the solid
+    // ones, ink (text + outline) for secondary and ghost.
+    final solid =
+        widget.variant == RfButtonVariant.primary ||
+        widget.variant == RfButtonVariant.danger;
+    final base = switch (widget.variant) {
+      RfButtonVariant.primary => c.actionFill,
+      RfButtonVariant.danger => c.missedFill,
+      _ => c.actionInk,
+    };
     final shade = _pressed ? rfPressed(base) : base;
-    final fill = primary ? shade : null;
-    final foreground = primary ? c.onSolid : shade;
+    final fill = solid ? shade : null;
+    final foreground = solid ? c.onSolid : shade;
     final outline = widget.variant == RfButtonVariant.secondary
         ? Border.all(color: shade, width: 1.5)
         : null;
@@ -118,9 +124,9 @@ class _RfButtonState extends State<RfButton> {
             minHeight: RfSize.minTarget,
             minWidth: RfSize.minTarget,
           ),
-          child: Center(
-            heightFactor: 1,
-            widthFactor: 1,
+          // Passes a given width down, so a stretched button fills it.
+          child: ConstraintsTransformBox(
+            constraintsTransform: (c) => c.copyWith(minHeight: 0),
             child: Opacity(
               opacity: widget.onPressed == null ? 0.4 : 1,
               child: surface,

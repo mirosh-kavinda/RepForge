@@ -50,7 +50,7 @@ final class TemplateEditorProvider
   }
 }
 
-String _$templateEditorHash() => r'0598b86ae6c0793a0c076e27973baad20d9ee6f1';
+String _$templateEditorHash() => r'a5a7217bd1df42805e9b298b768fbdd746bd3a72';
 
 final class TemplateEditorFamily extends $Family
     with

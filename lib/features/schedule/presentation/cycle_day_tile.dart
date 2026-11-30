@@ -5,8 +5,10 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_tappable.dart';
 import '../../library/presentation/muscle_groups.dart';
+import '../../library/presentation/pose_art.dart';
 import '../../workout/data/providers.dart';
 import '../../workout/domain/workout_template.dart';
 import '../domain/cycle.dart';
@@ -142,6 +144,18 @@ class CycleDayTile extends ConsumerWidget {
                     children: [
                       badge,
                       const SizedBox(width: RfSpace.s12),
+                      if (day.isRest)
+                        const LeadingPose(
+                          RfPose(RfArtwork.stretch, size: RfSize.poseSm),
+                        )
+                      else if (workouts[id]?.exercises.firstOrNull
+                          case final first?)
+                        LeadingPose(
+                          ExercisePoseById(
+                            first.exerciseId,
+                            size: RfSize.poseSm,
+                          ),
+                        ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

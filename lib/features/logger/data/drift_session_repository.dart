@@ -39,6 +39,12 @@ class DriftSessionRepository implements SessionRepository {
         'bodyweight': r.bodyweight,
         'restSec': r.restSec,
         'superset': r.superset,
+        if (r.note != null) 'note': r.note,
+        if (r.marks.isNotEmpty)
+          'marks': {
+            for (final MapEntry(key: n, value: m) in r.marks.entries)
+              '$n': {'kind': m.kind.name, 'toFailure': m.toFailure},
+          },
       },
   ]);
 
@@ -57,8 +63,21 @@ class DriftSessionRepository implements SessionRepository {
         bodyweight: j['bodyweight']! as bool,
         restSec: (j['restSec'] as int?) ?? 120,
         superset: j['superset'] as String?,
+        note: j['note'] as String?,
+        marks: {
+          for (final MapEntry(key: n, value: m)
+              in ((j['marks'] as Map?) ?? const {}).entries)
+            int.parse(n as String): SetMark(
+              kind: _kind((m as Map)['kind'] as String?),
+              toFailure: (m['toFailure'] as bool?) ?? false,
+            ),
+        },
       ),
   ];
+
+  // AC9: anything unknown or missing is a working set.
+  static SetKind _kind(String? name) =>
+      SetKind.values.asNameMap()[name] ?? SetKind.working;
 
   static String? _encodeRest(Rest? r) => r == null
       ? null
@@ -92,6 +111,8 @@ class DriftSessionRepository implements SessionRepository {
     reps: r.reps,
     seconds: r.seconds,
     isPr: r.isPr,
+    kind: _kind(r.kind),
+    toFailure: r.toFailure,
   );
 
   SimpleSelectStatement<$WorkoutSessionsTable, SessionRow> _inProgress() =>
@@ -101,7 +122,10 @@ class DriftSessionRepository implements SessionRepository {
 
   Future<WorkoutSession?> _readActive() async {
     final r = await _inProgress().getSingleOrNull();
-    if (r == null) return null;
+    return r == null ? null : _read(r);
+  }
+
+  Future<WorkoutSession> _read(SessionRow r) async {
     final sets =
         await (_db.select(_db.sessionSets)
               ..where((s) => s.sessionId.equals(r.id))
@@ -117,10 +141,160 @@ class DriftSessionRepository implements SessionRepository {
       cycleId: r.cycleId,
       dayId: r.dayId,
       dayIndex: r.dayIndex,
+      endedAt: r.endedAt,
       sets: sets.map(_set).toList(),
       rest: _decodeRest(r.rest),
+      note: r.note,
+      effort: switch (r.effort) {
+        final e? when e >= 1 && e <= 5 => e,
+        _ => null,
+      },
     );
   }
+
+  @override
+  Future<WorkoutSession?> finished(String id) async {
+    final r =
+        await (_db.select(_db.workoutSessions)..where(
+              (s) =>
+                  s.id.equals(id) &
+                  s.endedAt.isNotNull() &
+                  s.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    return r == null ? null : _read(r);
+  }
+
+  @override
+  Future<WorkoutSession?> previousOf(WorkoutSession s) async {
+    final t = s.templateId;
+    if (t == null) return null;
+    final r =
+        await (_db.select(_db.workoutSessions)
+              ..where(
+                (w) =>
+                    w.templateId.equals(t) &
+                    w.id.equals(s.id).not() &
+                    w.endedAt.isSmallerThanValue(s.startedAt) &
+                    w.deletedAt.isNull(),
+              )
+              ..orderBy([(w) => OrderingTerm.desc(w.endedAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    return r == null ? null : _read(r);
+  }
+
+  @override
+  Future<Map<String, List<LoggedSet>>> lastBefore(
+    Iterable<String> exerciseIds,
+    DateTime before,
+  ) async {
+    final out = <String, List<LoggedSet>>{};
+    for (final exerciseId in exerciseIds.toSet()) {
+      // NFR-01: pick the workout in SQL, then read only its sets.
+      final latest =
+          await (_db.selectOnly(_db.sessionSets).join([
+                  innerJoin(
+                    _db.workoutSessions,
+                    _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+                    useColumns: false,
+                  ),
+                ])
+                ..addColumns([_db.sessionSets.sessionId])
+                ..where(
+                  _db.sessionSets.exerciseId.equals(exerciseId) &
+                      _db.workoutSessions.endedAt.isSmallerThanValue(before) &
+                      _db.workoutSessions.deletedAt.isNull(),
+                )
+                ..orderBy([OrderingTerm.desc(_db.workoutSessions.endedAt)])
+                ..limit(1))
+              .map((r) => r.read(_db.sessionSets.sessionId))
+              .getSingleOrNull();
+      if (latest == null) continue;
+      final rows =
+          await (_db.select(_db.sessionSets)
+                ..where(
+                  (x) =>
+                      x.sessionId.equals(latest) &
+                      x.exerciseId.equals(exerciseId),
+                )
+                ..orderBy([(x) => OrderingTerm.asc(x.loggedAt)]))
+              .get();
+      out[exerciseId] = rows.map(_set).toList();
+    }
+    return out;
+  }
+
+  @override
+  Future<List<DateTime>> finishedSince(DateTime since) async {
+    final ended = _db.workoutSessions.endedAt;
+    final q = _db.selectOnly(_db.workoutSessions)
+      ..addColumns([ended])
+      ..where(ended.isNotNull() & _db.workoutSessions.deletedAt.isNull());
+    final all = await q.map((r) => r.read(ended)!).get();
+    return [
+      for (final t in all)
+        if (!t.isBefore(since)) t,
+    ];
+  }
+
+  @override
+  Future<List<({String id, String name})>> finishedOn(DateTime date) async {
+    final rows =
+        await (_db.select(_db.workoutSessions)
+              ..where(
+                (w) =>
+                    w.date.equals(date) &
+                    w.endedAt.isNotNull() &
+                    w.deletedAt.isNull(),
+              )
+              ..orderBy([(w) => OrderingTerm.asc(w.startedAt)]))
+            .get();
+    return [for (final r in rows) (id: r.id, name: r.name)];
+  }
+
+  @override
+  Future<void> setReview(
+    String id, {
+    String? note,
+    int? effort,
+  }) => _db.transaction(() async {
+    final text = note?.trim();
+    final finished =
+        await (_db.select(_db.workoutSessions)..where(
+              (r) =>
+                  r.id.equals(id) &
+                  r.endedAt.isNotNull() &
+                  r.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    if (finished == null) return;
+    Future<void> write(DateTime now) =>
+        (_db.update(_db.workoutSessions)..where((r) => r.id.equals(id))).write(
+          WorkoutSessionsCompanion(
+            note: Value(text == null || text.isEmpty ? null : text),
+            effort: Value(effort),
+            updatedAt: Value(now),
+          ),
+        );
+    // NFR-10: while the Finish create is still queued, the review rides in it.
+    final queued =
+        await (_db.select(_db.outbox)..where(
+              (o) =>
+                  o.entity.equals(_entity) &
+                  o.entityId.equals(id) &
+                  o.op.equalsValue(OutboxOp.create),
+            ))
+            .get();
+    if (queued.isNotEmpty) return write(_now().toUtc());
+    await _writer.run(
+      table: _table,
+      entity: _entity,
+      id: id,
+      op: OutboxOp.update,
+      write: write,
+    );
+  });
 
   @override
   Stream<WorkoutSession?> watchActive() => _db
@@ -166,6 +340,8 @@ class DriftSessionRepository implements SessionRepository {
           kg: s.kg,
           reps: Value(s.reps),
           seconds: Value(s.seconds),
+          kind: Value(s.kind.name),
+          toFailure: Value(s.toFailure),
           loggedAt: _now().toUtc(),
           updatedAt: _now().toUtc(),
         ),
@@ -185,6 +361,56 @@ class DriftSessionRepository implements SessionRepository {
       updatedAt: Value(_now().toUtc()),
     ),
   );
+
+  @override
+  Future<void> markSet(
+    String id, {
+    required SetKind kind,
+    required bool toFailure,
+  }) => (_db.update(_db.sessionSets)..where((s) => s.id.equals(id))).write(
+    SessionSetsCompanion(
+      kind: Value(kind.name),
+      toFailure: Value(toFailure),
+      updatedAt: Value(_now().toUtc()),
+    ),
+  );
+
+  @override
+  Future<Map<String, String>> lastNotes(
+    Iterable<String> exerciseIds,
+    DateTime before,
+  ) async {
+    final out = <String, String>{};
+    for (final exerciseId in exerciseIds.toSet()) {
+      final q =
+          _db.selectOnly(_db.workoutSessions, distinct: true).join([
+              innerJoin(
+                _db.sessionSets,
+                _db.sessionSets.sessionId.equalsExp(_db.workoutSessions.id),
+                useColumns: false,
+              ),
+            ])
+            ..addColumns([
+              _db.workoutSessions.exercises,
+              _db.workoutSessions.endedAt,
+            ])
+            ..where(
+              _db.sessionSets.exerciseId.equals(exerciseId) &
+                  _db.workoutSessions.endedAt.isSmallerThanValue(before) &
+                  _db.workoutSessions.deletedAt.isNull(),
+            )
+            ..orderBy([OrderingTerm.desc(_db.workoutSessions.endedAt)]);
+      q.limit(1);
+      final r = await q.getSingleOrNull();
+      if (r == null) continue;
+      final note = _decode(r.read(_db.workoutSessions.exercises)!)
+          .where((x) => x.exerciseId == exerciseId && x.note != null)
+          .firstOrNull
+          ?.note;
+      if (note != null) out[exerciseId] = note;
+    }
+    return out;
+  }
 
   @override
   Future<void> deleteSet(String id) =>
@@ -253,6 +479,160 @@ class DriftSessionRepository implements SessionRepository {
           )
           ..orderBy([OrderingTerm.asc(_db.sessionSets.loggedAt)]);
     return [for (final r in await q.get()) _set(r.readTable(_db.sessionSets))];
+  }
+
+  @override
+  Stream<List<String>> watchRecentExerciseIds({int limit = 10}) => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {_db.workoutSessions, _db.sessionSets},
+      )
+      .watch()
+      .asyncMap((_) => recentExerciseIds(limit: limit));
+
+  @override
+  Stream<String> watchFinishedVersion() {
+    final n = _db.workoutSessions.id.count();
+    final updated = _db.workoutSessions.updatedAt.max();
+    final q = _db.selectOnly(_db.workoutSessions)
+      ..addColumns([n, updated])
+      ..where(
+        _db.workoutSessions.endedAt.isNotNull() &
+            _db.workoutSessions.deletedAt.isNull(),
+      );
+    return q
+        .watchSingle()
+        .map((r) => '${r.read(n)} ${r.read(updated)}')
+        .distinct();
+  }
+
+  @override
+  Future<List<String>> recentExerciseIds({int limit = 10}) async {
+    final last = _db.workoutSessions.endedAt.max();
+    final q =
+        _db.selectOnly(_db.sessionSets).join([
+            innerJoin(
+              _db.workoutSessions,
+              _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+              useColumns: false,
+            ),
+          ])
+          ..addColumns([_db.sessionSets.exerciseId, last])
+          ..where(
+            _db.workoutSessions.endedAt.isNotNull() &
+                _db.workoutSessions.deletedAt.isNull(),
+          )
+          ..groupBy([_db.sessionSets.exerciseId])
+          ..orderBy([OrderingTerm.desc(last)])
+          ..limit(limit);
+    return [for (final r in await q.get()) r.read(_db.sessionSets.exerciseId)!];
+  }
+
+  @override
+  Future<List<ExerciseLogEntry>> exerciseLog(
+    String exerciseId, {
+    int? limit = 5,
+    DateTime? since,
+  }) async {
+    final ended = _db.workoutSessions.endedAt.max();
+    var where =
+        _db.sessionSets.exerciseId.equals(exerciseId) &
+        _db.workoutSessions.endedAt.isNotNull() &
+        _db.workoutSessions.deletedAt.isNull();
+    if (since != null) {
+      where = where & _db.workoutSessions.date.isBiggerOrEqualValue(since);
+    }
+    final ids =
+        await (_db.selectOnly(_db.sessionSets).join([
+                innerJoin(
+                  _db.workoutSessions,
+                  _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+                  useColumns: false,
+                ),
+              ])
+              ..addColumns([_db.sessionSets.sessionId, ended])
+              ..where(where)
+              ..groupBy([_db.sessionSets.sessionId])
+              ..orderBy([OrderingTerm.desc(ended)])
+              // SQLite reads a negative LIMIT as none.
+              ..limit(limit ?? -1))
+            .map((r) => r.read(_db.sessionSets.sessionId)!)
+            .get();
+    if (ids.isEmpty) return const [];
+    // One query for every listed workout's sets (NFR-01), grouped in Dart.
+    final rows =
+        await (_db.select(_db.sessionSets).join([
+                innerJoin(
+                  _db.workoutSessions,
+                  _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+                ),
+              ])
+              ..where(
+                _db.sessionSets.sessionId.isIn(ids) &
+                    _db.sessionSets.exerciseId.equals(exerciseId),
+              )
+              ..orderBy([OrderingTerm.asc(_db.sessionSets.loggedAt)]))
+            .get();
+    final dates = <String, DateTime>{};
+    final sets = <String, List<LoggedSet>>{};
+    for (final r in rows) {
+      final w = r.readTable(_db.workoutSessions);
+      dates[w.id] = w.date;
+      (sets[w.id] ??= []).add(_set(r.readTable(_db.sessionSets)));
+    }
+    return [for (final id in ids) (date: dates[id]!, sets: sets[id]!)];
+  }
+
+  Expression<bool> get _finished =>
+      _db.workoutSessions.endedAt.isNotNull() &
+      _db.workoutSessions.deletedAt.isNull();
+
+  Join<HasResultSet, dynamic> get _session => innerJoin(
+    _db.workoutSessions,
+    _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+    useColumns: false,
+  );
+
+  @override
+  Future<Map<String, int>> exerciseSetCounts() async {
+    final n = _db.sessionSets.id.count();
+    final q = _db.selectOnly(_db.sessionSets).join([_session])
+      ..addColumns([_db.sessionSets.exerciseId, n])
+      ..where(_finished)
+      ..groupBy([_db.sessionSets.exerciseId]);
+    return {
+      for (final r in await q.get())
+        r.read(_db.sessionSets.exerciseId)!: r.read(n)!,
+    };
+  }
+
+  @override
+  Future<List<({DateTime date, LoggedSet set})>> finishedSetsSince(
+    DateTime? from, {
+    DateTime? before,
+  }) async {
+    final q =
+        _db.select(_db.sessionSets).join([
+          innerJoin(
+            _db.workoutSessions,
+            _db.workoutSessions.id.equalsExp(_db.sessionSets.sessionId),
+          ),
+        ])..where(
+          _finished &
+              (from == null
+                  ? const Constant(true)
+                  : _db.workoutSessions.date.isBiggerOrEqualValue(from)) &
+              (before == null
+                  ? const Constant(true)
+                  : _db.workoutSessions.date.isSmallerThanValue(before)),
+        );
+    return [
+      for (final r in await q.get())
+        (
+          date: r.readTable(_db.workoutSessions).date,
+          set: _set(r.readTable(_db.sessionSets)),
+        ),
+    ];
   }
 
   @override

@@ -4,20 +4,40 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/auth/data/providers.dart';
 import '../features/auth/presentation/account_screen.dart';
+import '../features/auth/presentation/delete_account_screen.dart';
 import '../features/auth/presentation/email_sign_in_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
+import '../features/body/presentation/body_form_screen.dart';
+import '../features/body/presentation/body_history_screen.dart';
+import '../features/body/presentation/photo_capture_screen.dart';
+import '../features/body/presentation/photo_view_screen.dart';
+import '../features/body/presentation/photos_screen.dart';
+import '../features/export/presentation/export_screen.dart';
+import '../features/goals/presentation/goal_check_ins_screen.dart';
+import '../features/goals/presentation/goal_form_screen.dart';
+import '../features/goals/presentation/goals_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/library/presentation/custom_exercise_form.dart';
+import '../features/library/presentation/exercise_detail_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/logger/presentation/logger_screen.dart';
+import '../features/logger/presentation/summary_screen.dart';
+import '../features/notifications/domain/notification_planner.dart';
+import '../features/notifications/presentation/centre_screen.dart';
+import '../features/notifications/presentation/notifications_settings_screen.dart';
+import '../features/notifications/presentation/week_report_screen.dart';
 import '../features/onboarding/data/providers.dart';
 import '../features/onboarding/presentation/about_you_screen.dart';
 import '../features/onboarding/presentation/goal_level_screen.dart';
 import '../features/onboarding/presentation/plan_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
+import '../features/progress/domain/progress_rules.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/schedule/presentation/cycle_editor_screen.dart';
 import '../features/schedule/presentation/cycles_screen.dart';
 import '../features/schedule/presentation/schedule_screen.dart';
+import '../features/settings/presentation/backup_screen.dart';
+import '../features/settings/presentation/plates_screen.dart';
 import '../features/settings/presentation/profile_screen.dart';
 import '../features/workout/presentation/template_editor_screen.dart';
 import '../features/workout/presentation/workouts_screen.dart';
@@ -36,10 +56,43 @@ abstract final class Routes {
   static const home = '/home';
   // LOG-01 screen 02, full screen over the tabs.
   static const workout = '/workout';
+  // LOG-05 screen 16, full screen over the tabs.
+  static String summary(String id, {bool afterFinish = false}) => Uri(
+    path: '/summary/$id',
+    queryParameters: afterFinish ? {'after': 'finish'} : null,
+  ).toString();
   static const schedule = '/schedule';
   static const library = '/library';
+  static String exercise(String id) =>
+      '/library/exercise/${Uri.encodeComponent(id)}';
+  static const exerciseNew = '/library/new';
+  static String exerciseEdit(String id) => '${exercise(id)}/edit';
   static const progress = '/progress';
+  static const body = '/progress/body';
+  static const bodyNew = '/progress/body/new';
+  static String bodySnapshot(String id) => '/progress/body/$id';
+  static const goals = '/progress/goals';
+  static const goalNew = '/progress/goals/new';
+  // GOL-02 AC5: [focus] is 'deadline' or 'target'.
+  static String goalEdit(String id, {String? focus}) =>
+      '/progress/goals/$id/edit${focus == null ? '' : '?focus=$focus'}';
+  static String goalCheckIns(String id) => '/progress/goals/$id/check-ins';
+  static const photos = '/progress/photos';
+  static String photo(String id) => '/progress/photos/$id';
+  // Full screen, outside the tab shell.
+  static const photoAdd = '/photos/add';
   static const profile = '/profile';
+  static const plates = '/profile/plates';
+  static const notificationSettings = '/profile/notifications';
+  static const notifications = '/notifications';
+  static const centreSettings = '/notifications/settings';
+  // NTF-01 AC3: the week holding [day], as its Monday.
+  static String report(DateTime day) => reportTarget(weekStart(day));
+
+  static const backup = '/profile/backup';
+  static const export = '/profile/export';
+  static const deleteAccount = '/delete-account';
+  static const deleteExport = '/delete-account/export';
   static const workouts = '/schedule/workouts';
   static const workoutNew = '/schedule/workouts/new';
   static String workoutEdit(String id) => '/schedule/workouts/$id';
@@ -105,8 +158,50 @@ GoRouter router(Ref ref) {
         builder: (context, state) => const LoggerScreen(),
       ),
       GoRoute(
+        path: Routes.photoAdd,
+        builder: (context, state) => const PhotoCaptureScreen(),
+      ),
+      GoRoute(
+        path: '/summary/:id',
+        builder: (context, state) => SummaryScreen(
+          sessionId: state.pathParameters['id']!,
+          afterFinish: state.uri.queryParameters['after'] == 'finish',
+        ),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        builder: (context, state) => const CentreScreen(),
+        routes: [
+          GoRoute(
+            path: 'settings',
+            builder: (context, state) => const NotificationsSettingsScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/report/:week',
+        builder: (context, state) => WeekReportScreen(
+          week: switch (DateTime.tryParse(state.pathParameters['week']!)) {
+            final d? => DateTime.utc(d.year, d.month, d.day),
+            null => DateTime.now().toUtc(),
+          },
+        ),
+      ),
+      GoRoute(
         path: Routes.account,
         builder: (context, state) => const AccountScreen(),
+      ),
+      // Outside the tabs, so it can't be left while it deletes (DEL-01).
+      GoRoute(
+        path: Routes.deleteAccount,
+        builder: (context, state) => const DeleteAccountScreen(),
+        routes: [
+          // Pushing the tab's own route from here would show the tabs twice.
+          GoRoute(
+            path: 'export',
+            builder: (context, state) => const ExportScreen(),
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.welcome,
@@ -198,6 +293,24 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.library,
                 builder: (context, state) => const LibraryScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (context, state) => const CustomExerciseForm(),
+                  ),
+                  GoRoute(
+                    path: 'exercise/:id',
+                    builder: (context, state) =>
+                        ExerciseDetailScreen(id: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (context, state) =>
+                            CustomExerciseForm(id: state.pathParameters['id']),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
@@ -206,6 +319,57 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.progress,
                 builder: (context, state) => const ProgressScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'body',
+                    builder: (context, state) => const BodyHistoryScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const BodyFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) =>
+                            BodySnapshotScreen(id: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'photos',
+                    builder: (context, state) => const PhotosScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) =>
+                            PhotoViewScreen(id: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'goals',
+                    builder: (context, state) => const GoalsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const GoalFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id/edit',
+                        builder: (context, state) => GoalFormScreen(
+                          id: state.pathParameters['id'],
+                          focus: GoalFormFocus.values
+                              .asNameMap()[state.uri.queryParameters['focus']],
+                        ),
+                      ),
+                      GoRoute(
+                        path: ':id/check-ins',
+                        builder: (context, state) =>
+                            GoalCheckInsScreen(id: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
@@ -214,6 +378,25 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'plates',
+                    builder: (context, state) => const PlatesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notifications',
+                    builder: (context, state) =>
+                        const NotificationsSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'backup',
+                    builder: (context, state) => const BackupScreen(),
+                  ),
+                  GoRoute(
+                    path: 'export',
+                    builder: (context, state) => const ExportScreen(),
+                  ),
+                ],
               ),
             ],
           ),

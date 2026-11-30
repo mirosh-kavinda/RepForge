@@ -1,6 +1,10 @@
 import 'auth_failure.dart';
 import 'auth_user.dart';
 
+// gone: the server doesn't know the account any more; expired: it no longer
+// accepts this session; signedOut: there is none; unknown: no answer.
+enum AccountState { exists, gone, expired, signedOut, unknown }
+
 // Every action returns null on success or the failure to show; nothing throws.
 abstract interface class AuthRepository {
   Stream<AuthUser?> userChanges();
@@ -33,4 +37,16 @@ abstract interface class AuthRepository {
   });
 
   Future<void> signOut();
+
+  // DEL-01 AC5: the person signs in again with the account's own provider.
+  Future<AuthFailure?> reauthenticate({String? password});
+
+  // Asks the server.
+  Future<AccountState> accountState();
+
+  // Deletes [uid]'s sign-in; the phone is left as it is.
+  Future<AuthFailure?> deleteSignIn(String uid);
+
+  // DEL-01 AC8.
+  Future<void> eraseGuest();
 }

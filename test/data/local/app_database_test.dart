@@ -305,9 +305,201 @@ void main() {
     });
   });
 
+  group('LOG-05 schema v12', () {
+    test('v11 -> v12 adds workout_sessions.note and its index', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v11 = AppDatabase(NativeDatabase(file));
+      await v11.customStatement('DROP INDEX workout_sessions_template_ended');
+      await v11.customStatement(
+        'ALTER TABLE workout_sessions DROP COLUMN note',
+      );
+      await v11.customStatement('PRAGMA user_version = 11');
+      await v11.close();
+
+      final v12 = AppDatabase(NativeDatabase(file));
+      addTearDown(v12.close);
+      expect(await v12.select(v12.workoutSessions).get(), isEmpty);
+      final idx = await v12
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'index' "
+            "AND name = 'workout_sessions_template_ended'",
+          )
+          .get();
+      expect(idx, hasLength(1));
+    });
+  });
+
+  group('EXL-03 schema v13', () {
+    test('v12 -> v13 adds custom_exercises', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v12 = AppDatabase(NativeDatabase(file));
+      await v12.customStatement('DROP TABLE custom_exercises');
+      await v12.customStatement('PRAGMA user_version = 12');
+      await v12.close();
+
+      final v13 = AppDatabase(NativeDatabase(file));
+      addTearDown(v13.close);
+      expect(await v13.select(v13.customExercises).get(), isEmpty);
+    });
+  });
+
+  group('BOD-01 schema v14', () {
+    test('v13 -> v14 adds the body snapshot columns', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v13 = AppDatabase(NativeDatabase(file));
+      for (final c in [
+        'neck_cm',
+        'hip_cm',
+        'scale_body_fat_pct',
+        'activity',
+        'results',
+      ]) {
+        await v13.customStatement('ALTER TABLE body_snapshots DROP COLUMN $c');
+      }
+      await v13.customStatement('PRAGMA user_version = 13');
+      await v13.close();
+
+      final v14 = AppDatabase(NativeDatabase(file));
+      addTearDown(v14.close);
+      expect(await v14.select(v14.bodySnapshots).get(), isEmpty);
+    });
+  });
+
+  group('GOL-01 schema v15', () {
+    test('v14 -> v15 adds goals', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v14 = AppDatabase(NativeDatabase(file));
+      await v14.customStatement('DROP TABLE goals');
+      await v14.customStatement('PRAGMA user_version = 14');
+      await v14.close();
+
+      final v15 = AppDatabase(NativeDatabase(file));
+      addTearDown(v15.close);
+      expect(await v15.select(v15.goals).get(), isEmpty);
+    });
+  });
+
+  group('SET-01 schema v16', () {
+    test('v15 -> v16 adds the settings columns', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v15 = AppDatabase(NativeDatabase(file));
+      for (final c in [
+        'default_rest_sec',
+        'bar_kg_metric',
+        'bar_kg_imperial',
+        'plates_metric',
+        'plates_imperial',
+      ]) {
+        await v15.customStatement('ALTER TABLE user_profiles DROP COLUMN $c');
+      }
+      await v15.customStatement('PRAGMA user_version = 15');
+      await v15.close();
+
+      final v16 = AppDatabase(NativeDatabase(file));
+      addTearDown(v16.close);
+      expect(await v16.select(v16.userProfiles).get(), isEmpty);
+    });
+  });
+
+  group('BOD-02 schema v18', () {
+    test('v17 -> v18 adds progress_photos and its index', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v17 = AppDatabase(NativeDatabase(file));
+      await v17.customStatement('DROP TABLE progress_photos');
+      await v17.customStatement('PRAGMA user_version = 17');
+      await v17.close();
+
+      final v18 = AppDatabase(NativeDatabase(file));
+      addTearDown(v18.close);
+      expect(await v18.select(v18.progressPhotos).get(), isEmpty);
+      final indexes =
+          (await v18
+                  .customSelect(
+                    "SELECT name FROM sqlite_master WHERE type = 'index'",
+                  )
+                  .get())
+              .map((r) => r.read<String>('name'));
+      expect(indexes, contains('progress_photos_pose_date'));
+    });
+
+    test('v18 -> v19 adds goal_check_ins and its index', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v18 = AppDatabase(NativeDatabase(file));
+      await v18.customStatement('DROP TABLE goal_check_ins');
+      await v18.customStatement('PRAGMA user_version = 18');
+      await v18.close();
+
+      final v19 = AppDatabase(NativeDatabase(file));
+      addTearDown(v19.close);
+      expect(await v19.select(v19.goalCheckIns).get(), isEmpty);
+      final indexes =
+          (await v19
+                  .customSelect(
+                    "SELECT name FROM sqlite_master WHERE type = 'index'",
+                  )
+                  .get())
+              .map((r) => r.read<String>('name'));
+      expect(indexes, contains('goal_check_ins_goal'));
+    });
+
+    test('v19 -> v20 gives sets a kind and failure flag', () async {
+      final dir = await Directory.systemTemp.createTemp('rf_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/app.db');
+
+      final v19 = AppDatabase(NativeDatabase(file));
+      await v19
+          .into(v19.sessionSets)
+          .insert(
+            SessionSetsCompanion.insert(
+              id: 'x',
+              sessionId: 's',
+              rowId: 'r',
+              exerciseId: 'e',
+              setNo: 1,
+              kg: 60,
+              loggedAt: DateTime.utc(2026, 11, 1),
+              updatedAt: DateTime.utc(2026, 11, 1),
+            ),
+          );
+      await v19.customStatement('ALTER TABLE session_sets DROP COLUMN kind');
+      await v19.customStatement(
+        'ALTER TABLE session_sets DROP COLUMN to_failure',
+      );
+      await v19.customStatement('PRAGMA user_version = 19');
+      await v19.close();
+
+      final v20 = AppDatabase(NativeDatabase(file));
+      addTearDown(v20.close);
+      final row = (await v20.select(v20.sessionSets).get()).single;
+      expect((row.kind, row.toFailure), ('working', false));
+    });
+  });
+
   group('FND-03 AppDatabase', () {
     test('schema v1 creates catalog, muscles, FTS, meta and outbox', () async {
-      expect(db.schemaVersion, 11);
+      expect(db.schemaVersion, 21);
       final names =
           (await db
                   .customSelect(

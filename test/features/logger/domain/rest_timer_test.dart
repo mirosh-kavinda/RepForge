@@ -62,6 +62,18 @@ void main() {
     test('AC3 a superset member that is not last starts no rest', () {
       expect(restAfterLog(session([]).exercises, 'r2'), isNull);
       expect(restAfterLog(session([]).exercises, 'r3'), 90);
+      expect(restsLater(session([]).exercises, 'r2'), isTrue);
+      expect(restsLater(session([]).exercises, 'r3'), isFalse);
+      expect(restsLater(session([]).exercises, 'r1'), isFalse);
+    });
+
+    test('AC3 between members only Next is kept, with no countdown', () {
+      final r = nextOnly((rowId: 'r3', setNo: 1));
+      final at = DateTime.utc(2026, 11, 23);
+      expect(r.counting, isFalse);
+      expect(isOver(r, at), isFalse);
+      expect(left(r, at), Duration.zero);
+      expect(r.next, (rowId: 'r3', setNo: 1));
     });
 
     test('edge a rest time of 0 starts no rest', () {
@@ -130,6 +142,47 @@ void main() {
       final later = t0.add(const Duration(minutes: 10));
       final back = resumeRest(p, later);
       expect(back.endsAt, later.add(const Duration(seconds: 100)));
+    });
+  });
+
+  group('UI-04 AC1 opening row', () {
+    WorkoutSession s(
+      int rows, {
+      List<(int, int)> done = const [],
+      String? next,
+    }) => WorkoutSession(
+      id: 's',
+      name: 'S',
+      date: DateTime.utc(2026),
+      startedAt: DateTime.utc(2026),
+      exercises: [
+        for (var i = 0; i < rows; i++)
+          SessionExercise(
+            id: 'r$i',
+            exerciseId: 'e',
+            name: 'E',
+            plannedSets: 1,
+          ),
+      ],
+      sets: [
+        for (final (r, n) in done)
+          LoggedSet(
+            id: '$r.$n',
+            rowId: 'r$r',
+            exerciseId: 'e',
+            setNo: n,
+            kg: 1,
+          ),
+      ],
+      rest: next == null ? null : Rest(nextRowId: next, nextSetNo: 1),
+    );
+
+    test('next, else first open, else last, else none', () {
+      expect(openingRow(s(3, next: 'r2')), 'r2');
+      expect(openingRow(s(3, next: 'gone')), 'r0');
+      expect(openingRow(s(3, done: [(0, 1)])), 'r1');
+      expect(openingRow(s(2, done: [(0, 1), (1, 1)])), 'r1');
+      expect(openingRow(s(0)), isNull);
     });
   });
 }

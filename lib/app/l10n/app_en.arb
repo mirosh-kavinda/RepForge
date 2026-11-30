@@ -274,11 +274,11 @@
   },
   "levelBeginner": "Beginner",
   "@levelBeginner": {
-    "description": "Level option."
+    "description": "Exercise level."
   },
   "levelIntermediate": "Intermediate",
   "@levelIntermediate": {
-    "description": "Level option."
+    "description": "Exercise level."
   },
   "levelAdvanced": "Advanced",
   "@levelAdvanced": {
@@ -872,11 +872,11 @@
   },
   "unitKg": "kg",
   "@unitKg": {
-    "description": "Kilogram unit."
+    "description": "Unit."
   },
   "unitLb": "lb",
   "@unitLb": {
-    "description": "Pound unit."
+    "description": "Unit."
   },
   "pickerTitle": "Add exercises",
   "@pickerTitle": {
@@ -1807,13 +1807,136 @@
       }
     }
   },
-  "unitKg": "kg",
-  "@unitKg": {
-    "description": "Unit."
+  "loggerWarmUpNo": "W{n}",
+  "@loggerWarmUpNo": {
+    "description": "LOG-04: a warm-up's number.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
-  "unitLb": "lb",
-  "@unitLb": {
-    "description": "Unit."
+  "loggerWarmUp": "Warm-up",
+  "@loggerWarmUp": {
+    "description": "LOG-04: set type label on a row."
+  },
+  "loggerDrop": "Drop",
+  "@loggerDrop": {
+    "description": "LOG-04: set type label on a row."
+  },
+  "loggerFailure": "Failure",
+  "@loggerFailure": {
+    "description": "LOG-04: a set taken to failure."
+  },
+  "loggerSetType": "Set type",
+  "@loggerSetType": {
+    "description": "LOG-04: sheet title and button tooltip."
+  },
+  "loggerSetTypeOf": "Set type for {set}",
+  "@loggerSetTypeOf": {
+    "description": "LOG-04: button label for a set.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerKindWorking": "Working",
+  "@loggerKindWorking": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindWarmUp": "Warm-up",
+  "@loggerKindWarmUp": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindDrop": "Drop set",
+  "@loggerKindDrop": {
+    "description": "LOG-04: set type choice."
+  },
+  "loggerKindWarmUpHint": "Not counted in volume, PRs or targets",
+  "@loggerKindWarmUpHint": {
+    "description": "LOG-04: warm-up choice hint."
+  },
+  "loggerKindDropHint": "Counts in volume, never a PR or target",
+  "@loggerKindDropHint": {
+    "description": "LOG-04: drop set choice hint."
+  },
+  "loggerToFailure": "To failure",
+  "@loggerToFailure": {
+    "description": "LOG-04: to-failure switch."
+  },
+  "loggerAddNote": "Add note",
+  "@loggerAddNote": {
+    "description": "LOG-04: exercise note button."
+  },
+  "loggerEditNote": "Edit note",
+  "@loggerEditNote": {
+    "description": "LOG-04: exercise note button with a note."
+  },
+  "loggerNoteTitle": "Note on {exercise}",
+  "@loggerNoteTitle": {
+    "description": "LOG-04: note dialog title.",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerNoteHint": "For next time, e.g. elbows in",
+  "@loggerNoteHint": {
+    "description": "LOG-04: note field hint."
+  },
+  "loggerLastNote": "Last time: {note}",
+  "@loggerLastNote": {
+    "description": "LOG-04: last workout's note on this exercise.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerNoteCut": "Notes are up to 500 characters; the rest was cut.",
+  "@loggerNoteCut": {
+    "description": "LOG-04: note too long."
+  },
+  "loggerMarked": "{set} ({marks})",
+  "@loggerMarked": {
+    "description": "LOG-04: a set with its type or failure flag.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "marks": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseLastNote": "Last note: {note}",
+  "@exerciseLastNote": {
+    "description": "LOG-04: the latest note on the exercise.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerEditNamed": "Edit {set}",
+  "@loggerEditNamed": {
+    "description": "LOG-04: edit sheet title for a warm-up.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLogNamed": "Log {set}",
+  "@loggerLogNamed": {
+    "description": "LOG-04: Log button semantics for a warm-up.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
   },
   "loggerLast": "Last: {set}",
   "@loggerLast": {
@@ -1918,5 +2041,2868 @@
   "restOpenSettings": "Open settings",
   "@restOpenSettings": {
     "description": "Open the phone's notification settings."
+  },
+  "summaryTitle": "Workout done",
+  "@summaryTitle": {
+    "description": "Summary screen title."
+  },
+  "summaryDate": "{name} · {date}",
+  "@summaryDate": {
+    "description": "Workout name and its date.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTime": "Time",
+  "@summaryTime": {
+    "description": "Duration label."
+  },
+  "summarySets": "Sets",
+  "@summarySets": {
+    "description": "Sets label."
+  },
+  "summaryVolume": "Volume",
+  "@summaryVolume": {
+    "description": "Total volume label."
+  },
+  "summaryNone": "—",
+  "@summaryNone": {
+    "description": "No volume (only bodyweight or timed sets)."
+  },
+  "summaryNoneLabel": "No weighted sets",
+  "@summaryNoneLabel": {
+    "description": "Screen reader text for no volume."
+  },
+  "summaryMinSec": "{v} min",
+  "@summaryMinSec": {
+    "description": "A duration under an hour, m:ss.",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryHourMin": "{v} h",
+  "@summaryHourMin": {
+    "description": "A duration of an hour or more, h:mm.",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryMinutes": "{n} min",
+  "@summaryMinutes": {
+    "description": "A change in whole minutes.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "summarySeconds": "{n} s",
+  "@summarySeconds": {
+    "description": "A total or change in seconds.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryReps": "{n} reps",
+  "@summaryReps": {
+    "description": "A total or change in reps.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "summarySame": "same",
+  "@summarySame": {
+    "description": "No change from last time."
+  },
+  "summaryUp": "up {v}",
+  "@summaryUp": {
+    "description": "Screen reader: more than last time.",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryDown": "down {v}",
+  "@summaryDown": {
+    "description": "Screen reader: less than last time.",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryVsLast": "{change} vs last time",
+  "@summaryVsLast": {
+    "description": "A change from last time.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryFirstTime": "First time — nothing to compare yet",
+  "@summaryFirstTime": {
+    "description": "No previous workout of this template."
+  },
+  "summaryPrCount": "{count, plural, =1{1 PR} other{{count} PRs}}",
+  "@summaryPrCount": {
+    "description": "PR section heading.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryPrLine": "PR · {name} {set}",
+  "@summaryPrLine": {
+    "description": "One PR set.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryExercises": "Exercises",
+  "@summaryExercises": {
+    "description": "Exercise list heading."
+  },
+  "summaryNote": "Note",
+  "@summaryNote": {
+    "description": "Note field label."
+  },
+  "summaryNoteHint": "How did it go?",
+  "@summaryNoteHint": {
+    "description": "Note field hint."
+  },
+  "summaryShare": "Share",
+  "@summaryShare": {
+    "description": "Share the summary as an image."
+  },
+  "summaryDone": "Done",
+  "@summaryDone": {
+    "description": "Leave the summary."
+  },
+  "summaryNoteFailed": "Couldn't save. Try again.",
+  "@summaryNoteFailed": {
+    "description": "Note save failed."
+  },
+  "summaryShareFailed": "Couldn't share",
+  "@summaryShareFailed": {
+    "description": "Share failed."
+  },
+  "summaryLoadFailed": "Couldn't load this workout",
+  "@summaryLoadFailed": {
+    "description": "Summary load failed."
+  },
+  "summaryView": "View summary",
+  "@summaryView": {
+    "description": "Calendar sheet: open a finished workout."
+  },
+  "summaryViewNamed": "View summary: {name}",
+  "@summaryViewNamed": {
+    "description": "Calendar sheet: one of several workouts that day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryShareText": "{name} · {date} · {duration} · {volume}",
+  "@summaryShareText": {
+    "description": "Text sent with the shared image.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "summarySetsN": "{n, plural, =1{1 set} other{{n} sets}}",
+  "@summarySetsN": {
+    "description": "A change in sets.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryNoCompare": "not comparable",
+  "@summaryNoCompare": {
+    "description": "Volume change when one workout had no weighted sets."
+  },
+  "libraryRecent": "Recent",
+  "@libraryRecent": {
+    "description": "Library: exercises logged lately."
+  },
+  "libraryAll": "All exercises",
+  "@libraryAll": {
+    "description": "Library: the full A–Z list."
+  },
+  "libraryNoMatch": "No exercises match",
+  "@libraryNoMatch": {
+    "description": "Library: nothing matches the search."
+  },
+  "libraryClear": "Clear filters",
+  "@libraryClear": {
+    "description": "Library: reset search and filters."
+  },
+  "libraryOpen": "Open {name}",
+  "@libraryOpen": {
+    "description": "Screen reader: a library row.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseNotFound": "Exercise not found",
+  "@exerciseNotFound": {
+    "description": "Detail: id not in the catalog."
+  },
+  "exerciseMain": "Main muscles",
+  "@exerciseMain": {
+    "description": "Detail label."
+  },
+  "exerciseOther": "Other muscles",
+  "@exerciseOther": {
+    "description": "Detail label."
+  },
+  "exerciseEquipment": "Equipment",
+  "@exerciseEquipment": {
+    "description": "Detail label."
+  },
+  "exerciseLevel": "Level",
+  "@exerciseLevel": {
+    "description": "Detail label."
+  },
+  "exerciseType": "Type",
+  "@exerciseType": {
+    "description": "Detail label."
+  },
+  "exerciseSteps": "How to do it",
+  "@exerciseSteps": {
+    "description": "Detail: instructions heading."
+  },
+  "exerciseStep": "Step {n}: {text}",
+  "@exerciseStep": {
+    "description": "Screen reader: one instruction step.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "exercisePicturesOffline": "Pictures need a connection the first time",
+  "@exercisePicturesOffline": {
+    "description": "Detail: picture not loaded yet."
+  },
+  "exercisePicture": "{name}, picture {n} of {count}",
+  "@exercisePicture": {
+    "description": "Screen reader: an exercise picture.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseHistory": "Your history",
+  "@exerciseHistory": {
+    "description": "Detail: history heading."
+  },
+  "exerciseBestE1rm": "Best estimated 1RM: {weight}",
+  "@exerciseBestE1rm": {
+    "description": "Detail: best e1RM.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseNotDone": "Not done yet",
+  "@exerciseNotDone": {
+    "description": "Detail: no history."
+  },
+  "exerciseLogLine": "{date} · {set}",
+  "@exerciseLogLine": {
+    "description": "Detail: one past workout and its best set.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseHistoryFailed": "Couldn't load your history",
+  "@exerciseHistoryFailed": {
+    "description": "Detail: history read failed."
+  },
+  "exerciseAdd": "Add to workout",
+  "@exerciseAdd": {
+    "description": "Detail: add this exercise to a template."
+  },
+  "exerciseAddTitle": "Add to which workout?",
+  "@exerciseAddTitle": {
+    "description": "Add sheet title."
+  },
+  "exerciseAdded": "Added to {name}",
+  "@exerciseAdded": {
+    "description": "Added to a workout.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseAlready": "Already in {name}",
+  "@exerciseAlready": {
+    "description": "Exercise already in the workout.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseFull": "{name} already has {max} exercises",
+  "@exerciseFull": {
+    "description": "Workout at its exercise limit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseNoWorkouts": "You have no workouts yet",
+  "@exerciseNoWorkouts": {
+    "description": "Add sheet: no templates."
+  },
+  "exerciseNewWorkout": "New workout",
+  "@exerciseNewWorkout": {
+    "description": "Add sheet: create a template."
+  },
+  "exerciseAddFailed": "Couldn't add to workout",
+  "@exerciseAddFailed": {
+    "description": "Template save failed."
+  },
+  "levelExpert": "Expert",
+  "@levelExpert": {
+    "description": "Exercise level."
+  },
+  "categoryStrength": "Strength",
+  "@categoryStrength": {
+    "description": "Exercise type."
+  },
+  "categoryPowerlifting": "Powerlifting",
+  "@categoryPowerlifting": {
+    "description": "Exercise type."
+  },
+  "categoryOlympic": "Olympic weightlifting",
+  "@categoryOlympic": {
+    "description": "Exercise type."
+  },
+  "categoryStrongman": "Strongman",
+  "@categoryStrongman": {
+    "description": "Exercise type."
+  },
+  "categoryPlyometrics": "Plyometrics",
+  "@categoryPlyometrics": {
+    "description": "Exercise type."
+  },
+  "categoryStretching": "Stretching",
+  "@categoryStretching": {
+    "description": "Exercise type."
+  },
+  "categoryCardio": "Cardio",
+  "@categoryCardio": {
+    "description": "Exercise type."
+  },
+  "customNew": "New exercise",
+  "@customNew": {
+    "description": "Create a custom exercise."
+  },
+  "customEditTitle": "Edit exercise",
+  "@customEditTitle": {
+    "description": "Form title when editing."
+  },
+  "customName": "Name",
+  "@customName": {
+    "description": "Form field."
+  },
+  "customEquipment": "Equipment",
+  "@customEquipment": {
+    "description": "Form field."
+  },
+  "customMain": "Main muscles",
+  "@customMain": {
+    "description": "Form: required muscle chips."
+  },
+  "customOther": "Other muscles (optional)",
+  "@customOther": {
+    "description": "Form: optional muscle chips."
+  },
+  "customNotes": "Notes (optional)",
+  "@customNotes": {
+    "description": "Form field."
+  },
+  "customNotesHint": "Setup, cues, machine settings",
+  "@customNotesHint": {
+    "description": "Notes hint."
+  },
+  "customSave": "Save",
+  "@customSave": {
+    "description": "Save the exercise."
+  },
+  "customNeedMuscle": "Pick at least one main muscle",
+  "@customNeedMuscle": {
+    "description": "Form helper when no main muscle."
+  },
+  "customClashMine": "You already have an exercise called {name}",
+  "@customClashMine": {
+    "description": "Name clash with a custom one.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customClashCatalog": "{name} is already in the library",
+  "@customClashCatalog": {
+    "description": "Name clash with the catalog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customSaveFailed": "Couldn't save the exercise",
+  "@customSaveFailed": {
+    "description": "Save failed."
+  },
+  "customTag": "Custom",
+  "@customTag": {
+    "description": "Marks a user-made exercise, in text."
+  },
+  "customEdit": "Edit",
+  "@customEdit": {
+    "description": "Edit a custom exercise."
+  },
+  "customDelete": "Delete",
+  "@customDelete": {
+    "description": "Delete a custom exercise."
+  },
+  "customDeleted": "{name} deleted",
+  "@customDeleted": {
+    "description": "Snackbar after delete.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customUndo": "Undo",
+  "@customUndo": {
+    "description": "Undo a delete."
+  },
+  "customDeleteFailed": "Couldn't delete it",
+  "@customDeleteFailed": {
+    "description": "Delete failed."
+  },
+  "customNotesHeading": "Notes",
+  "@customNotesHeading": {
+    "description": "Detail: notes heading."
+  },
+  "customMuscleChip": "{muscle}, main",
+  "@customMuscleChip": {
+    "description": "Screen reader: a main-muscle chip.",
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "customOtherChip": "{muscle}, other",
+  "@customOtherChip": {
+    "description": "Screen reader: an other-muscle chip.",
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "customCreateNamed": "New exercise “{name}”",
+  "@customCreateNamed": {
+    "description": "Picker: create from the search text.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyTitle": "Body",
+  "@bodyTitle": {
+    "description": "Progress: body card title."
+  },
+  "bodyNone": "No body snapshot yet",
+  "@bodyNone": {
+    "description": "Body card empty state."
+  },
+  "bodyNew": "New snapshot",
+  "@bodyNew": {
+    "description": "Open the body snapshot form."
+  },
+  "bodyFormTitle": "Body snapshot",
+  "@bodyFormTitle": {
+    "description": "Form title."
+  },
+  "bodyHistoryTitle": "Body snapshots",
+  "@bodyHistoryTitle": {
+    "description": "History title."
+  },
+  "bodyWeight": "Weight",
+  "@bodyWeight": {
+    "description": "Field and result label."
+  },
+  "bodyWaist": "Waist",
+  "@bodyWaist": {
+    "description": "Field label."
+  },
+  "bodyNeck": "Neck",
+  "@bodyNeck": {
+    "description": "Field label."
+  },
+  "bodyHip": "Hip",
+  "@bodyHip": {
+    "description": "Field label."
+  },
+  "bodyScaleFat": "Body fat % from a scale (optional)",
+  "@bodyScaleFat": {
+    "description": "Field label."
+  },
+  "bodyTapeHint": "Waist and neck (and hip) give a body-fat estimate",
+  "@bodyTapeHint": {
+    "description": "Form hint."
+  },
+  "bodyActivity": "Activity level",
+  "@bodyActivity": {
+    "description": "Field label."
+  },
+  "bodySave": "Save",
+  "@bodySave": {
+    "description": "Save the snapshot."
+  },
+  "bodyWeightRange": "Enter a weight between {min} and {max}",
+  "@bodyWeightRange": {
+    "description": "Weight out of range.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFieldRange": "Enter a value between {min} and {max}",
+  "@bodyFieldRange": {
+    "description": "A tape or body-fat value out of range.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bodySaveFailed": "Couldn't save the snapshot",
+  "@bodySaveFailed": {
+    "description": "Save failed."
+  },
+  "bodyReplaces": "Saving replaces today's snapshot",
+  "@bodyReplaces": {
+    "description": "Form: one per day."
+  },
+  "bodyBmi": "BMI",
+  "@bodyBmi": {
+    "description": "Result label."
+  },
+  "bodyFat": "Body fat",
+  "@bodyFat": {
+    "description": "Result label."
+  },
+  "bodyLeanMass": "Lean mass",
+  "@bodyLeanMass": {
+    "description": "Result label."
+  },
+  "bodyFfmi": "FFMI",
+  "@bodyFfmi": {
+    "description": "Result label."
+  },
+  "bodyBmr": "BMR",
+  "@bodyBmr": {
+    "description": "Result label."
+  },
+  "bodyTdee": "TDEE",
+  "@bodyTdee": {
+    "description": "Result label."
+  },
+  "bodyCut": "To lose",
+  "@bodyCut": {
+    "description": "Calorie target label."
+  },
+  "bodyMaintain": "To keep",
+  "@bodyMaintain": {
+    "description": "Calorie target label."
+  },
+  "bodyGain": "To gain",
+  "@bodyGain": {
+    "description": "Calorie target label."
+  },
+  "bodyProtein": "Protein",
+  "@bodyProtein": {
+    "description": "Result label."
+  },
+  "bodyKcal": "{n} kcal",
+  "@bodyKcal": {
+    "description": "Calories per day.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyGrams": "{min}–{max} g",
+  "@bodyGrams": {
+    "description": "Protein range per day.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyPct": "{n} %",
+  "@bodyPct": {
+    "description": "A percentage.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFromScale": "from scale",
+  "@bodyFromScale": {
+    "description": "Body fat came from a scale."
+  },
+  "bodyApprox": "approx.",
+  "@bodyApprox": {
+    "description": "An estimate that assumed an input (sex unset)."
+  },
+  "bodyNotAvailable": "not available",
+  "@bodyNotAvailable": {
+    "description": "Screen reader for a dash."
+  },
+  "bodyNeedHeight": "Add your height in Profile",
+  "@bodyNeedHeight": {
+    "description": "Reason: no height."
+  },
+  "bodyNeedAge": "Add your birth year in Profile",
+  "@bodyNeedAge": {
+    "description": "Reason: no birth year."
+  },
+  "bodyNeedTape": "Add waist and neck for body fat",
+  "@bodyNeedTape": {
+    "description": "Reason: no tape measures."
+  },
+  "bodyNeedHip": "Add hip for body fat",
+  "@bodyNeedHip": {
+    "description": "Reason: no hip (women)."
+  },
+  "bodyInconsistent": "These measurements don't give a valid body fat",
+  "@bodyInconsistent": {
+    "description": "Reason: impossible tape values."
+  },
+  "bodyOutOfRange": "A value is outside the usual range",
+  "@bodyOutOfRange": {
+    "description": "Reason: out of range."
+  },
+  "bodyNeedBodyFat": "Needs body fat",
+  "@bodyNeedBodyFat": {
+    "description": "Reason: depends on body fat."
+  },
+  "bodyDeleted": "Snapshot deleted",
+  "@bodyDeleted": {
+    "description": "After delete."
+  },
+  "bodyUndo": "Undo",
+  "@bodyUndo": {
+    "description": "Undo a delete."
+  },
+  "bodyDelete": "Delete snapshot",
+  "@bodyDelete": {
+    "description": "Delete action."
+  },
+  "bodyDeleteFailed": "Couldn't delete it",
+  "@bodyDeleteFailed": {
+    "description": "Delete failed."
+  },
+  "bodyRowFat": "Body fat {amount}",
+  "@bodyRowFat": {
+    "description": "History row.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyCm": "{n} cm",
+  "@bodyCm": {
+    "description": "A length in cm.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyIn": "{n} in",
+  "@bodyIn": {
+    "description": "A length in inches.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenKg": "{n} kilograms",
+  "@spokenKg": {
+    "description": "Screen reader: a mass in kg.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenLb": "{n} pounds",
+  "@spokenLb": {
+    "description": "Screen reader: a mass in lb.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenCm": "{n} centimetres",
+  "@spokenCm": {
+    "description": "Screen reader: a length in cm.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenIn": "{n} inches",
+  "@spokenIn": {
+    "description": "Screen reader: a length in inches.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenPct": "{n} percent",
+  "@spokenPct": {
+    "description": "Screen reader: a percentage.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unitKilograms": "kilograms",
+  "@unitKilograms": {
+    "description": "Screen reader: unit of a field."
+  },
+  "unitPounds": "pounds",
+  "@unitPounds": {
+    "description": "Screen reader: unit of a field."
+  },
+  "unitCentimetres": "centimetres",
+  "@unitCentimetres": {
+    "description": "Screen reader: unit of a field."
+  },
+  "unitInches": "inches",
+  "@unitInches": {
+    "description": "Screen reader: unit of a field."
+  },
+  "unitPercent": "percent",
+  "@unitPercent": {
+    "description": "Screen reader: unit of a field."
+  },
+  "unitCm": "cm",
+  "@unitCm": {
+    "description": "Length unit, short."
+  },
+  "unitIn": "in",
+  "@unitIn": {
+    "description": "Length unit, short."
+  },
+  "fieldInUnit": "{label}, in {unit}",
+  "@fieldInUnit": {
+    "description": "Screen reader: a number field and its unit.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyOpenHistory": "Body, open past snapshots",
+  "@bodyOpenHistory": {
+    "description": "Screen reader: the Body card."
+  },
+  "rangeLabel": "Time range",
+  "@rangeLabel": {
+    "description": "Progress range switch label."
+  },
+  "range4w": "4 weeks",
+  "@range4w": {
+    "description": "Range option."
+  },
+  "range3m": "3 months",
+  "@range3m": {
+    "description": "Range option."
+  },
+  "range1y": "1 year",
+  "@range1y": {
+    "description": "Range option."
+  },
+  "rangeAll": "All",
+  "@rangeAll": {
+    "description": "Range option."
+  },
+  "strengthTitle": "Strength",
+  "@strengthTitle": {
+    "description": "Section title."
+  },
+  "strengthChange": "Change exercise",
+  "@strengthChange": {
+    "description": "Open the exercise list."
+  },
+  "strengthPick": "Show which exercise?",
+  "@strengthPick": {
+    "description": "Exercise list title."
+  },
+  "strengthE1rm": "Estimated 1RM",
+  "@strengthE1rm": {
+    "description": "Chart and summary label."
+  },
+  "strengthBestReps": "Best reps",
+  "@strengthBestReps": {
+    "description": "Chart label for bodyweight exercises."
+  },
+  "strengthBestTime": "Best time",
+  "@strengthBestTime": {
+    "description": "Chart label for timed exercises."
+  },
+  "strengthBest": "Best: {amount}",
+  "@strengthBest": {
+    "description": "Summary: best value.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthBestSet": "Best set: {set}",
+  "@strengthBestSet": {
+    "description": "Summary: best set.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthNoData": "Finish a workout to see your strength here",
+  "@strengthNoData": {
+    "description": "No workouts yet."
+  },
+  "strengthNeedTwo": "Log this lift in 2 workouts to see a trend",
+  "@strengthNeedTwo": {
+    "description": "Fewer than 2 points."
+  },
+  "volumeTitle": "Weekly volume",
+  "@volumeTitle": {
+    "description": "Section title."
+  },
+  "volumeThisWeek": "This week: {amount}",
+  "@volumeThisWeek": {
+    "description": "Volume this week.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "volumeNoData": "No weighted sets in this range",
+  "@volumeNoData": {
+    "description": "No volume."
+  },
+  "bodyTrendsTitle": "Body trends",
+  "@bodyTrendsTitle": {
+    "description": "Section title."
+  },
+  "bodyTrendsNoData": "Save 2 body snapshots to see a trend",
+  "@bodyTrendsNoData": {
+    "description": "Fewer than 2 points."
+  },
+  "bodyFatNeedTwo": "Save body fat in 2 snapshots to see its trend",
+  "@bodyFatNeedTwo": {
+    "description": "Weight has a trend but body fat has fewer than 2 points."
+  },
+  "trendLatest": "{label}: {amount}",
+  "@trendLatest": {
+    "description": "Latest value of a line.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeOverRange": "{change} in this range",
+  "@changeOverRange": {
+    "description": "Change over the range.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSummary": "{title}, {range}: {first} to {last}, {change}",
+  "@chartSummary": {
+    "description": "Screen reader summary of a line chart.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSummaryBars": "{title}, {range}: {weeks} weeks, this week {amount}",
+  "@chartSummaryBars": {
+    "description": "Screen reader summary of the volume bars.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "repsN": "{n} reps",
+  "@repsN": {
+    "description": "A number of reps.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "secondsN": "{n} s",
+  "@secondsN": {
+    "description": "A number of seconds.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "streakDays": "{n, plural, =1{1-day streak} other{{n}-day streak}}",
+  "@streakDays": {
+    "description": "PRG-02 Home chip.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "streakStart": "Start a streak today",
+  "@streakStart": {
+    "description": "PRG-02 Home chip with a streak of 0."
+  },
+  "streakChipHint": "Opens Progress",
+  "@streakChipHint": {
+    "description": "Screen-reader hint for the streak chip."
+  },
+  "adherenceTitle": "Adherence",
+  "@adherenceTitle": {
+    "description": "PRG-02 card title."
+  },
+  "adherenceOf": "{done} of {planned} training days",
+  "@adherenceOf": {
+    "description": "Done of planned training days in the range.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "adherenceNoData": "Not enough data",
+  "@adherenceNoData": {
+    "description": "No planned training days in the range."
+  },
+  "adherenceStreak": "Streak: {n, plural, =1{1 day} other{{n} days}}",
+  "@adherenceStreak": {
+    "description": "Current streak.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adherenceBest": "Best: {n, plural, =1{1 day} other{{n} days}}",
+  "@adherenceBest": {
+    "description": "Best streak ever.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adherenceWeekly": "Each week",
+  "@adherenceWeekly": {
+    "description": "Label above the weekly bars."
+  },
+  "adherenceNoTraining": "No training planned",
+  "@adherenceNoTraining": {
+    "description": "A week with no planned training day."
+  },
+  "adherenceMissedTitle": "Missed days",
+  "@adherenceMissedTitle": {
+    "description": "Heading of the missed-day list."
+  },
+  "adherenceNoMissed": "No missed days",
+  "@adherenceNoMissed": {
+    "description": "Empty missed-day list."
+  },
+  "adherenceMissed": "Missed",
+  "@adherenceMissed": {
+    "description": "Status of a missed day."
+  },
+  "adherenceSkipped": "Skipped",
+  "@adherenceSkipped": {
+    "description": "Status of a skipped day."
+  },
+  "adherenceShowAll": "Show all",
+  "@adherenceShowAll": {
+    "description": "Shows every missed day."
+  },
+  "adherenceWorkout": "Workout",
+  "@adherenceWorkout": {
+    "description": "Name for a deleted workout."
+  },
+  "adherenceMissedRow": "{date} · {workout} · {status}",
+  "@adherenceMissedRow": {
+    "description": "One missed day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "workout": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adherenceSummary": "{title}, {range}: {percent}, {count}. {streak}, {best}",
+  "@adherenceSummary": {
+    "description": "Screen-reader summary of the card.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "adherenceWeeksSummary": "{title}, {range}: {weeks} weeks, {empty} with no training planned, this week {amount}",
+  "@adherenceWeeksSummary": {
+    "description": "Screen-reader summary of the weekly adherence bars.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "empty": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsTitle": "Goals",
+  "@goalsTitle": {
+    "description": "GOL-01 screen 07 title; Progress entry."
+  },
+  "goalsOpen": "Goals",
+  "@goalsOpen": {
+    "description": "Progress entry to the Goals screen."
+  },
+  "goalsNone": "No goals yet",
+  "@goalsNone": {
+    "description": "Goals screen with no goals."
+  },
+  "goalNew": "New goal",
+  "@goalNew": {
+    "description": "Creates a goal."
+  },
+  "goalEditTitle": "Edit goal",
+  "@goalEditTitle": {
+    "description": "Edit form title."
+  },
+  "goalsActive": "Active",
+  "@goalsActive": {
+    "description": "Heading of active goals."
+  },
+  "goalsAchieved": "Achieved",
+  "@goalsAchieved": {
+    "description": "Heading of achieved goals."
+  },
+  "goalAchievedOn": "Achieved {date}",
+  "@goalAchievedOn": {
+    "description": "Row of an achieved goal.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalBodyWeight": "Body weight",
+  "@goalBodyWeight": {
+    "description": "Name of a body weight goal; type option."
+  },
+  "goalStrength": "Strength",
+  "@goalStrength": {
+    "description": "Type option."
+  },
+  "goalTypeLabel": "Goal type",
+  "@goalTypeLabel": {
+    "description": "Label of the type switch."
+  },
+  "goalStrengthName": "{lift} estimated 1RM",
+  "@goalStrengthName": {
+    "description": "Name of a strength goal.",
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPath": "{start} → {current} → {target}",
+  "@goalPath": {
+    "description": "Start, current and target.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPercent": "{n} %",
+  "@goalPercent": {
+    "description": "Progress toward the target.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProjected": "Projected: {date}",
+  "@goalProjected": {
+    "description": "Projected finish date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNotEnoughData": "Not enough data yet: log it 3 times over 2 weeks",
+  "@goalNotEnoughData": {
+    "description": "No projection yet."
+  },
+  "goalNotOnTrack": "Not on track at your current trend",
+  "@goalNotOnTrack": {
+    "description": "Trend never meets the target."
+  },
+  "goalOnPace": "On pace",
+  "@goalOnPace": {
+    "description": "Projection is on or before the deadline."
+  },
+  "goalBehind": "Behind",
+  "@goalBehind": {
+    "description": "Projection is after the deadline."
+  },
+  "goalDeadlinePassed": "Deadline passed",
+  "@goalDeadlinePassed": {
+    "description": "Deadline is before today."
+  },
+  "goalDeadlineOn": "Deadline: {date}",
+  "@goalDeadlineOn": {
+    "description": "A goal deadline.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPinned": "Pinned to Home",
+  "@goalPinned": {
+    "description": "A pinned goal."
+  },
+  "goalActions": "Goal actions",
+  "@goalActions": {
+    "description": "Menu of a goal row."
+  },
+  "goalPin": "Pin to Home",
+  "@goalPin": {
+    "description": "Menu action."
+  },
+  "goalUnpin": "Unpin",
+  "@goalUnpin": {
+    "description": "Menu action."
+  },
+  "goalEdit": "Edit",
+  "@goalEdit": {
+    "description": "Menu action."
+  },
+  "goalMarkAchieved": "Mark achieved",
+  "@goalMarkAchieved": {
+    "description": "Menu action."
+  },
+  "goalDelete": "Delete",
+  "@goalDelete": {
+    "description": "Menu action."
+  },
+  "goalDeleted": "Goal deleted",
+  "@goalDeleted": {
+    "description": "Snackbar after delete."
+  },
+  "goalUndo": "Undo",
+  "@goalUndo": {
+    "description": "Snackbar action."
+  },
+  "goalActionFailed": "Couldn't save that change. Try again.",
+  "@goalActionFailed": {
+    "description": "A failed write."
+  },
+  "goalLift": "Lift",
+  "@goalLift": {
+    "description": "Lift picker label."
+  },
+  "goalPickLift": "Choose a lift",
+  "@goalPickLift": {
+    "description": "Lift picker sheet title; empty picker."
+  },
+  "goalNoLifts": "Log a lift with weight and up to 12 reps first",
+  "@goalNoLifts": {
+    "description": "No lift has an estimated 1RM."
+  },
+  "goalNoWeight": "Save a body snapshot first",
+  "@goalNoWeight": {
+    "description": "No weight yet."
+  },
+  "goalNow": "Now: {amount}",
+  "@goalNow": {
+    "description": "Current value in the form.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTarget": "Target",
+  "@goalTarget": {
+    "description": "Target field label."
+  },
+  "goalTargetInvalid": "Enter a number above 0",
+  "@goalTargetInvalid": {
+    "description": "Bad target."
+  },
+  "goalTargetAlready": "You're already there",
+  "@goalTargetAlready": {
+    "description": "Target equals current."
+  },
+  "goalTargetAbove": "Enter a target above your current value",
+  "@goalTargetAbove": {
+    "description": "Strength target too low."
+  },
+  "goalDeadline": "Deadline",
+  "@goalDeadline": {
+    "description": "Deadline row label."
+  },
+  "goalDeadlineNone": "No deadline",
+  "@goalDeadlineNone": {
+    "description": "No deadline set."
+  },
+  "goalDeadlineSet": "Set deadline",
+  "@goalDeadlineSet": {
+    "description": "Opens the date picker."
+  },
+  "goalDeadlineClear": "Clear deadline",
+  "@goalDeadlineClear": {
+    "description": "Removes the deadline."
+  },
+  "goalSave": "Save goal",
+  "@goalSave": {
+    "description": "Form save button."
+  },
+  "goalSetOne": "Set a goal",
+  "@goalSetOne": {
+    "description": "Home link with no active goals."
+  },
+  "goalCardHint": "Opens Goals",
+  "@goalCardHint": {
+    "description": "Screen-reader hint for the Home goal card."
+  },
+  "goalHomeSummary": "{name}: {path}, {percent}. {projection}",
+  "@goalHomeSummary": {
+    "description": "Screen-reader label of the Home goal card.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTargetBelow": "Enter a target below your current value",
+  "@goalTargetBelow": {
+    "description": "Edited weight-loss target not below current."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "SET-01 heading on Profile."
+  },
+  "settingsUnits": "Units",
+  "@settingsUnits": {
+    "description": "Units row."
+  },
+  "settingsUnitsMetric": "Metric (kg, cm)",
+  "@settingsUnitsMetric": {
+    "description": "Metric choice, in words."
+  },
+  "settingsUnitsImperial": "Imperial (lb, in)",
+  "@settingsUnitsImperial": {
+    "description": "Imperial choice, in words."
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Theme row."
+  },
+  "settingsThemeSystem": "System",
+  "@settingsThemeSystem": {
+    "description": "Theme follows the phone."
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Light theme."
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Dark theme."
+  },
+  "settingsRest": "Default rest",
+  "@settingsRest": {
+    "description": "Default rest row; sheet title."
+  },
+  "settingsRestHint": "For exercises you add to workouts from now on",
+  "@settingsRestHint": {
+    "description": "Under the default rest stepper."
+  },
+  "settingsDone": "Done",
+  "@settingsDone": {
+    "description": "Closes a settings sheet."
+  },
+  "settingsPlates": "Plates",
+  "@settingsPlates": {
+    "description": "Plates row; plates screen title; logger button."
+  },
+  "settingsPlatesSummary": "{bar} bar · {count, plural, =1{1 plate} other{{count} plates}}",
+  "@settingsPlatesSummary": {
+    "description": "Plates row value.",
+    "placeholders": {
+      "bar": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsReminder": "Workout reminder",
+  "@settingsReminder": {
+    "description": "Reminder row; screen title."
+  },
+  "settingsReminderOff": "Off",
+  "@settingsReminderOff": {
+    "description": "Reminder row value when off."
+  },
+  "settingsReminderOn": "On, {time}",
+  "@settingsReminderOn": {
+    "description": "Reminder row value when on.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSaveFailed": "Couldn't save that change. Try again.",
+  "@settingsSaveFailed": {
+    "description": "A failed settings write."
+  },
+  "platesBar": "Bar",
+  "@platesBar": {
+    "description": "Bar weight field."
+  },
+  "platesOwned": "Plates I own",
+  "@platesOwned": {
+    "description": "Heading of plate toggles."
+  },
+  "platesKeepOne": "Keep at least one plate",
+  "@platesKeepOne": {
+    "description": "Turning off the last plate."
+  },
+  "platesPlate": "{weight} plate",
+  "@platesPlate": {
+    "description": "Semantics label of a plate toggle.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "platesFor": "Plates for {weight}",
+  "@platesFor": {
+    "description": "Plates sheet title.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "platesEachSide": "Each side: {plates}",
+  "@platesEachSide": {
+    "description": "Per-side load.",
+    "placeholders": {
+      "plates": {
+        "type": "String"
+      }
+    }
+  },
+  "platesJustBar": "Just the bar",
+  "@platesJustBar": {
+    "description": "No plates needed."
+  },
+  "platesShort": "{amount} short",
+  "@platesShort": {
+    "description": "Closest lighter load.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "platesBelowBar": "Lighter than the bar",
+  "@platesBelowBar": {
+    "description": "Weight below the bar."
+  },
+  "reminderTitle": "{workout} day today",
+  "@reminderTitle": {
+    "description": "Reminder notification title.",
+    "placeholders": {
+      "workout": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderWorkout": "Workout",
+  "@reminderWorkout": {
+    "description": "Reminder name for an unknown workout."
+  },
+  "reminderBody": "Your workout is planned for today.",
+  "@reminderBody": {
+    "description": "Reminder notification body."
+  },
+  "reminderSwitch": "Remind me on training days",
+  "@reminderSwitch": {
+    "description": "Reminder switch."
+  },
+  "reminderTime": "Time",
+  "@reminderTime": {
+    "description": "Reminder time row."
+  },
+  "reminderNeedsNotifications": "Reminders need notifications turned on for RepForge.",
+  "@reminderNeedsNotifications": {
+    "description": "Notifications are off."
+  },
+  "reminderNoCycle": "No cycle yet",
+  "@reminderNoCycle": {
+    "description": "No active cycle: nothing will fire."
+  },
+  "backupTitle": "Backup and sync",
+  "@backupTitle": {
+    "description": "SYN-01 screen 24 title; Profile row."
+  },
+  "backupNever": "Not backed up yet",
+  "@backupNever": {
+    "description": "Nothing backed up so far."
+  },
+  "backupJustNow": "Backed up just now",
+  "@backupJustNow": {
+    "description": "Backed up under a minute ago."
+  },
+  "backupMinutes": "Backed up {n, plural, =1{1 min} other{{n} min}} ago",
+  "@backupMinutes": {
+    "description": "Backed up minutes ago.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "backupHours": "Backed up {n, plural, =1{1 hour} other{{n} hours}} ago",
+  "@backupHours": {
+    "description": "Backed up hours ago.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "backupOn": "Backed up {date}",
+  "@backupOn": {
+    "description": "Backed up on a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupWaiting": "{n, plural, =1{1 change waiting} other{{n} changes waiting}}",
+  "@backupWaiting": {
+    "description": "Changes not yet backed up.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAllDone": "Everything is backed up",
+  "@backupAllDone": {
+    "description": "Nothing waiting."
+  },
+  "exportTitle": "Export my data",
+  "@exportTitle": {
+    "description": "SYN-03: settings row and screen title."
+  },
+  "exportSummary": "Workouts, body and goals as CSV and JSON",
+  "@exportSummary": {
+    "description": "SYN-03: settings row subtitle."
+  },
+  "exportMaking": "Preparing your export: {percent} %",
+  "@exportMaking": {
+    "description": "SYN-03: progress while the zip is made.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSharing": "Choose where to save or send it",
+  "@exportSharing": {
+    "description": "SYN-03: while the share sheet is open."
+  },
+  "exportShared": "Export shared",
+  "@exportShared": {
+    "description": "SYN-03 AC1: shared."
+  },
+  "exportNotShared": "Export not shared. Nothing was lost.",
+  "@exportNotShared": {
+    "description": "SYN-03 AC11: share sheet dismissed or failed."
+  },
+  "exportFailed": "Couldn't make the export. Check free space on your phone and try again.",
+  "@exportFailed": {
+    "description": "SYN-03: the export failed (e.g. low storage)."
+  },
+  "exportContents": "One zip with a spreadsheet (CSV) per kind of data and a full JSON copy. Works offline.",
+  "@exportContents": {
+    "description": "SYN-03 AC2, AC9."
+  },
+  "exportNoPhotos": "Progress photos stay on your phone and aren't included.",
+  "@exportNoPhotos": {
+    "description": "SYN-03 non-goal: photos."
+  },
+  "exportAgain": "Try again",
+  "@exportAgain": {
+    "description": "SYN-03: restart the export."
+  },
+  "exportCancel": "Cancel",
+  "@exportCancel": {
+    "description": "SYN-03 AC10: leave and cancel the export."
+  },
+  "backupNow": "Back up now",
+  "@backupNow": {
+    "description": "Starts a backup."
+  },
+  "backupFailed": "Can't back up right now: will try again",
+  "@backupFailed": {
+    "description": "A backup failed."
+  },
+  "backupOffline": "No connection",
+  "@backupOffline": {
+    "description": "Failure reason."
+  },
+  "backupSignedOut": "Signed out",
+  "@backupSignedOut": {
+    "description": "Failure reason."
+  },
+  "backupServer": "The server is busy",
+  "@backupServer": {
+    "description": "Failure reason."
+  },
+  "backupGuest": "Sign in to back up your training",
+  "@backupGuest": {
+    "description": "Guests never back up."
+  },
+  "restoreTitle": "Backup from {date}",
+  "@restoreTitle": {
+    "description": "SYN-02 restore card title.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreWorkouts": "{n, plural, =0{No workouts} =1{1 workout} other{{n} workouts}}",
+  "@restoreWorkouts": {
+    "description": "Workouts in the backup.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreBody": "Restore it to this phone, or start this phone fresh. Your backup stays in the cloud either way.",
+  "@restoreBody": {
+    "description": "Restore card explanation."
+  },
+  "restoreRestore": "Restore",
+  "@restoreRestore": {
+    "description": "Restores the backup."
+  },
+  "restoreFresh": "Start fresh",
+  "@restoreFresh": {
+    "description": "Starts this phone without the backup."
+  },
+  "restoreNeedsConnection": "Restore needs a connection.",
+  "@restoreNeedsConnection": {
+    "description": "Offline on the restore card."
+  },
+  "restoreFailed": "Couldn't reach your backup.",
+  "@restoreFailed": {
+    "description": "Restore failed."
+  },
+  "restoreTryAgain": "Try again",
+  "@restoreTryAgain": {
+    "description": "Retries the restore."
+  },
+  "restoringHome": "Restoring your history…",
+  "@restoringHome": {
+    "description": "Home line while history loads."
+  },
+  "restoringProgress": "Restoring: {done} of {total}",
+  "@restoringProgress": {
+    "description": "Restore progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "NTF-01 settings page and centre title."
+  },
+  "settingsNotificationsSummary": "{on} of {total} on",
+  "@settingsNotificationsSummary": {
+    "description": "Settings row: how many notification types are on.",
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notifStreakHeader": "Streak nudge",
+  "@notifStreakHeader": {
+    "description": "Settings section."
+  },
+  "notifStreakSwitch": "Nudge me if a workout is still open",
+  "@notifStreakSwitch": {
+    "description": "Streak nudge switch."
+  },
+  "notifStreakHint": "Only on training days, and only with a streak to keep.",
+  "@notifStreakHint": {
+    "description": "Streak nudge hint."
+  },
+  "notifWeeklyHeader": "Weekly report",
+  "@notifWeeklyHeader": {
+    "description": "Settings section."
+  },
+  "notifWeeklySwitch": "Sum up my week",
+  "@notifWeeklySwitch": {
+    "description": "Weekly report switch."
+  },
+  "notifWeeklyHint": "Mondays at {time}",
+  "@notifWeeklyHint": {
+    "description": "When the weekly report arrives.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRestHeader": "Rest timer",
+  "@notifRestHeader": {
+    "description": "Settings section."
+  },
+  "notifRestSwitch": "Alert me when rest ends",
+  "@notifRestSwitch": {
+    "description": "Rest timer notification switch."
+  },
+  "notifRestHint": "Shows when the phone is locked. The in-app timer always runs.",
+  "@notifRestHint": {
+    "description": "Rest timer hint."
+  },
+  "notifQuietHeader": "Quiet hours",
+  "@notifQuietHeader": {
+    "description": "Settings section."
+  },
+  "notifQuietSwitch": "Hold notifications overnight",
+  "@notifQuietSwitch": {
+    "description": "Quiet hours switch."
+  },
+  "notifQuietHint": "Held until quiet hours end; a nudge that would land the next day is skipped. The rest timer still alerts.",
+  "@notifQuietHint": {
+    "description": "Quiet hours hint."
+  },
+  "notifQuietFrom": "From",
+  "@notifQuietFrom": {
+    "description": "Quiet hours start."
+  },
+  "notifQuietTo": "To",
+  "@notifQuietTo": {
+    "description": "Quiet hours end."
+  },
+  "notifBlocked": "Notifications are turned off for RepForge on this phone.",
+  "@notifBlocked": {
+    "description": "Blocked notice."
+  },
+  "centreEmpty": "Nothing yet. Reminders, streak nudges and weekly reports will show here.",
+  "@centreEmpty": {
+    "description": "Empty centre."
+  },
+  "centreNew": "New",
+  "@centreNew": {
+    "description": "Unread marker."
+  },
+  "bellLabel": "{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "@bellLabel": {
+    "description": "Home bell label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifStreakTitle": "{workout} day still open",
+  "@notifStreakTitle": {
+    "description": "Streak nudge title.",
+    "placeholders": {
+      "workout": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStreakBody": "{n, plural, =1{Keep your 1-day streak going.} other{Keep your {n}-day streak going.}}",
+  "@notifStreakBody": {
+    "description": "Streak nudge body.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifWeeklyTitle": "Your week",
+  "@notifWeeklyTitle": {
+    "description": "Weekly report notification title."
+  },
+  "notifWeeklyBody": "Last week: {done} of {planned} workouts, {prs, plural, =0{no PRs} =1{1 PR} other{{prs} PRs}}",
+  "@notifWeeklyBody": {
+    "description": "Weekly report notification body.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      },
+      "prs": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGoalLiftTitle": "Your {lift} goal is drifting",
+  "@notifGoalLiftTitle": {
+    "description": "GOL-02 goal alert title; no values (NFR-04).",
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGoalWeightTitle": "Your body-weight goal is drifting",
+  "@notifGoalWeightTitle": {
+    "description": "GOL-02 goal alert title for body weight."
+  },
+  "notifGoalBody": "Open Goals to adjust its deadline or target.",
+  "@notifGoalBody": {
+    "description": "GOL-02 goal alert body; no values."
+  },
+  "notifGoalHeader": "Goal alerts",
+  "@notifGoalHeader": {
+    "description": "Notifications settings section."
+  },
+  "notifGoalSwitch": "Tell me when a goal drifts",
+  "@notifGoalSwitch": {
+    "description": "Goal alerts switch."
+  },
+  "notifGoalHint": "After the weekly check-in. Check-ins and badges continue either way.",
+  "@notifGoalHint": {
+    "description": "Goal alerts hint."
+  },
+  "goalCheckIns": "Check-ins",
+  "@goalCheckIns": {
+    "description": "Goal row action and screen title."
+  },
+  "goalCheckInsEmpty": "No check-ins yet. Goals are checked every Monday.",
+  "@goalCheckInsEmpty": {
+    "description": "Check-ins empty state."
+  },
+  "goalCheckInWeek": "Week of {date}",
+  "@goalCheckInWeek": {
+    "description": "Check-in row: the week it covers.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalCheckInNoData": "No data yet",
+  "@goalCheckInNoData": {
+    "description": "Check-in with no value."
+  },
+  "goalChangeUp": "+{value} since last check-in",
+  "@goalChangeUp": {
+    "description": "Change since the last check-in, up.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "goalChangeDown": "−{value} since last check-in",
+  "@goalChangeDown": {
+    "description": "Change since the last check-in, down.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNoChange": "No change",
+  "@goalNoChange": {
+    "description": "No change since the last check-in."
+  },
+  "goalDrifting": "Drifting",
+  "@goalDrifting": {
+    "description": "Badge: the goal is drifting."
+  },
+  "goalDriftLater": "{weeks, plural, =1{Projected 1 week later than last week} other{Projected {weeks} weeks later than last week}}",
+  "@goalDriftLater": {
+    "description": "Drift reason (a).",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "goalDriftBehind": "Fell behind your deadline",
+  "@goalDriftBehind": {
+    "description": "Drift reason (b)."
+  },
+  "goalAdjustDeadline": "Adjust deadline",
+  "@goalAdjustDeadline": {
+    "description": "Drift action: edit the deadline."
+  },
+  "goalEditTarget": "Edit target",
+  "@goalEditTarget": {
+    "description": "Drift action: edit the target."
+  },
+  "reportTitle": "Weekly report",
+  "@reportTitle": {
+    "description": "Screen 22 title."
+  },
+  "reportRange": "{from} – {to}",
+  "@reportRange": {
+    "description": "The week's dates.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportThisWeek": "This week so far",
+  "@reportThisWeek": {
+    "description": "Current week label."
+  },
+  "reportWorkouts": "Workouts",
+  "@reportWorkouts": {
+    "description": "Report row."
+  },
+  "reportWorkoutsValue": "{done} of {planned}",
+  "@reportWorkoutsValue": {
+    "description": "Workouts done of planned.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "reportVolume": "Volume",
+  "@reportVolume": {
+    "description": "Report row."
+  },
+  "reportVolumeChange": "{change} vs the week before",
+  "@reportVolumeChange": {
+    "description": "Volume change.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportVolumeNoBefore": "Nothing the week before to compare",
+  "@reportVolumeNoBefore": {
+    "description": "No previous volume."
+  },
+  "reportPrs": "Personal records",
+  "@reportPrs": {
+    "description": "Report row."
+  },
+  "reportStreak": "Streak",
+  "@reportStreak": {
+    "description": "Report row."
+  },
+  "reportDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@reportDays": {
+    "description": "Streak length.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportWeight": "Body weight",
+  "@reportWeight": {
+    "description": "Report row."
+  },
+  "reportWeightNone": "Not logged this week",
+  "@reportWeightNone": {
+    "description": "No weight change."
+  },
+  "reportEmpty": "Nothing planned or done this week.",
+  "@reportEmpty": {
+    "description": "Empty week."
+  },
+  "reportPrevious": "Previous week",
+  "@reportPrevious": {
+    "description": "Button."
+  },
+  "reportNext": "Next week",
+  "@reportNext": {
+    "description": "Button."
+  },
+  "progressThisWeek": "This week",
+  "@progressThisWeek": {
+    "description": "Progress link to the weekly report."
+  },
+  "photosTitle": "Progress photos",
+  "@photosTitle": {
+    "description": "Progress photos screen title and Body card button."
+  },
+  "photosAdd": "Add photo",
+  "@photosAdd": {
+    "description": "Open the camera to add a progress photo."
+  },
+  "photosNone": "No progress photos yet",
+  "@photosNone": {
+    "description": "Progress photos empty state."
+  },
+  "photosPoseLabel": "Pose",
+  "@photosPoseLabel": {
+    "description": "Screen-reader label for the front / side / back choice."
+  },
+  "photosPoseFront": "Front",
+  "@photosPoseFront": {
+    "description": "Photo pose."
+  },
+  "photosPoseSide": "Side",
+  "@photosPoseSide": {
+    "description": "Photo pose."
+  },
+  "photosPoseBack": "Back",
+  "@photosPoseBack": {
+    "description": "Photo pose."
+  },
+  "photosAllOfPose": "All photos · {pose}",
+  "@photosAllOfPose": {
+    "description": "Heading over the grid of photos in one pose.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "photosAddAnother": "Add another to compare",
+  "@photosAddAnother": {
+    "description": "Shown when a pose has one photo."
+  },
+  "photosSelected": "Selected",
+  "@photosSelected": {
+    "description": "Label on the compare side that a thumbnail tap will replace."
+  },
+  "photosPickHint": "Tap a photo below to put it here",
+  "@photosPickHint": {
+    "description": "Shown under the compare pair once a side is selected."
+  },
+  "photosWeight": "Weight {from} → {to}",
+  "@photosWeight": {
+    "description": "Compare stats: weight on each photo's date.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "photosBodyFat": "Body fat {from} → {to}",
+  "@photosBodyFat": {
+    "description": "Compare stats: body fat on each photo's date.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "photosPrivate": "Private to you. Kept on this phone only.",
+  "@photosPrivate": {
+    "description": "Privacy line on the progress photos screen."
+  },
+  "photoLabel": "{pose} photo, {date}",
+  "@photoLabel": {
+    "description": "Screen-reader label for a progress photo.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCompareSide": "{side} photo: {photo}",
+  "@photoCompareSide": {
+    "description": "Screen-reader label for a compare side; side is Earlier or Later.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEarlier": "Earlier",
+  "@photoEarlier": {
+    "description": "Left compare side."
+  },
+  "photoLater": "Later",
+  "@photoLater": {
+    "description": "Right compare side."
+  },
+  "photoMissing": "Photo file missing",
+  "@photoMissing": {
+    "description": "Tile shown when a photo's file was removed by the system."
+  },
+  "photoDelete": "Delete",
+  "@photoDelete": {
+    "description": "Delete a progress photo."
+  },
+  "photoDeleteTitle": "Delete this photo?",
+  "@photoDeleteTitle": {
+    "description": "Confirm dialog title."
+  },
+  "photoDeleteBody": "It is removed from this phone and can't be brought back.",
+  "@photoDeleteBody": {
+    "description": "Confirm dialog body."
+  },
+  "photoDeleteCancel": "Cancel",
+  "@photoDeleteCancel": {
+    "description": "Confirm dialog cancel."
+  },
+  "captureTitle": "{pose} photo",
+  "@captureTitle": {
+    "description": "Camera title, e.g. Front photo.",
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "captureLineUp": "Line up with your last photo",
+  "@captureLineUp": {
+    "description": "Camera hint when a ghost is shown."
+  },
+  "captureTip": "Same spot, same light, morning works best",
+  "@captureTip": {
+    "description": "Camera tip."
+  },
+  "captureClose": "Close camera",
+  "@captureClose": {
+    "description": "Screen-reader label for the camera close button."
+  },
+  "captureShutter": "Take photo",
+  "@captureShutter": {
+    "description": "Screen-reader label for the shutter."
+  },
+  "captureSwitch": "Switch camera",
+  "@captureSwitch": {
+    "description": "Screen-reader label for the switch-camera button."
+  },
+  "captureGhost": "Ghost overlay · last photo {date}",
+  "@captureGhost": {
+    "description": "Toggle that shows the last photo over the camera.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "captureRetake": "Retake",
+  "@captureRetake": {
+    "description": "Discard the photo just taken."
+  },
+  "captureSave": "Save",
+  "@captureSave": {
+    "description": "Save the photo just taken."
+  },
+  "captureReview": "Photo just taken",
+  "@captureReview": {
+    "description": "Screen-reader label for the review image."
+  },
+  "captureDenied": "The camera is off for RepForge. Turn it on in settings to take progress photos.",
+  "@captureDenied": {
+    "description": "Shown when camera permission is denied."
+  },
+  "captureOpenSettings": "Open settings",
+  "@captureOpenSettings": {
+    "description": "Open the app's system settings."
+  },
+  "captureUnavailable": "Camera unavailable",
+  "@captureUnavailable": {
+    "description": "The camera could not start."
+  },
+  "captureTryAgain": "Try again",
+  "@captureTryAgain": {
+    "description": "Retry opening the camera."
+  },
+  "captureNoSpace": "Not enough space on this phone",
+  "@captureNoSpace": {
+    "description": "Save failed: storage full."
+  },
+  "captureSaveFailed": "Couldn't save the photo. Try again.",
+  "@captureSaveFailed": {
+    "description": "Save failed for another reason."
+  },
+  "signOutPhotos": "Progress photos on this phone will be deleted.",
+  "@signOutPhotos": {
+    "description": "Extra line in the sign-out warning when photos exist."
+  },
+  "existingPhotos": "Discarding also deletes progress photos on this phone.",
+  "@existingPhotos": {
+    "description": "Extra line in the guest-data dialog when progress photos exist."
+  },
+  "muscleGroupChest": "Chest",
+  "@muscleGroupChest": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupBack": "Back",
+  "@muscleGroupBack": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupShoulders": "Shoulders",
+  "@muscleGroupShoulders": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupArms": "Arms",
+  "@muscleGroupArms": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupLegs": "Legs",
+  "@muscleGroupLegs": {
+    "description": "PRG-03 muscle group."
+  },
+  "muscleGroupCore": "Core",
+  "@muscleGroupCore": {
+    "description": "PRG-03 muscle group."
+  },
+  "musclesTitle7": "Sets per muscle · last 7 days",
+  "@musclesTitle7": {
+    "description": "Progress card title."
+  },
+  "musclesTitleWeek": "Sets per muscle",
+  "@musclesTitleWeek": {
+    "description": "Weekly report section title."
+  },
+  "musclesEmpty7": "No sets in these 7 days",
+  "@musclesEmpty7": {
+    "description": "Progress card empty state."
+  },
+  "musclesEmptyWeek": "No sets this week",
+  "@musclesEmptyWeek": {
+    "description": "Weekly report section empty state."
+  },
+  "musclesUnder": "under 10",
+  "@musclesUnder": {
+    "description": "Shown next to a group with fewer than 10 sets."
+  },
+  "musclesBar": "{group}, {sets, plural, =1{1 set} other{{sets} sets}}",
+  "@musclesBar": {
+    "description": "Screen-reader label for one group's bar.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesBarUnder": "{group}, {sets, plural, =1{1 set} other{{sets} sets}}, under 10",
+  "@musclesBarUnder": {
+    "description": "Screen-reader label for a group under 10 sets.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesTopFirst": "{group} {sets, plural, =1{1 set} other{{sets} sets}}",
+  "@musclesTopFirst": {
+    "description": "First item of the most-trained summary, e.g. Back 18 sets.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesTopNext": "{group} {sets}",
+  "@musclesTopNext": {
+    "description": "Next item of the most-trained summary, e.g. Chest 16.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesMostTrained": "Most trained: {list}.",
+  "@musclesMostTrained": {
+    "description": "Figure summary for screen readers.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesNotTrained": "Not trained: {list}.",
+  "@musclesNotTrained": {
+    "description": "Figure summary for screen readers.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesNoneTrained": "No muscles trained.",
+  "@musclesNoneTrained": {
+    "description": "Figure summary when nothing was trained."
+  },
+  "musclesFront": "Front",
+  "@musclesFront": {
+    "description": "Caption under the front body figure."
+  },
+  "musclesRear": "Back view",
+  "@musclesRear": {
+    "description": "Caption under the back body figure."
+  },
+  "musclesLegendNone": "None",
+  "@musclesLegendNone": {
+    "description": "Heat legend: no sets."
+  },
+  "musclesLegendLight": "Under 5",
+  "@musclesLegendLight": {
+    "description": "Heat legend."
+  },
+  "musclesLegendMedium": "5 to under 10",
+  "@musclesLegendMedium": {
+    "description": "Heat legend."
+  },
+  "musclesLegendFull": "10+",
+  "@musclesLegendFull": {
+    "description": "Heat legend."
+  },
+  "focusTitle": "Focus next week",
+  "@focusTitle": {
+    "description": "Weekly report tip title."
+  },
+  "focusUnder": "{group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
+  "@focusUnder": {
+    "description": "Weekly report tip.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "add": {
+        "type": "int"
+      }
+    }
+  },
+  "focusAllMet": "Every trained group got 10+ sets.",
+  "@focusAllMet": {
+    "description": "Weekly report tip when every trained group reached 10 sets."
+  },
+  "homeMorning": "Good morning",
+  "@homeMorning": {
+    "description": "Home (UI-01)."
+  },
+  "homeAfternoon": "Good afternoon",
+  "@homeAfternoon": {
+    "description": "Home (UI-01)."
+  },
+  "homeEvening": "Good evening",
+  "@homeEvening": {
+    "description": "Home (UI-01)."
+  },
+  "homeCycle": "{name} cycle",
+  "@homeCycle": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStripNext": "Next",
+  "@homeStripNext": {
+    "description": "Home (UI-01)."
+  },
+  "homeStripThen": "Then",
+  "@homeStripThen": {
+    "description": "Home (UI-01)."
+  },
+  "homeExercises": "{count, plural, =1{1 exercise} other{{count} exercises}}",
+  "@homeExercises": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMore": "+ {count} more",
+  "@homeMore": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLast": "last {set}",
+  "@homeLast": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeight": "Body weight",
+  "@homeWeight": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeightChange": "{change} vs last",
+  "@homeWeightChange": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoValue": "–",
+  "@homeNoValue": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeek": "This week",
+  "@homeWeek": {
+    "description": "Home (UI-01)."
+  },
+  "homeWeekHint": "days done",
+  "@homeWeekHint": {
+    "description": "Home (UI-01)."
+  },
+  "homePrs": "PRs (30 d)",
+  "@homePrs": {
+    "description": "Home (UI-01)."
+  },
+  "homePrsHint": "sets beaten",
+  "@homePrsHint": {
+    "description": "Home (UI-01)."
+  },
+  "restHeadline": "Recovery builds the gains.",
+  "@restHeadline": {
+    "description": "Home (UI-01)."
+  },
+  "restMobility": "10-min mobility flow",
+  "@restMobility": {
+    "description": "Home (UI-01)."
+  },
+  "restMobilityBody": "Hips, hamstrings, upper back",
+  "@restMobilityBody": {
+    "description": "Home (UI-01)."
+  },
+  "restWalk": "Easy walk",
+  "@restWalk": {
+    "description": "Home (UI-01)."
+  },
+  "restWalkBody": "20–30 min keeps blood moving",
+  "@restWalkBody": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshot": "Log a Body Snapshot",
+  "@restSnapshot": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshotNone": "Your first one sets the baseline",
+  "@restSnapshotNone": {
+    "description": "Home (UI-01)."
+  },
+  "restSnapshotAgo": "{days, plural, =0{Last one was today} =1{Last one was yesterday} other{Last one was {days} days ago}}",
+  "@restSnapshotAgo": {
+    "description": "Home (UI-01).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "loggerSetsDone": "{done} of {total} sets",
+  "@loggerSetsDone": {
+    "description": "UI-02.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "loggerOpenExercise": "Opens exercise details",
+  "@loggerOpenExercise": {
+    "description": "UI-02."
+  },
+  "reportPerfect": "Perfect week",
+  "@reportPerfect": {
+    "description": "UI-02."
+  },
+  "settingsTraining": "Training",
+  "@settingsTraining": {
+    "description": "UI-02."
+  },
+  "settingsApp": "App",
+  "@settingsApp": {
+    "description": "UI-02."
+  },
+  "goalTypeStrength": "Strength",
+  "@goalTypeStrength": {
+    "description": "UI-03."
+  },
+  "goalTypeBody": "Body",
+  "@goalTypeBody": {
+    "description": "UI-03."
+  },
+  "centreToday": "Today",
+  "@centreToday": {
+    "description": "UI-03."
+  },
+  "centreThisWeek": "This week",
+  "@centreThisWeek": {
+    "description": "UI-03."
+  },
+  "centreEarlier": "Earlier",
+  "@centreEarlier": {
+    "description": "UI-03."
+  },
+  "backupPhoneFirst": "Workouts save on your phone first, so you can log with no signal. They upload the next time you are online.",
+  "@backupPhoneFirst": {
+    "description": "UI-03."
+  },
+  "backupNoneWaiting": "No changes waiting",
+  "@backupNoneWaiting": {
+    "description": "UI-03."
+  },
+  "deleteTitle": "Delete account and data",
+  "@deleteTitle": {
+    "description": "DEL-01."
+  },
+  "deleteTitleGuest": "Delete my data",
+  "@deleteTitleGuest": {
+    "description": "DEL-01."
+  },
+  "deleteWhat": "This deletes",
+  "@deleteWhat": {
+    "description": "DEL-01."
+  },
+  "deleteItemBackup": "Your backup in the cloud",
+  "@deleteItemBackup": {
+    "description": "DEL-01."
+  },
+  "deleteItemWorkouts": "Every workout, plan and custom exercise",
+  "@deleteItemWorkouts": {
+    "description": "DEL-01."
+  },
+  "deleteItemBody": "Body data and settings",
+  "@deleteItemBody": {
+    "description": "DEL-01."
+  },
+  "deleteItemGoals": "Goals and check-ins",
+  "@deleteItemGoals": {
+    "description": "DEL-01."
+  },
+  "deleteItemPhotos": "Progress photos on this phone",
+  "@deleteItemPhotos": {
+    "description": "DEL-01."
+  },
+  "deleteItemSignIn": "Your sign-in to RepForge",
+  "@deleteItemSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteItemActive": "The workout you have in progress",
+  "@deleteItemActive": {
+    "description": "DEL-01."
+  },
+  "deleteForever": "It can't be undone.",
+  "@deleteForever": {
+    "description": "DEL-01."
+  },
+  "deleteExportFirst": "Want a copy? Export it first.",
+  "@deleteExportFirst": {
+    "description": "DEL-01."
+  },
+  "deleteWord": "DELETE",
+  "@deleteWord": {
+    "description": "DEL-01."
+  },
+  "deleteConfirmNext": "Next you sign in again to confirm it's you.",
+  "@deleteConfirmNext": {
+    "description": "DEL-01."
+  },
+  "deleteConfirm": "Delete everything",
+  "@deleteConfirm": {
+    "description": "DEL-01."
+  },
+  "deleteConfirmGuest": "Delete my data",
+  "@deleteConfirmGuest": {
+    "description": "DEL-01."
+  },
+  "deleteOffline": "You need a connection to delete your account. Nothing more was deleted.",
+  "@deleteOffline": {
+    "description": "DEL-01."
+  },
+  "deleteWrongPassword": "Wrong password. Nothing more was deleted.",
+  "@deleteWrongPassword": {
+    "description": "DEL-01."
+  },
+  "deleteWrongAccount": "That's a different account. Choose the one you're signed in with.",
+  "@deleteWrongAccount": {
+    "description": "DEL-01."
+  },
+  "deleteNotConfirmed": "Couldn't confirm it's you. Nothing more was deleted. Try again.",
+  "@deleteNotConfirmed": {
+    "description": "DEL-01."
+  },
+  "deleteNeedsSignIn": "Sign in to the account you were deleting to finish. If you can't, signing out erases this phone only.",
+  "@deleteNeedsSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteSignIn": "Sign in",
+  "@deleteSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteIncomplete": "Deleting didn't finish. Try again to delete the rest.",
+  "@deleteIncomplete": {
+    "description": "DEL-01."
+  },
+  "deleteUnfinished": "An account deletion on this phone didn't finish. Backup is stopped until it does.",
+  "@deleteUnfinished": {
+    "description": "DEL-01."
+  },
+  "deleteSignOut": "An account deletion isn't finished: what is left of that backup and sign-in stays.",
+  "@deleteSignOut": {
+    "description": "DEL-01."
+  },
+  "deleteFinish": "Finish deleting",
+  "@deleteFinish": {
+    "description": "DEL-01."
+  },
+  "deleteBackupStopped": "Backup is stopped: an account deletion isn't finished",
+  "@deleteBackupStopped": {
+    "description": "DEL-01."
+  },
+  "deleteType": "Type {word} to confirm",
+  "@deleteType": {
+    "description": "DEL-01.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerPosition": "Exercise {n} of {total}",
+  "@loggerPosition": {"description": "UI-04.", "placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "loggerNext": "Next: {name}",
+  "@loggerNext": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}}},
+  "loggerPrevious": "Previous: {name}",
+  "@loggerPrevious": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}}},
+  "loggerMovedTo": "{name}, exercise {n} of {total}",
+  "@loggerMovedTo": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}, "n": {"type": "int"}, "total": {"type": "int"}}},
+  "loggerShowAll": "Show all exercises",
+  "@loggerShowAll": {"description": "UI-04."},
+  "loggerShowOne": "Show one exercise",
+  "@loggerShowOne": {"description": "UI-04."},
+  "summaryEffort": "How hard was it?",
+  "@summaryEffort": {
+    "description": "LOG-06."
+  },
+  "summaryEffort1": "Very easy",
+  "@summaryEffort1": {
+    "description": "LOG-06."
+  },
+  "summaryEffort2": "Easy",
+  "@summaryEffort2": {
+    "description": "LOG-06."
+  },
+  "summaryEffort3": "Moderate",
+  "@summaryEffort3": {
+    "description": "LOG-06."
+  },
+  "summaryEffort4": "Hard",
+  "@summaryEffort4": {
+    "description": "LOG-06."
+  },
+  "summaryEffort5": "All out",
+  "@summaryEffort5": {
+    "description": "LOG-06."
+  },
+  "summaryEffortChoice": "{n} {word}",
+  "@summaryEffortChoice": {"description": "LOG-06.", "placeholders": {"n": {"type": "int"}, "word": {"type": "String"}}},
+  "goalBodyFat": "Body fat",
+  "@goalBodyFat": {
+    "description": "GOL-03."
+  },
+  "goalHabit": "Workouts done",
+  "@goalHabit": {
+    "description": "GOL-03."
+  },
+  "goalTypeHabit": "Habit",
+  "@goalTypeHabit": {
+    "description": "GOL-03."
+  },
+  "goalNoBodyFat": "Save a body snapshot with your waist, neck and (for women) hips, or a scale body fat reading, first",
+  "@goalNoBodyFat": {
+    "description": "GOL-03."
+  },
+  "goalHabitHint": "Counts every workout you finish from now on.",
+  "@goalHabitHint": {
+    "description": "GOL-03."
+  },
+  "goalUnitPercent": "percent",
+  "@goalUnitPercent": {
+    "description": "GOL-03."
+  },
+  "goalUnitWorkouts": "workouts",
+  "@goalUnitWorkouts": {
+    "description": "GOL-03."
+  },
+  "goalTargetTooHigh": "Enter less than 100 %",
+  "@goalTargetTooHigh": {
+    "description": "GOL-03."
+  },
+  "goalPercentValue": "{n} %",
+  "@goalPercentValue": {"description": "GOL-03.", "placeholders": {"n": {"type": "String"}}},
+  "goalWorkouts": "{n, plural, =1{1 workout} other{{n} workouts}}",
+  "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}},
+  "authGoogleNotSetUp": "Google sign-in isn't set up in this build. Use email, or skip for now.",
+  "@authGoogleNotSetUp": {
+    "description": "AUTH-01: no Google client id in the build."
   }
 }

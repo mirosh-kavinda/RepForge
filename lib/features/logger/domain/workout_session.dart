@@ -4,6 +4,19 @@ import '../../workout/domain/workout_template.dart';
 
 part 'workout_session.freezed.dart';
 
+// LOG-04: warm-ups count nowhere; drop sets count in volume and muscle sets
+// but never as strength (PRs, e1RM, Ghost targets).
+enum SetKind { working, warmUp, drop }
+
+// LOG-04 AC1: what a set not logged yet will be logged as.
+@freezed
+abstract class SetMark with _$SetMark {
+  const factory SetMark({
+    @Default(SetKind.working) SetKind kind,
+    @Default(false) bool toFailure,
+  }) = _SetMark;
+}
+
 // One exercise row of a workout, copied from the template at start so later
 // template or library changes don't touch it (WKT-02 edge).
 @freezed
@@ -23,6 +36,10 @@ abstract class SessionExercise with _$SessionExercise {
     // LOG-03: rest after its sets, and the superset group it belongs to.
     @Default(120) int restSec,
     String? superset,
+    // LOG-04 AC6: this workout's note on the exercise.
+    String? note,
+    // LOG-04 AC1: by set number, for sets not logged yet.
+    @Default(<int, SetMark>{}) Map<int, SetMark> marks,
   }) = _SessionExercise;
 }
 
@@ -40,6 +57,8 @@ abstract class LoggedSet with _$LoggedSet {
     int? seconds,
     // LOG-02: stored at Finish; worked out on screen while in progress.
     @Default(false) bool isPr,
+    @Default(SetKind.working) SetKind kind,
+    @Default(false) bool toFailure,
   }) = _LoggedSet;
 }
 
@@ -62,6 +81,10 @@ abstract class WorkoutSession with _$WorkoutSession {
     DateTime? endedAt,
     // LOG-03: the rest in progress, if any (rules in rest_timer.dart).
     Rest? rest,
+    // LOG-05: added on the summary after Finish.
+    String? note,
+    // LOG-06: 1–5, or null.
+    int? effort,
   }) = _WorkoutSession;
 
   List<LoggedSet> setsOf(String rowId) => [

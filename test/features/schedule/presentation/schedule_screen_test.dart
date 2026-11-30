@@ -224,8 +224,7 @@ void main() {
         workouts: starters.where((w) => w.name != 'Legs').toList(),
         openSchedule: false,
       );
-      expect(find.textContaining('Day 3 of 3'), findsOneWidget);
-      expect(find.textContaining('Workout deleted'), findsOneWidget);
+      expect(find.text('Day 3 of 3 · Workout deleted'), findsOneWidget);
     });
   });
 

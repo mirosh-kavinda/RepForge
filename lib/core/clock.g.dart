@@ -106,3 +106,54 @@ abstract class _$Today extends $Notifier<DateTime> {
     element.handleCreate(ref, build);
   }
 }
+
+@ProviderFor(HourOfDay)
+final hourOfDayProvider = HourOfDayProvider._();
+
+final class HourOfDayProvider extends $NotifierProvider<HourOfDay, int> {
+  HourOfDayProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'hourOfDayProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$hourOfDayHash();
+
+  @$internal
+  @override
+  HourOfDay create() => HourOfDay();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$hourOfDayHash() => r'40e10b3a09c42062482bc2fb15666da2950191cb';
+
+abstract class _$HourOfDay extends $Notifier<int> {
+  int build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<int, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<int, int>,
+              int,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

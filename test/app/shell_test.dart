@@ -7,16 +7,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/app.dart';
 import 'package:repforge/app/l10n/generated/app_localizations.dart';
 import 'package:repforge/features/home/presentation/home_screen.dart';
+import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/library/presentation/library_screen.dart';
 import 'package:repforge/features/progress/presentation/progress_screen.dart';
 import 'package:repforge/features/schedule/presentation/schedule_screen.dart';
 import 'package:repforge/features/settings/presentation/profile_screen.dart';
 
+import '../features/workout/fakes.dart';
 import '../helpers/app_overrides.dart';
 
 Future<void> pumpApp(WidgetTester tester) async {
   await tester.pumpWidget(
-    ProviderScope(overrides: signedInOverrides(), child: const RepForgeApp()),
+    ProviderScope(
+      overrides: [
+        ...signedInOverrides(),
+        // EXL-01: the Library tab searches the catalog.
+        exerciseCatalogProvider.overrideWith((ref) async => FakeCatalog()),
+      ],
+      child: const RepForgeApp(),
+    ),
   );
   await tester.pumpAndSettle();
 }
@@ -32,9 +41,9 @@ void main() {
       final l10n = AppLocalizations.of(context);
       expect(l10n.localeName, 'en');
       expect(l10n.appTitle, 'RepForge');
-      expect(find.text(l10n.appTitle), findsOneWidget);
 
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.onGenerateTitle!(context), l10n.appTitle);
       expect(app.supportedLocales, [const Locale('en')]);
     });
 

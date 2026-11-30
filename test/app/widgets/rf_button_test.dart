@@ -4,6 +4,7 @@ import 'package:repforge/app/theme/rf_theme.dart';
 import 'package:repforge/app/theme/rf_tokens.dart';
 import 'package:repforge/app/widgets/rf_button.dart';
 
+import '../../helpers/contrast.dart';
 import '../../helpers/pump_themed.dart';
 
 Color? fillOf(WidgetTester tester) {
@@ -42,6 +43,24 @@ void main() {
       );
       expect(tester.getSize(find.byKey(RfButton.surfaceKey)).height, 44);
       expect(tester.getSize(find.byType(RfButton)).height, 48);
+    });
+
+    testWidgets('UI-01 AC9 fills a given width, else fits its label', (
+      tester,
+    ) async {
+      await pumpThemed(tester, RfButton(label: 'Go', onPressed: () {}));
+      expect(
+        tester.getSize(find.byKey(RfButton.surfaceKey)).width,
+        lessThan(120),
+      );
+      await pumpThemed(
+        tester,
+        SizedBox(
+          width: 300,
+          child: RfButton(label: 'Go', onPressed: () {}),
+        ),
+      );
+      expect(tester.getSize(find.byKey(RfButton.surfaceKey)).width, 300);
     });
 
     testWidgets('AC8 pressed darkens the fill by 8 % lightness', (
@@ -142,4 +161,12 @@ void main() {
       await gesture.up();
     });
   });
+
+  for (final b in Brightness.values) {
+    test('DEL-01 AC1 danger text passes AA (${b.name})', () {
+      final c = b == Brightness.dark ? RfColors.dark : RfColors.light;
+      expect(contrastRatio(c.onSolid, c.missedFill), greaterThanOrEqualTo(4.5));
+      expect(contrastRatio(c.missedInk, c.surface), greaterThanOrEqualTo(4.5));
+    });
+  }
 }

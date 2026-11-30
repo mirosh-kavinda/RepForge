@@ -11,16 +11,20 @@ SetValues _of(LoggedSet s) => (kg: s.kg, reps: s.reps, seconds: s.seconds);
 
 // LOG-01 AC2, AC4, LOG-02 AC5: the suggested target from last time, else the
 // last set logged in this row now, else the template's target.
+// LOG-04: a set that isn't a warm-up never takes a warm-up's values.
 SetValues prefill(
   SessionExercise row,
   int setNo, {
   required List<LoggedSet> loggedInRow,
   required Map<int, SetValues> targets,
+  SetKind kind = SetKind.working,
 }) {
   if (targets[setNo] case final t?) return t;
   final earlier = [
     for (final s in loggedInRow)
-      if (s.setNo < setNo) s,
+      if (s.setNo < setNo &&
+          (kind == SetKind.warmUp || s.kind != SetKind.warmUp))
+        s,
   ]..sort((a, b) => a.setNo.compareTo(b.setNo));
   if (earlier.isNotEmpty) return _of(earlier.last);
   final timed = row.kind == TargetKind.time;
@@ -32,8 +36,15 @@ SetValues prefill(
 }
 
 // AC6: a row shows its planned sets, or more if more were logged.
-int setCount(SessionExercise row, List<LoggedSet> loggedInRow) =>
-    loggedInRow.fold(row.plannedSets, (n, s) => math.max(n, s.setNo));
+// LOG-04 AC5: last time's warm-ups and drop sets come on top of them.
+int setCount(
+  SessionExercise row,
+  List<LoggedSet> loggedInRow, {
+  Map<int, LoggedSet> last = const {},
+}) => loggedInRow.fold(
+  row.plannedSets + last.values.where((s) => s.kind != SetKind.working).length,
+  (n, s) => math.max(n, s.setNo),
+);
 
 const _kgStep = 2.5;
 const _lbStep = 5.0;

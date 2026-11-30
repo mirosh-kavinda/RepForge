@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/app.dart';
 import 'package:repforge/app/theme/rf_scales.dart';
+import 'package:repforge/app/widgets/rf_stepper.dart';
 import 'package:repforge/core/clock.dart';
 import 'package:repforge/core/metrics/units.dart';
 import 'package:repforge/features/home/presentation/today_card.dart';
@@ -10,11 +11,14 @@ import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/library/presentation/exercise_picker_screen.dart';
 import 'package:repforge/features/logger/domain/workout_session.dart';
 import 'package:repforge/features/logger/presentation/logger_screen.dart';
+import 'package:repforge/features/logger/presentation/set_row.dart';
+import 'package:repforge/features/logger/presentation/summary_screen.dart';
 import 'package:repforge/features/schedule/domain/cycle.dart';
 import 'package:repforge/features/schedule/domain/day_record.dart';
 import 'package:repforge/features/workout/domain/workout_template.dart';
 
 import '../../../helpers/app_overrides.dart';
+import '../../../helpers/pump_themed.dart';
 import '../../schedule/fake_cycle_repository.dart';
 import '../../schedule/fake_day_record_repository.dart';
 import '../../workout/fakes.dart';
@@ -85,7 +89,7 @@ Future<void> openLogger(
 }) async {
   tester.view
     ..devicePixelRatio = 1
-    ..physicalSize = const Size(390, 844);
+    ..physicalSize = const Size(390, 1100);
   addTearDown(tester.view.reset);
   days = FakeDayRecordRepository(records);
   sessions = FakeSessionRepository(days: days, last: last, active: active)
@@ -112,7 +116,14 @@ Future<void> openLogger(
   );
   await tester.pumpAndSettle();
   if (start) {
+    await tester.ensureVisible(find.byKey(TodayCard.startKey));
+    await tester.pump();
     await tester.tap(find.byKey(TodayCard.startKey));
+    await tester.pumpAndSettle();
+  }
+  // These tests are about the full list (UI-04 AC4).
+  if (find.byKey(LoggerScreen.viewKey).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(LoggerScreen.viewKey));
     await tester.pumpAndSettle();
   }
 }
@@ -190,6 +201,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Resume workout'), findsOneWidget);
       expect(find.text('Start workout'), findsNothing);
+      await tester.ensureVisible(find.byKey(TodayCard.startKey));
+      await tester.pump();
       await tester.tap(find.byKey(TodayCard.startKey));
       await tester.pumpAndSettle();
       expect(sessions.active!.sets, hasLength(1));
@@ -290,6 +303,8 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(find.byKey(LoggerScreen.addExerciseKey));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(LoggerScreen.addExerciseKey));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Leg Press'));
@@ -332,8 +347,12 @@ void main() {
       await tester.tap(find.byKey(LoggerScreen.finishKey));
       await tester.pumpAndSettle();
       expect(find.byType(LoggerScreen), findsNothing);
-      expect(sessions.finished.single.sets, hasLength(1));
+      expect(sessions.finishedList.single.sets, hasLength(1));
       expect(days.all.single.status, DayStatus.done);
+      // LOG-05 AC1: through the summary.
+      expect(find.byType(SummaryScreen), findsOneWidget);
+      await tester.tap(find.byKey(SummaryScreen.doneKey));
+      await tester.pumpAndSettle();
       expect(find.text('Done'), findsOneWidget);
       expect(find.text('Start workout'), findsNothing);
       handle.dispose();
@@ -411,6 +430,29 @@ void main() {
       );
       handle.dispose();
     });
+
+    for (final (width, shared) in [(600.0, true), (240.0, false)]) {
+      testWidgets('UI-01 AC11 steppers share a line only if they fit, $width', (
+        tester,
+      ) async {
+        await pumpThemed(
+          tester,
+          SizedBox(
+            width: width,
+            child: SetSteppers(
+              row: const SessionExercise(id: 'r', exerciseId: 'x', name: 'X'),
+              values: (kg: 100, reps: 8, seconds: null),
+              units: UnitSystem.metric,
+              onChanged: (_) {},
+            ),
+          ),
+          size: Size(width + 32, 800),
+        );
+        expect(tester.takeException(), isNull);
+        double top(int i) => tester.getTopLeft(find.byType(RfStepper).at(i)).dy;
+        expect(top(0) == top(1), shared);
+      });
+    }
 
     testWidgets('NFR-06 set rows fit at 200 % text with 48 dp controls', (
       tester,
@@ -577,7 +619,19 @@ void main() {
         },
       );
       expect(find.textContaining('Last: 110 kg'), findsOneWidget);
-      expect(find.textContaining('Last:'), findsNWidgets(2), reason: 'set 2');
+      // Set 2 had no set last time: no ghost line on it.
+      expect(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) =>
+                w is SetRow &&
+                w.row.exerciseId == 'Barbell_Squat' &&
+                w.setNo == 2,
+          ),
+          matching: find.textContaining('Last:'),
+        ),
+        findsNothing,
+      );
       await tester.scrollUntilVisible(
         find.text('Last: 40 s'),
         200,

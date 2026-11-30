@@ -6,6 +6,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../body/data/providers.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_user.dart';
 import 'auth_messages.dart';
@@ -60,6 +61,8 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     final state = ref.watch(signInControllerProvider);
+    // Loaded before a sign-in can reach the guest-data dialog (BOD-02 AC11).
+    ref.watch(hasProgressPhotosProvider);
     final busy = state.busy != null;
     final message = authMessage(l10n, state.failure);
     final offerGoogle = switch (state.failure) {

@@ -188,4 +188,49 @@ void main() {
       expect(prSets([b], history), {b.id});
     });
   });
+
+  group('LOG-04 kinds in the Ghost Set and PRs', () {
+    test(
+      'AC5 warm-ups and drops come back as they were; working ones progress',
+      () {
+        final last = {
+          1: s(1, 40, reps: 10).copyWith(kind: SetKind.warmUp),
+          2: s(2, 80, reps: 10),
+          3: s(3, 80, reps: 10),
+          4: s(4, 60, reps: 8).copyWith(kind: SetKind.drop),
+        };
+        final t = targets(bench, last, UnitSystem.metric);
+        expect(t[1], (kg: 40.0, reps: 10, seconds: null));
+        // Working sets were all at the top: up a step, back to the bottom.
+        expect(t[2], (kg: 82.5, reps: 6, seconds: null));
+        expect(t[3], (kg: 82.5, reps: 6, seconds: null));
+        expect(t[4], (kg: 60.0, reps: 8, seconds: null));
+      },
+    );
+
+    test('AC5 a low-rep warm-up does not hold the working sets back', () {
+      final last = {
+        1: s(1, 40, reps: 3).copyWith(kind: SetKind.warmUp),
+        2: s(2, 80, reps: 10),
+      };
+      expect(targets(bench, last, UnitSystem.metric)[2]!.kg, 82.5);
+    });
+
+    test('AC3 AC4 only working sets are PRs or have to be beaten', () {
+      final history = [
+        s(1, 100, reps: 5),
+        s(2, 140, reps: 5).copyWith(kind: SetKind.drop),
+        s(3, 150, reps: 5).copyWith(kind: SetKind.warmUp),
+      ];
+      final heavy = s(1, 110, reps: 5);
+      final dropHeavy = s(2, 200, reps: 5).copyWith(kind: SetKind.drop);
+      final warm = s(3, 200, reps: 5).copyWith(kind: SetKind.warmUp);
+      expect(prSets([heavy, dropHeavy, warm], history), {heavy.id});
+    });
+
+    test('edge history of only warm-ups: nothing to beat yet', () {
+      final history = [s(1, 40, reps: 10).copyWith(kind: SetKind.warmUp)];
+      expect(prSets([s(1, 100, reps: 5)], history), isEmpty);
+    });
+  });
 }

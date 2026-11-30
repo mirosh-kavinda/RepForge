@@ -37,3 +37,16 @@ class Today extends _$Today {
 
   void _refresh() => state = _read();
 }
+
+// The phone's hour, re-read on resume (UI-01 AC3).
+@riverpod
+class HourOfDay extends _$HourOfDay {
+  @override
+  int build() {
+    final listener = AppLifecycleListener(
+      onResume: () => state = ref.read(clockProvider)().hour,
+    );
+    ref.onDispose(listener.dispose);
+    return ref.read(clockProvider)().hour;
+  }
+}

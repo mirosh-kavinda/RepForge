@@ -111,6 +111,35 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     calls.add('signOut');
+    await onWipe?.call();
+    emit(null);
+    onChoice?.call(false);
+  }
+
+  // Stands in for the local wipe.
+  Future<void> Function()? onWipe;
+  // Runs inside deleteSignIn, e.g. to end the session.
+  void Function()? onDeleteSignIn;
+  var state = AccountState.exists;
+
+  @override
+  Future<AccountState> accountState() async => state;
+
+  @override
+  Future<AuthFailure?> reauthenticate({String? password}) =>
+      _record('reauth:${password ?? ''}');
+
+  @override
+  Future<AuthFailure?> deleteSignIn(String uid) async {
+    final failure = await _record('deleteSignIn:$uid');
+    onDeleteSignIn?.call();
+    return failure;
+  }
+
+  @override
+  Future<void> eraseGuest() async {
+    await _record('eraseGuest');
+    await onWipe?.call();
     emit(null);
     onChoice?.call(false);
   }

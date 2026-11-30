@@ -8,11 +8,13 @@ import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../core/clock.dart';
 import '../../../core/ids.dart';
 import '../../library/data/providers.dart';
 import '../../library/domain/exercise.dart';
+import '../../library/presentation/pose_art.dart';
 import '../../logger/data/providers.dart';
 import '../../logger/domain/logger_rules.dart';
 import '../../schedule/data/providers.dart';
@@ -25,6 +27,8 @@ import '../../schedule/presentation/weekday_labels.dart';
 import '../../schedule/presentation/workout_pick_sheet.dart';
 import '../../workout/data/providers.dart';
 import '../../workout/domain/workout_template.dart';
+import 'rest_tips.dart';
+import 'today_plan.dart';
 
 // Home, screen 01 / 15: today in the active cycle with Mark done / Undo, the
 // missed line, what is next, and the rest-day variant (SCH-02 AC1–AC3, AC8, AC9).
@@ -294,6 +298,8 @@ class _TodayCardState extends ConsumerState<TodayCard> {
         status == DayStatus.unplannedRest ||
         status == DayStatus.moved) {
       children = [
+        const RfArt(RfArtwork.heroRest),
+        const SizedBox(height: RfSpace.s12),
         Semantics(
           header: true,
           child: Text(
@@ -316,6 +322,9 @@ class _TodayCardState extends ConsumerState<TodayCard> {
         ?actionsButton(),
         const SizedBox(height: RfSpace.s12),
         next,
+        const SizedBox(height: RfSpace.s12),
+        Text(l10n.restHeadline, style: t.labelStrong),
+        const RestTips(),
       ];
     } else {
       final done = a.today.doneToday;
@@ -328,16 +337,41 @@ class _TodayCardState extends ConsumerState<TodayCard> {
         DayRecord(workoutId: _?) => l10n.homeSwappedFrom(name(day.workoutId)),
         _ => null,
       };
+      final planned = template == null || template.exercises.isEmpty
+          ? null
+          : template;
       children = [
-        Semantics(
-          header: true,
-          child: Text(
-            weekday == null
-                ? l10n.homeToday(i + 1, total, name(shown))
-                : l10n.homeWeekdayToday(weekday, name(shown)),
-            style: t.heading,
-          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      weekday == null
+                          ? l10n.homeToday(i + 1, total, name(shown))
+                          : l10n.homeWeekdayToday(weekday, name(shown)),
+                      style: t.heading,
+                    ),
+                  ),
+                  if (planned != null)
+                    line(planMeta(l10n, planned), c.textMuted),
+                ],
+              ),
+            ),
+            if (planned != null) ...[
+              const SizedBox(width: RfSpace.s8),
+              ExercisePoseById(
+                planned.exercises.first.exerciseId,
+                size: RfSize.poseLg,
+              ),
+            ],
+          ],
         ),
+        if (planned != null && !done && !skipped) TodayPlan(workout: planned),
         if (swappedLine != null) line(swappedLine, c.textSecondary),
         if (a.today.missedDays > 0)
           line(l10n.homeMissed(a.today.missedDays, name(shown)), c.missedInk),
@@ -409,6 +443,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
       padding: const EdgeInsets.all(RfSpace.s16),
       decoration: BoxDecoration(
         color: c.surface,
+        border: Border.all(color: c.border),
         borderRadius: BorderRadius.circular(RfRadius.lg),
       ),
       child: Column(

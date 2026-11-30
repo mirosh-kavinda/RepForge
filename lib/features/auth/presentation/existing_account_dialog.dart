@@ -5,21 +5,32 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/widgets/rf_button.dart';
 
 // AC8: null = cancelled (stay a guest), true = keep, false = discard.
-Future<bool?> showExistingAccountDialog(BuildContext context) =>
-    showDialog<bool>(
-      context: context,
-      builder: (context) => const ExistingAccountDialog(),
-    );
+// BOD-02 AC11: discarding also deletes progress photos, so it says so.
+Future<bool?> showExistingAccountDialog(
+  BuildContext context, {
+  bool photos = false,
+}) => showDialog<bool>(
+  context: context,
+  builder: (context) => ExistingAccountDialog(photos: photos),
+);
 
 class ExistingAccountDialog extends StatelessWidget {
-  const ExistingAccountDialog({super.key});
+  const ExistingAccountDialog({this.photos = false, super.key});
+
+  final bool photos;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(l10n.existingTitle),
-      content: SingleChildScrollView(child: Text(l10n.existingBody)),
+      content: SingleChildScrollView(
+        child: Text(
+          photos
+              ? '${l10n.existingBody} ${l10n.existingPhotos}'
+              : l10n.existingBody,
+        ),
+      ),
       actionsOverflowDirection: VerticalDirection.down,
       actions: [
         SizedBox(

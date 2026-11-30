@@ -14,6 +14,8 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSCameraUsageDescription</key>
+	<string>RepForge uses the camera for progress photos. They stay on this phone.</string>
 	<key>CFBundleName</key>
 	<string>RepForge</string>
 	<key>CFBundlePackageType</key>

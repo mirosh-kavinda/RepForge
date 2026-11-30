@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/l10n/generated/app_localizations.dart';
+import '../../../app/theme/rf_scales.dart';
+import '../../auth/presentation/pending_deletion_banner.dart';
+import '../../auth/presentation/restore_card.dart';
 import '../../auth/presentation/verify_email_banner.dart';
+import '../../goals/data/providers.dart';
+import '../../goals/presentation/goal_card.dart';
 import '../../schedule/data/providers.dart';
+import 'cycle_strip.dart';
+import 'home_header.dart';
+import 'home_stats.dart';
+import 'restoring_line.dart';
+import 'streak_chip.dart';
 import 'today_card.dart';
 
-// Home, screen 01: the AUTH-01 verify notice and today's card. Scrolls so the
-// card's actions fit at 200 % text (NFR-06).
+// Home, screen 01 (UI-01): greeting, notices, the PRG-02 streak, the cycle
+// strip, today's card, stats and the goal. Scrolls so the card's actions fit at 200 % text (NFR-06).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -15,12 +24,27 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Records missed / rest days while Home is shown (SCH-02 AC6, AC7).
     ref.listen(cycleSettlerProvider, (_, _) {});
-    return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).appTitle)),
-      body: const SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [VerifyEmailBanner(), TodayCard()],
+    // Marks goals achieved as data arrives (GOL-01 AC6).
+    ref.listen(goalSettlerProvider, (_, _) {});
+    return const Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: RfSpace.s20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HomeHeader(),
+              PendingDeletionBanner(),
+              VerifyEmailBanner(),
+              RestoringLine(),
+              HomeRestoreCard(),
+              StreakChip(),
+              CycleStrip(),
+              TodayCard(),
+              HomeStats(),
+              GoalCard(),
+            ],
+          ),
         ),
       ),
     );

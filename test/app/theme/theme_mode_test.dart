@@ -7,6 +7,7 @@ import 'package:repforge/app/theme/rf_tokens.dart';
 import 'package:repforge/app/theme/theme_mode.dart';
 
 import '../../helpers/app_overrides.dart';
+import '../../helpers/static_today.dart';
 
 RfColors colorsIn(WidgetTester tester) =>
     RfColors.of(tester.element(find.byType(Scaffold).first));
@@ -19,7 +20,9 @@ void main() {
 
   group('FND-02 theme mode', () {
     test('AC4 default System', () {
-      final container = ProviderContainer(overrides: signedInOverrides());
+      final container = ProviderContainer(
+        overrides: [...signedInOverrides(), staticToday],
+      );
       addTearDown(container.dispose);
       expect(container.read(appThemeModeProvider), ThemeMode.system);
     });
@@ -42,7 +45,9 @@ void main() {
 
     testWidgets('AC4 set light/dark applies immediately', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-      final container = ProviderContainer(overrides: signedInOverrides());
+      final container = ProviderContainer(
+        overrides: [...signedInOverrides(), staticToday],
+      );
       addTearDown(container.dispose);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -52,17 +57,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      container.read(appThemeModeProvider.notifier).set(ThemeMode.light);
+      await container.read(appThemeModeProvider.notifier).set(ThemeMode.light);
       await tester.pumpAndSettle();
       expect(colorsIn(tester).bg, RfColors.light.bg);
 
-      container.read(appThemeModeProvider.notifier).set(ThemeMode.dark);
+      await container.read(appThemeModeProvider.notifier).set(ThemeMode.dark);
       await tester.pumpAndSettle();
       expect(colorsIn(tester).bg, RfColors.dark.bg);
     });
 
     testWidgets('AC4 state kept on switch', (tester) async {
-      final container = ProviderContainer(overrides: signedInOverrides());
+      final container = ProviderContainer(
+        overrides: [...signedInOverrides(), staticToday],
+      );
       addTearDown(container.dispose);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -78,7 +85,7 @@ void main() {
         ),
       );
       await tester.enterText(find.byType(TextField), '62.5');
-      container.read(appThemeModeProvider.notifier).set(ThemeMode.dark);
+      await container.read(appThemeModeProvider.notifier).set(ThemeMode.dark);
       await tester.pumpAndSettle();
       expect(find.text('62.5'), findsOneWidget);
       expect(colorsIn(tester).bg, RfColors.dark.bg);
