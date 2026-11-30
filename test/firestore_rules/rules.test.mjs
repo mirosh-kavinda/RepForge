@@ -7,7 +7,7 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 
 let env;
 
@@ -118,5 +118,12 @@ describe('SYN-01 AC5 finished workouts are append-only', () => {
     const db = as('alice');
     await assertSucceeds(setDoc(doc(db, 'users/alice/goals/g1'), { t: 1 }));
     await assertSucceeds(setDoc(doc(db, 'users/alice/goals/g1'), { t: 2 }));
+  });
+
+  test('DEL-01 the owner can delete it for good; nobody else can', async () => {
+    await assertFails(deleteDoc(doc(as('bob'), 'users/alice/sessions/w1')));
+    await assertFails(deleteDoc(doc(as('bob'), 'users/alice')));
+    await assertSucceeds(deleteDoc(doc(as('alice'), 'users/alice/sessions/w1')));
+    await assertSucceeds(deleteDoc(doc(as('alice'), 'users/alice')));
   });
 });

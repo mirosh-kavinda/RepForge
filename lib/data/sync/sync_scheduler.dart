@@ -16,12 +16,14 @@ class SyncScheduler {
     required Stream<bool> online,
     required Stream<void> resumes,
     required Future<bool> Function() bodyBackup,
+    Future<bool> Function() accountExists = _exists,
     this.debounce = const Duration(seconds: 5),
     this.pullEvery = const Duration(hours: 6),
     this.firstRetry = const Duration(seconds: 30),
     this.maxRetry = const Duration(hours: 1),
   }) : _engine = engine,
-       _bodyBackup = bodyBackup {
+       _bodyBackup = bodyBackup,
+       _accountExists = accountExists {
     _subs = [
       users.listen(_onUser),
       waiting.listen((n) {
@@ -37,6 +39,10 @@ class SyncScheduler {
 
   final SyncRunner _engine;
   final Future<bool> Function() _bodyBackup;
+  final Future<bool> Function() _accountExists;
+
+  static Future<bool> _exists() async => true;
+
   final Duration debounce;
   final Duration pullEvery;
   final Duration firstRetry;
@@ -44,6 +50,9 @@ class SyncScheduler {
 
   late final List<StreamSubscription<Object?>> _subs;
   String? _uid;
+  SyncUser? _lastUser;
+  bool _seenUser = false;
+  bool _stopped = false;
   bool _online = true;
   Timer? _debounce;
   Timer? _retry;
@@ -53,7 +62,12 @@ class SyncScheduler {
   bool _again = false;
   bool _againPull = false;
 
+  // Checking the account refreshes its token, which reports the user again:
+  // acting on that report would start the next run, and so on forever.
   void _onUser(SyncUser? u) {
+    if (_seenUser && u == _lastUser) return;
+    _seenUser = true;
+    _lastUser = u;
     _uid = u != null && u.canBackUp ? u.uid : null;
     _periodic?.cancel();
     if (_uid == null) {
@@ -77,6 +91,19 @@ class SyncScheduler {
     return _run(pull: true);
   }
 
+  // DEL-01 AC6: makes the running backup stale and waits for it, so nothing
+  // it sent lands afterwards.
+  Future<void> stop() async {
+    _stopped = true;
+    _debounce?.cancel();
+    while (_running != null) {
+      await _running;
+    }
+    _retry?.cancel();
+  }
+
+  void resume() => _stopped = false;
+
   Future<void> _run({required bool pull}) {
     if (_running != null) {
       _again = true;
@@ -95,15 +122,22 @@ class SyncScheduler {
 
   Future<void> _attempt({required bool pull}) async {
     final uid = _uid;
-    if (uid == null) return;
+    if (uid == null || _stopped) return;
     if (!_online) {
       await _engine.recordError(SyncErrorKind.offline);
       return;
     }
     // Edge: signed out or switched account mid-run: stop writing.
-    bool current() => _uid == uid;
+    bool current() => _uid == uid && !_stopped;
     SyncErrorKind? pullFailed;
     try {
+      // DEL-01 edge: deleted from another phone. This one's token still works
+      // for up to an hour and must not bring the documents back.
+      if (!await _accountExists()) {
+        if (current()) await _engine.recordError(SyncErrorKind.signedOut);
+        return;
+      }
+      if (!current()) return;
       // A failed pull never holds up the backup (push still runs).
       if (pull) {
         try {

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/app.dart';
 import 'package:repforge/app/router.dart';
+import 'package:repforge/features/auth/data/deletion_providers.dart';
 import 'package:repforge/features/auth/data/providers.dart';
 import 'package:repforge/features/auth/domain/auth_user.dart';
 import 'package:repforge/features/body/data/providers.dart';
@@ -13,6 +14,7 @@ import 'package:repforge/features/onboarding/data/providers.dart';
 import '../../../helpers/static_today.dart';
 import '../../body/fakes/fake_photo_repository.dart';
 import '../../onboarding/fake_onboarding_repository.dart';
+import '../fake_account_deletion.dart';
 import '../fake_account_preferences_store.dart';
 import '../fake_auth_repository.dart';
 
@@ -34,6 +36,7 @@ class AuthApp {
     String? location,
     double textScale = 1,
     FakePhotoRepository? photos,
+    FakeAccountDeletion? deletion,
   }) async {
     final auth = repo ?? FakeAuthRepository();
     final choice = StreamController<bool>.broadcast();
@@ -49,6 +52,9 @@ class AuthApp {
           yield* choice.stream.map((v) => current = v);
         }),
         authRepositoryProvider.overrideWithValue(auth),
+        accountDeletionProvider.overrideWithValue(
+          deletion ?? FakeAccountDeletion(),
+        ),
         accountPreferencesStoreProvider.overrideWithValue(preferences),
         onboardingRepositoryProvider.overrideWithValue(onboarding),
         staticToday,

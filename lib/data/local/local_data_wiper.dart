@@ -1,3 +1,4 @@
+import '../sync/deletion_marker.dart';
 import 'app_database.dart';
 
 // Removes everything the user owns from this phone. Tables are wiped unless
@@ -16,8 +17,10 @@ class LocalDataWiper {
   };
   static const keptMetaKeys = {catalogVersionKey};
 
-  Future<void> wipeUserData() async {
-    await _wipeRows();
+  // [keepDeletionOf]: an unfinished deletion of this account stays unfinished
+  // (DEL-01), in the same transaction so it can't be lost.
+  Future<void> wipeUserData({String? keepDeletionOf}) async {
+    await _wipeRows(keepDeletionOf);
     await wipeFiles();
   }
 
@@ -32,7 +35,8 @@ class LocalDataWiper {
     }
   }
 
-  Future<void> _wipeRows() => _db.transaction(() async {
+  Future<void> _wipeRows(String? keepOf) => _db.transaction(() async {
+    final pending = await DeletionMarker(_db).read();
     for (final table in _db.allTables) {
       if (!keptTables.contains(table.actualTableName)) {
         await _db.delete(table).go();
@@ -41,5 +45,8 @@ class LocalDataWiper {
     await (_db.delete(
       _db.appMeta,
     )..where((m) => m.key.isNotIn(keptMetaKeys))).go();
+    if (pending != null && pending.uid == keepOf) {
+      await DeletionMarker(_db).write(pending.stage, pending.uid);
+    }
   });
 }

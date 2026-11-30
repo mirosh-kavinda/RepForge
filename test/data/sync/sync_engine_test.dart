@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/data/local/app_database.dart';
+import 'package:repforge/data/sync/deletion_marker.dart';
 import 'package:repforge/data/sync/remote_store.dart';
 import 'package:repforge/data/sync/restore.dart';
 import 'package:repforge/data/sync/sync_engine.dart';
@@ -435,5 +436,29 @@ void main() {
         throwsA(isA<SyncFailure>()),
       );
     });
+  });
+
+  group('DEL-01 engine', () {
+    for (final stage in DeletionStage.values) {
+      for (final who in [uid, 'the account being deleted']) {
+        test(
+          'AC6 AC7 ${stage.name} ($who): nothing sent or received',
+          () async {
+            await DeletionMarker(db).write(stage, who);
+            await goals.save(goal('a'));
+            remote.put(uid, 'goals', 'b', {'updatedAt': 1});
+            await engine.push(uid, withBody: true);
+            await engine.pull(uid);
+            await expectLater(
+              engine.beginRestore(uid),
+              throwsA(isA<SyncFailure>()),
+            );
+            expect(remote.commits, isEmpty);
+            expect(remote.pages, isEmpty);
+            expect(await outbox(), 1);
+          },
+        );
+      }
+    }
   });
 }

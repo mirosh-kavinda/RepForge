@@ -50,10 +50,11 @@ Stream<bool> authChoiceMade(Ref ref) =>
 Future<bool> _isOnline() async => !(await Connectivity().checkConnectivity())
     .contains(ConnectivityResult.none);
 
-// IMG-01 AC4: a clear that failed or was cut short is finished next time.
-Future<void> _clearIfSignedOut(AuthLocalStore store) async {
+// IMG-01 AC4, DEL-01 AC6: a wipe that failed or was cut short after the rows
+// went is finished next time.
+Future<void> finishFileWipe(AuthLocalStore store, LocalDataWiper wiper) async {
   try {
-    if (!await store.choiceMade()) await clearAccountImages();
+    if (!await store.choiceMade()) await wiper.wipeFiles();
   } on Object {
     // Tried again on the next start.
   }
@@ -61,6 +62,10 @@ Future<void> _clearIfSignedOut(AuthLocalStore store) async {
 
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) {
+  final wiper = LocalDataWiper(
+    ref.watch(appDatabaseProvider),
+    fileWipes: const [deletePhotoFolder, deleteExports, clearAccountImages],
+  );
   final repo = FirebaseAuthRepository(
     auth: ref
         .watch(firebaseReadyProvider.future)
@@ -69,14 +74,11 @@ AuthRepository authRepository(Ref ref) {
       serverClientId: googleServerClientId,
     ),
     store: ref.watch(authLocalStoreProvider),
-    wiper: LocalDataWiper(
-      ref.watch(appDatabaseProvider),
-      fileWipes: const [deletePhotoFolder, clearAccountImages],
-    ),
+    wiper: wiper,
     isOnline: _isOnline,
   );
   unawaited(repo.start());
-  unawaited(_clearIfSignedOut(ref.read(authLocalStoreProvider)));
+  unawaited(finishFileWipe(ref.read(authLocalStoreProvider), wiper));
   final online = Connectivity().onConnectivityChanged.listen(
     (_) => repo.upgradeLocalGuest(),
   );

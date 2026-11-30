@@ -260,4 +260,12 @@ void main() {
       );
     });
   });
+
+  test('DEL-01 edge every synced kind is on the list that is erased', () {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    expect({
+      for (final c in syncCodecs(db).values) c.collection,
+    }, allCollections.toSet());
+  });
 }

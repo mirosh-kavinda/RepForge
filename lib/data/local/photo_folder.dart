@@ -7,6 +7,15 @@ import 'package:path_provider/path_provider.dart';
 Future<Directory> photoFolder() async =>
     Directory('${(await getApplicationSupportDirectory()).path}/photos');
 
+// SYN-03 exports hold everything the user has.
+Future<Directory> exportFolder([Future<Directory> Function()? temp]) async =>
+    Directory('${(await (temp ?? getTemporaryDirectory)()).path}/exports');
+
+Future<void> deleteExports({Future<Directory> Function()? temp}) async {
+  final dir = await exportFolder(temp);
+  if (dir.existsSync()) await dir.delete(recursive: true);
+}
+
 Future<void> deletePhotoFolder() async {
   final dir = await photoFolder();
   if (dir.existsSync()) await dir.delete(recursive: true);

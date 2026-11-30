@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/rf_scales.dart';
+import '../../auth/presentation/pending_deletion_banner.dart';
 import '../../auth/presentation/restore_card.dart';
 import '../../auth/presentation/verify_email_banner.dart';
 import '../../goals/data/providers.dart';
@@ -33,6 +34,7 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               HomeHeader(),
+              PendingDeletionBanner(),
               VerifyEmailBanner(),
               RestoringLine(),
               HomeRestoreCard(),

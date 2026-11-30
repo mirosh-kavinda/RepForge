@@ -11,8 +11,10 @@ import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/schedule/domain/cycle.dart';
 
 import '../../helpers/app_overrides.dart';
+import '../auth/fake_account_deletion.dart';
 import '../auth/fake_auth_repository.dart';
 import '../library/library_fakes.dart';
+import '../logger/fake_session_repository.dart';
 import '../notifications/fake_notifier.dart';
 import '../notifications/notification_fakes.dart';
 import '../schedule/fake_cycle_repository.dart';
@@ -33,6 +35,8 @@ Future<void> pumpProfile(
   RestoreProgress? restoring,
   BackupSummary? backup,
   FakeAuthRepository? auth,
+  FakeAccountDeletion? deletion,
+  FakeSessionRepository? sessions,
   List<Override> extra = const [],
 }) async {
   tester.view
@@ -54,6 +58,8 @@ Future<void> pumpProfile(
           restoring: restoring,
           backup: backup,
           auth: auth,
+          deletion: deletion,
+          sessions: sessions,
         ),
         ...extra,
         exerciseCatalogProvider.overrideWith((ref) async => LibraryCatalog()),

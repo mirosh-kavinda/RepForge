@@ -52,6 +52,9 @@ abstract interface class RemoteStore {
   // The newest write in [collections] and the live workout count; null when
   // the account has no backup at all.
   Future<BackupSummary?> summary(String uid, Iterable<String> collections);
+
+  // DEL-01 AC6: everything under the user. Safe to run again after a failure.
+  Future<void> deleteAll(String uid, Iterable<String> collections);
 }
 
 // Why a sync attempt failed. The first three are shown in words (AC10);

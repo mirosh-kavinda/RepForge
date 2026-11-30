@@ -141,6 +141,20 @@ class FakeRemoteStore implements RemoteStore {
     ).values.where((d) => !liveOnly || d['deletedAt'] == null).length;
   }
 
+  // Fails the erase after this many collections.
+  int? failDeleteAfter;
+  Future<void> Function()? onDelete;
+
+  @override
+  Future<void> deleteAll(String uid, Iterable<String> collections) async {
+    if (failWith case final e?) throw e;
+    for (final (i, c) in collections.indexed) {
+      if (i == failDeleteAfter) throw const SyncFailure(SyncErrorKind.offline);
+      docs[uid]?.remove(c);
+    }
+    await onDelete?.call();
+  }
+
   @override
   Future<BackupSummary?> summary(
     String uid,

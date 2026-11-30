@@ -57,6 +57,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | UI-02 | Art on every screen; logger progress; grouped settings | P3 | 02–05, 10, 13, 14, 16, 18, 22, 23 | Done |
 | UI-03 | Progress, Goals, Notifications, Backup to the canvas | P3 | 06, 07, 21, 24 | Done |
 | IMG-01 | Every network image cached; account photo cleared on sign-out | P3 | 09b, 14, 23 | Done |
+| DEL-01 | Delete my account and data (NFR-05); see roadmap "Next up" | P3 | 23 | Building |
 
 ## Non-functional requirements
 

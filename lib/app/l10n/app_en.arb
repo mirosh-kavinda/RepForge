@@ -4709,5 +4709,122 @@
   "backupNoneWaiting": "No changes waiting",
   "@backupNoneWaiting": {
     "description": "UI-03."
+  },
+  "deleteTitle": "Delete account and data",
+  "@deleteTitle": {
+    "description": "DEL-01."
+  },
+  "deleteTitleGuest": "Delete my data",
+  "@deleteTitleGuest": {
+    "description": "DEL-01."
+  },
+  "deleteWhat": "This deletes",
+  "@deleteWhat": {
+    "description": "DEL-01."
+  },
+  "deleteItemBackup": "Your backup in the cloud",
+  "@deleteItemBackup": {
+    "description": "DEL-01."
+  },
+  "deleteItemWorkouts": "Every workout, plan and custom exercise",
+  "@deleteItemWorkouts": {
+    "description": "DEL-01."
+  },
+  "deleteItemBody": "Body data and settings",
+  "@deleteItemBody": {
+    "description": "DEL-01."
+  },
+  "deleteItemGoals": "Goals and check-ins",
+  "@deleteItemGoals": {
+    "description": "DEL-01."
+  },
+  "deleteItemPhotos": "Progress photos on this phone",
+  "@deleteItemPhotos": {
+    "description": "DEL-01."
+  },
+  "deleteItemSignIn": "Your sign-in to RepForge",
+  "@deleteItemSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteItemActive": "The workout you have in progress",
+  "@deleteItemActive": {
+    "description": "DEL-01."
+  },
+  "deleteForever": "It can't be undone.",
+  "@deleteForever": {
+    "description": "DEL-01."
+  },
+  "deleteExportFirst": "Want a copy? Export it first.",
+  "@deleteExportFirst": {
+    "description": "DEL-01."
+  },
+  "deleteWord": "DELETE",
+  "@deleteWord": {
+    "description": "DEL-01."
+  },
+  "deleteConfirmNext": "Next you sign in again to confirm it's you.",
+  "@deleteConfirmNext": {
+    "description": "DEL-01."
+  },
+  "deleteConfirm": "Delete everything",
+  "@deleteConfirm": {
+    "description": "DEL-01."
+  },
+  "deleteConfirmGuest": "Delete my data",
+  "@deleteConfirmGuest": {
+    "description": "DEL-01."
+  },
+  "deleteOffline": "You need a connection to delete your account. Nothing more was deleted.",
+  "@deleteOffline": {
+    "description": "DEL-01."
+  },
+  "deleteWrongPassword": "Wrong password. Nothing more was deleted.",
+  "@deleteWrongPassword": {
+    "description": "DEL-01."
+  },
+  "deleteWrongAccount": "That's a different account. Choose the one you're signed in with.",
+  "@deleteWrongAccount": {
+    "description": "DEL-01."
+  },
+  "deleteNotConfirmed": "Couldn't confirm it's you. Nothing more was deleted. Try again.",
+  "@deleteNotConfirmed": {
+    "description": "DEL-01."
+  },
+  "deleteNeedsSignIn": "Sign in to the account you were deleting to finish. If you can't, signing out erases this phone only.",
+  "@deleteNeedsSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteSignIn": "Sign in",
+  "@deleteSignIn": {
+    "description": "DEL-01."
+  },
+  "deleteIncomplete": "Deleting didn't finish. Try again to delete the rest.",
+  "@deleteIncomplete": {
+    "description": "DEL-01."
+  },
+  "deleteUnfinished": "An account deletion on this phone didn't finish. Backup is stopped until it does.",
+  "@deleteUnfinished": {
+    "description": "DEL-01."
+  },
+  "deleteSignOut": "An account deletion isn't finished: what is left of that backup and sign-in stays.",
+  "@deleteSignOut": {
+    "description": "DEL-01."
+  },
+  "deleteFinish": "Finish deleting",
+  "@deleteFinish": {
+    "description": "DEL-01."
+  },
+  "deleteBackupStopped": "Backup is stopped: an account deletion isn't finished",
+  "@deleteBackupStopped": {
+    "description": "DEL-01."
+  },
+  "deleteType": "Type {word} to confirm",
+  "@deleteType": {
+    "description": "DEL-01.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   }
 }

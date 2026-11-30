@@ -4,6 +4,7 @@ import 'package:repforge/data/sync/providers.dart';
 import 'package:repforge/data/sync/remote_store.dart';
 import 'package:repforge/data/sync/restore.dart';
 import 'package:repforge/data/sync/sync_engine.dart';
+import 'package:repforge/features/auth/data/deletion_providers.dart';
 import 'package:repforge/features/auth/data/providers.dart';
 import 'package:repforge/features/auth/domain/auth_user.dart';
 import 'package:repforge/features/body/data/providers.dart';
@@ -17,6 +18,7 @@ import 'package:repforge/features/schedule/data/providers.dart';
 import 'package:repforge/features/settings/data/providers.dart';
 import 'package:repforge/features/workout/data/providers.dart';
 
+import '../features/auth/fake_account_deletion.dart';
 import '../features/auth/fake_auth_repository.dart';
 import '../features/body/fake_body_repository.dart';
 import '../features/body/fakes/fake_photo_camera.dart';
@@ -61,6 +63,7 @@ List<Override> signedInOverrides({
   RestoreProgress? restoring,
   RestoreState? restore,
   BackupSummary? backup,
+  FakeAccountDeletion? deletion,
   UnitSystem units = UnitSystem.metric,
   bool signedIn = true,
 }) => [
@@ -78,6 +81,7 @@ List<Override> signedInOverrides({
           ),
         ),
   ),
+  accountDeletionProvider.overrideWithValue(deletion ?? FakeAccountDeletion()),
   templateRepositoryProvider.overrideWithValue(
     templates ?? FakeTemplateRepository(),
   ),

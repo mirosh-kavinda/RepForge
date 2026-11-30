@@ -159,4 +159,41 @@ class FirestoreRemoteStore implements RemoteStore {
       workouts: await count(uid, 'sessions'),
     );
   }
+
+  // Swept again until a pass finds nothing, for what another phone sent
+  // meanwhile; bounded, so a phone that keeps writing can't hold it forever.
+  static const _maxSweeps = 5;
+
+  @override
+  Future<void> deleteAll(String uid, Iterable<String> collections) async {
+    final db = await _db();
+    for (var sweep = 0; sweep < _maxSweeps; sweep++) {
+      var found = false;
+      for (final c in collections) {
+        while (true) {
+          // Unordered: ordering by syncedAt would skip documents without it.
+          // From the server: the default reads as empty when it's unreachable.
+          final page = await _guard(
+            () => _col(
+              db,
+              uid,
+              c,
+            ).limit(pageSize).get(const GetOptions(source: Source.server)),
+          );
+          if (page.docs.isEmpty) break;
+          found = true;
+          final batch = db.batch();
+          for (final d in page.docs) {
+            batch.delete(d.reference);
+          }
+          await _guard(batch.commit);
+        }
+      }
+      if (!found) {
+        await _guard(() => db.collection('users').doc(uid).delete());
+        return;
+      }
+    }
+    throw const SyncFailure(SyncErrorKind.server);
+  }
 }

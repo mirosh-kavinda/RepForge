@@ -8,6 +8,7 @@ import '../domain/auth_failure.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
 import '../domain/email_rules.dart';
+import 'auth_error_codes.dart';
 import 'auth_local_store.dart';
 import 'provider_credentials.dart';
 
@@ -66,7 +67,13 @@ class FirebaseAuthRepository implements AuthRepository {
   // AC6: an offline guest becomes anonymous the first time the app is online.
   Future<void> upgradeLocalGuest() async {
     final auth = await _auth;
-    if (auth == null || auth.currentUser != null) return;
+    if (auth == null || _signingOut) return;
+    if (auth.currentUser != null) {
+      // Left by a guest erase that was cut short; with a session it would
+      // make every sign-in wait for an upgrade that can't happen.
+      await _store.clearLocalGuestId();
+      return;
+    }
     if (await _store.localGuestId() == null || !await _isOnline()) return;
     try {
       await auth.signInAnonymously();
@@ -240,7 +247,15 @@ class FirebaseAuthRepository implements AuthRepository {
     if (keepGuestData) {
       if (guestUid != null) await _store.setPendingMergeFrom(guestUid);
     } else {
-      await _wiper.wipeUserData();
+      // Firebase has reported the account already. Signed out meanwhile, so
+      // the sync run that started stops and a new one follows the wipe.
+      _signingOut = true;
+      try {
+        _emit(null);
+        await _wiper.wipeUserData(keepDeletionOf: auth.currentUser?.uid);
+      } finally {
+        _signingOut = false;
+      }
     }
     await _finishSignIn();
     return null;
@@ -266,6 +281,116 @@ class FirebaseAuthRepository implements AuthRepository {
     } finally {
       _signingOut = false;
     }
+  }
+
+  // Apple asks for its token to be revoked when the account is deleted.
+  String? _appleCode;
+
+  static const _deleteTimeout = Duration(seconds: 30);
+  static const _guestTimeout = Duration(seconds: 5);
+
+  @override
+  Future<AuthFailure?> reauthenticate({String? password}) async {
+    _appleCode = null;
+    final auth = await _onlineAuth();
+    if (auth == null) return const AuthFailure.offline();
+    final user = auth.currentUser;
+    if (user == null) return const AuthFailure.unknown('signed-out');
+    final provider = _map(user).confirmWith;
+    if (provider == null) return const AuthFailure.unknown('no-provider');
+    try {
+      final credential = switch (provider) {
+        SignInProvider.google => await _providers.google(),
+        SignInProvider.apple => await _providers.apple(),
+        SignInProvider.password => EmailAuthProvider.credential(
+          email: user.email ?? '',
+          password: password ?? '',
+        ),
+      };
+      if (credential == null) return const AuthFailure.cancelled();
+      await user
+          .reauthenticateWithCredential(credential)
+          .timeout(_deleteTimeout);
+      if (provider == SignInProvider.apple) _appleCode = credential.accessToken;
+      return null;
+    } on FirebaseAuthException catch (e) {
+      final failure = _mapError(e, provider);
+      // Only a typed password can be wrong; a provider's refusal isn't that.
+      return failure is AuthWrongPassword && provider != SignInProvider.password
+          ? AuthFailure.unknown(e.code)
+          : failure;
+    } on TimeoutException {
+      return const AuthFailure.offline();
+    } on Object catch (e) {
+      return AuthFailure.unknown('$e');
+    }
+  }
+
+  @override
+  Future<AccountState> accountState() async {
+    final auth = await _onlineAuth();
+    if (auth == null) return AccountState.unknown;
+    final user = auth.currentUser;
+    if (user == null) return AccountState.signedOut;
+    try {
+      await user.getIdToken(true).timeout(_deleteTimeout);
+      return AccountState.exists;
+    } on FirebaseAuthException catch (e) {
+      return switch (e.code) {
+        'user-not-found' => AccountState.gone,
+        // Also after a password change: not proof that the account is gone.
+        'user-disabled' ||
+        'user-token-expired' ||
+        'invalid-user-token' => AccountState.expired,
+        _ => AccountState.unknown,
+      };
+    } on Object {
+      return AccountState.unknown;
+    }
+  }
+
+  @override
+  Future<AuthFailure?> deleteSignIn(String uid) async {
+    final auth = await _onlineAuth();
+    if (auth == null) return const AuthFailure.offline();
+    final user = auth.currentUser;
+    if (user?.uid != uid) return const AuthFailure.unknown(userMismatch);
+    if (_appleCode case final code?) {
+      _appleCode = null;
+      try {
+        await auth
+            .revokeTokenWithAuthorizationCode(code)
+            .timeout(_deleteTimeout);
+      } on Object {
+        // The account goes either way; iOS Settings can revoke it too.
+      }
+    }
+    try {
+      await user!.delete().timeout(_deleteTimeout);
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'user-not-found') return _mapError(e);
+    } on TimeoutException {
+      return const AuthFailure.offline();
+    }
+    return null;
+  }
+
+  @override
+  Future<void> eraseGuest() async {
+    final user = (await _onlineAuth())?.currentUser;
+    if (user != null && user.isAnonymous) {
+      _signingOut = true;
+      try {
+        // Closed between the two: still a guest, with their data.
+        await _store.setLocalGuestId(newId());
+        await user.delete().timeout(_guestTimeout);
+      } on Object {
+        // Erasing the phone never waits on the network (AC8).
+      } finally {
+        _signingOut = false;
+      }
+    }
+    await signOut();
   }
 
   Future<AuthFailure?> _signIn(

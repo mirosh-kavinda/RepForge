@@ -11,6 +11,7 @@ import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../body/data/providers.dart';
+import '../data/deletion_providers.dart';
 import '../domain/auth_failure.dart';
 import 'auth_messages.dart';
 import 'sign_in_controller.dart';
@@ -88,6 +89,8 @@ class SignInScreen extends ConsumerWidget {
           loading: state.busy == action,
           onPressed: busy ? null : onTap,
         );
+
+    final deleting = ref.watch(deletionPendingProvider).value ?? false;
 
     return Scaffold(
       appBar: AppBar(
@@ -189,22 +192,13 @@ class SignInScreen extends ConsumerWidget {
                       option(SignInAction.email, l10n.signInEmailShort, email),
                     ],
                   ),
-                  // AC6, AC9: always available, whatever else failed.
-                  Semantics(
-                    button: true,
-                    enabled: !busy,
-                    label: '${l10n.signInSkip}. ${l10n.signInSkipNote}',
-                    onTap: busy
-                        ? null
-                        : () => runSignIn(
-                            context,
-                            ref,
-                            SignInAction.guest,
-                            (r) => r.continueAsGuest(),
-                          ),
-                    excludeSemantics: true,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(RfRadius.md),
+                  // AC6, AC9: always available, whatever else failed; but a
+                  // guest could never finish a deletion (DEL-01).
+                  if (!deleting)
+                    Semantics(
+                      button: true,
+                      enabled: !busy,
+                      label: '${l10n.signInSkip}. ${l10n.signInSkipNote}',
                       onTap: busy
                           ? null
                           : () => runSignIn(
@@ -213,30 +207,43 @@ class SignInScreen extends ConsumerWidget {
                               SignInAction.guest,
                               (r) => r.continueAsGuest(),
                             ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minHeight: RfSize.minTarget,
-                          minWidth: double.infinity,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: RfSpace.s4,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(l10n.signInSkip, style: t.labelStrong),
-                              Text(
-                                l10n.signInSkipNote,
-                                textAlign: TextAlign.center,
-                                style: t.label.copyWith(color: c.textSecondary),
+                      excludeSemantics: true,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(RfRadius.md),
+                        onTap: busy
+                            ? null
+                            : () => runSignIn(
+                                context,
+                                ref,
+                                SignInAction.guest,
+                                (r) => r.continueAsGuest(),
                               ),
-                            ],
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: RfSize.minTarget,
+                            minWidth: double.infinity,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: RfSpace.s4,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(l10n.signInSkip, style: t.labelStrong),
+                                Text(
+                                  l10n.signInSkipNote,
+                                  textAlign: TextAlign.center,
+                                  style: t.label.copyWith(
+                                    color: c.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                   const SizedBox(height: RfSpace.s8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

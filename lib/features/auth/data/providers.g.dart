@@ -237,7 +237,7 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'a2e674e0dd73c3030dca66527ae3c6f9bfb47a22';
+String _$authRepositoryHash() => r'd2b75c54f54a69324454b0aecb973a871da1bd13';
 
 @ProviderFor(currentUser)
 final currentUserProvider = CurrentUserProvider._();

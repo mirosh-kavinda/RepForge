@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../local/app_database.dart';
+import 'deletion_marker.dart';
 import 'remote_store.dart';
 import 'restore.dart';
 import 'sync_codecs.dart';
@@ -42,13 +43,15 @@ class SyncEngine implements SyncRunner {
   SyncEngine(this._db, this._remote, {DateTime Function()? now})
     : _now = now ?? DateTime.now,
       _codecs = syncCodecs(_db),
-      _restore = RestoreStore(_db);
+      _restore = RestoreStore(_db),
+      _deletion = DeletionMarker(_db);
 
   final AppDatabase _db;
   final RemoteStore _remote;
   final DateTime Function() _now;
   final Map<String, SyncCodec> _codecs;
   final RestoreStore _restore;
+  final DeletionMarker _deletion;
 
   late final Map<String, SyncCodec> _byCollection = {
     for (final c in _codecs.values) c.collection: c,
@@ -272,6 +275,7 @@ class SyncEngine implements SyncRunner {
   // the restore choice on an account with a backup (SYN-02 AC1, AC6).
   @override
   Future<void> pull(String uid, {StillFor current = _always}) async {
+    if (await _deleting()) return;
     switch (await _restore.read(uid)) {
       case null:
         if (!current()) return;
@@ -283,8 +287,7 @@ class SyncEngine implements SyncRunner {
         final summary = await _remote.summary(uid, allCollections);
         final cursors = {
           if (summary != null)
-            for (final c in allCollections)
-              c: ?await _remote.last(uid, c),
+            for (final c in allCollections) c: ?await _remote.last(uid, c),
         };
         // Signed out while asking the cloud: write nothing for that account.
         if (!current()) return;
@@ -318,7 +321,12 @@ class SyncEngine implements SyncRunner {
 
   // Push waits for the offer to be decided: the phone's own records sent
   // first would look like a backup (SYN-02 edge).
-  Future<bool> mayPush(String uid) async => await _restore.read(uid) != null;
+  Future<bool> mayPush(String uid) async =>
+      await _restore.read(uid) != null && !await _deleting();
+
+  // DEL-01 AC6: nothing is sent or received, whoever is signed in: the rows
+  // here belong to the account being deleted.
+  Future<bool> _deleting() async => await _deletion.read() != null;
 
   // [collections] in order; [counting] adds pages to the restore progress.
   Future<void> pullOnly(
@@ -345,6 +353,7 @@ class SyncEngine implements SyncRunner {
   // SYN-02 AC2: Restore chosen. Counts what is coming, then brings the
   // essentials down now; history follows in the background run.
   Future<void> beginRestore(String uid, {StillFor current = _always}) async {
+    if (await _deleting()) throw const SyncFailure(SyncErrorKind.server);
     var total = 0;
     for (final c in historyCollections) {
       // Every doc, deleted ones too: pages count them all (AC3).

@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/auth/data/providers.dart';
+import '../../features/auth/domain/auth_repository.dart';
 import '../../features/onboarding/data/providers.dart';
 import '../local/database_provider.dart';
 import '../remote/firestore_remote_store.dart';
@@ -55,6 +56,15 @@ SyncScheduler syncScheduler(Ref ref) {
     bodyBackup: () async =>
         (await ref.read(accountPreferencesStoreProvider).load())
             .backUpBodyMetrics,
+    accountExists: () async => switch (await ref
+        .read(authRepositoryProvider)
+        .accountState()) {
+      AccountState.exists => true,
+      AccountState.gone ||
+      AccountState.expired ||
+      AccountState.signedOut => false,
+      AccountState.unknown => throw const SyncFailure(SyncErrorKind.offline),
+    },
   );
   ref.onDispose(() {
     scheduler.dispose();

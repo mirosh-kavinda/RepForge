@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 
 import '../../../data/local/app_database.dart';
+import '../../../data/local/photo_folder.dart';
 import '../domain/data_exporter.dart';
 import '../domain/export_data.dart';
 import '../domain/export_files.dart';
@@ -49,7 +50,7 @@ class DriftDataExporter implements DataExporter {
     required void Function(double done) onProgress,
     required ExportCancel cancel,
   }) async {
-    final dir = Directory('${(await _tempDir()).path}/exports');
+    final dir = await exportFolder(_tempDir);
     final now = _now();
     final name = exportFileName(now.toLocal());
     final file = File('${dir.path}/$name');

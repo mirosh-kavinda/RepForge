@@ -44,6 +44,31 @@ Exit: the full train-log-review loop works offline on a real phone for one week 
 BOD-02 Progress photos · PRG-03 Muscle heat map · GOL-02 Goal drift alerts · LOG-04 Advanced
 sets · SYN-03 CSV/JSON export · tablet layout.
 
+## Next up (marked 2026-11-29)
+
+Owner decided on 2026-11-30. Build in this order.
+
+| # | Slice | Decision |
+|---|---|---|
+| 1 | Account deletion, DEL-01 (NFR-05; before release) | Built 2026-11-30, phone check open. At once, app only, type DELETE and sign in again |
+| 2 | Logger: one exercise at a time with Next (02) | Yes, full list one tap away for supersets |
+| 3 | Session effort on the summary (16) | 1–5, optional |
+| 4 | Body-fat and habit goals (07, 19) | Both: body fat from the Body Snapshot estimate; habit counts completed workouts |
+
+Dropped this round: library filters by level and compound / isolation (04).
+
+Waiting on a phone or a real Firebase project, not on code:
+
+- Open last task: AUTH-01, BOD-02, DEL-01, LOG-03, NTF-01, SET-01, SYN-01, SYN-02.
+- UI-01 to UI-03: look and feel on a device; Sign in was never seen rendered.
+- IMG-01: a seen picture shows in airplane mode; sign-out removes the account photo.
+- DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
+- NFR-01: measure cold start again (Home loads more since UI-01).
+
+Known bug, not started (SYN-02): pull, summary and last read with Firestore's default source, which
+reads as empty when the server is out of reach; a new phone could decide there is no backup. Found
+while building DEL-01, whose erase reads from the server only. Fix before release.
+
 ## Open questions (decide before the slice that needs it)
 
 | Question | Blocks |

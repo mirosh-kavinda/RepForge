@@ -4,6 +4,7 @@ import 'package:repforge/app/theme/rf_theme.dart';
 import 'package:repforge/app/theme/rf_tokens.dart';
 import 'package:repforge/app/widgets/rf_button.dart';
 
+import '../../helpers/contrast.dart';
 import '../../helpers/pump_themed.dart';
 
 Color? fillOf(WidgetTester tester) {
@@ -160,4 +161,12 @@ void main() {
       await gesture.up();
     });
   });
+
+  for (final b in Brightness.values) {
+    test('DEL-01 AC1 danger text passes AA (${b.name})', () {
+      final c = b == Brightness.dark ? RfColors.dark : RfColors.light;
+      expect(contrastRatio(c.onSolid, c.missedFill), greaterThanOrEqualTo(4.5));
+      expect(contrastRatio(c.missedInk, c.surface), greaterThanOrEqualTo(4.5));
+    });
+  }
 }

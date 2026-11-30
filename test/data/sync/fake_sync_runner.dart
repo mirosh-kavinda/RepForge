@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:repforge/data/sync/remote_store.dart';
 import 'package:repforge/data/sync/sync_engine.dart';
 
@@ -7,6 +9,7 @@ class FakeRunner implements SyncRunner {
   SyncFailure? failWith;
   StillFor? lastCurrent;
   var pushes = 0;
+  Completer<void>? hold;
 
   @override
   Future<void> push(
@@ -17,6 +20,7 @@ class FakeRunner implements SyncRunner {
     lastCurrent = current;
     pushes++;
     if (failWith case final e?) throw e;
+    await hold?.future;
     calls.add('push:$uid:${withBody ? 'body' : 'nobody'}');
   }
 

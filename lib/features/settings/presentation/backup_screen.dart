@@ -12,6 +12,7 @@ import '../../../app/widgets/rf_button.dart';
 import '../../../core/clock.dart';
 import '../../../data/sync/providers.dart';
 import '../../../data/sync/remote_store.dart';
+import '../../auth/data/deletion_providers.dart';
 import '../../auth/data/providers.dart';
 import '../../auth/presentation/restore_card.dart';
 
@@ -53,7 +54,8 @@ class BackupScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider).value;
     final status = ref.watch(syncStatusProvider).value;
     final restoring = ref.watch(restoreProgressProvider).value;
-    final can = user?.canBackUp ?? false;
+    final deleting = ref.watch(deletionPendingProvider).value ?? false;
+    final can = (user?.canBackUp ?? false) && !deleting;
     final now = ref.read(clockProvider)();
 
     // UI-03 AC6: the text beside it always says the same in words.
@@ -101,7 +103,9 @@ class BackupScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (user == null || user.isGuest)
+                        if (deleting)
+                          line(l10n.deleteBackupStopped, strong: true)
+                        else if (user == null || user.isGuest)
                           line(l10n.backupGuest, strong: true)
                         else if (!can)
                           line(l10n.accountBackupAfterVerify, strong: true)

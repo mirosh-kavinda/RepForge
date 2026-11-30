@@ -14,6 +14,8 @@ void main() {
   late StreamController<void> resumes;
   late SyncScheduler scheduler;
   var body = true;
+  var exists = true;
+  void Function()? onCheck;
 
   Future<void> start(WidgetTester tester) async {
     runner = FakeRunner();
@@ -22,6 +24,8 @@ void main() {
     online = StreamController();
     resumes = StreamController();
     body = true;
+    exists = true;
+    onCheck = null;
     scheduler = SyncScheduler(
       engine: runner,
       users: users.stream,
@@ -29,6 +33,10 @@ void main() {
       online: online.stream,
       resumes: resumes.stream,
       bodyBackup: () async => body,
+      accountExists: () async {
+        onCheck?.call();
+        return exists;
+      },
     );
     await tester.pump();
   }
@@ -195,5 +203,70 @@ void main() {
       expect(current(), isFalse);
       scheduler.dispose();
     });
+  });
+
+  group('DEL-01 scheduler', () {
+    testWidgets('AC6 stop makes the run stale and waits for it', (
+      tester,
+    ) async {
+      await start(tester);
+      runner.hold = Completer<void>();
+      users.add(me);
+      await tester.pump();
+      final current = runner.lastCurrent!;
+      var stopped = false;
+      unawaited(scheduler.stop().then((_) => stopped = true));
+      await tester.pump();
+      expect(current(), isFalse);
+      expect(stopped, isFalse);
+      runner.hold!.complete();
+      await tester.pump();
+      expect(stopped, isTrue);
+      final n = runner.pushes;
+      resumes.add(null);
+      await tester.pump();
+      expect(runner.pushes, n);
+      scheduler.resume();
+      resumes.add(null);
+      await tester.pump();
+      expect(runner.pushes, n + 1);
+      scheduler.dispose();
+    });
+
+    testWidgets('edge an account deleted elsewhere gets nothing sent', (
+      tester,
+    ) async {
+      await start(tester);
+      exists = false;
+      users.add(me);
+      await tester.pump();
+      expect(runner.calls, isEmpty);
+      expect(runner.error, SyncErrorKind.signedOut);
+      scheduler.dispose();
+    });
+
+    testWidgets('edge the same user reported again starts no run', (
+      tester,
+    ) async {
+      await start(tester);
+      onCheck = () => users.add(me);
+      users.add(me);
+      await tester.pump();
+      await tester.pump();
+      expect(runner.pushes, 1);
+      scheduler.dispose();
+    });
+  });
+
+  testWidgets('DEL-01 edge not knowing if the account exists sends nothing', (
+    tester,
+  ) async {
+    await start(tester);
+    onCheck = () => throw const SyncFailure(SyncErrorKind.offline);
+    users.add(me);
+    await tester.pump();
+    expect(runner.pushes, 0);
+    expect(runner.error, SyncErrorKind.offline);
+    scheduler.dispose();
   });
 }

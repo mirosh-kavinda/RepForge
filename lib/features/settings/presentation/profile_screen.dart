@@ -14,6 +14,8 @@ import '../../../app/widgets/rf_stepper.dart';
 import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
 import '../../../data/sync/providers.dart';
+import '../../auth/data/deletion_providers.dart';
+import '../../auth/data/providers.dart';
 import '../../auth/presentation/account_section.dart';
 import '../../notifications/data/providers.dart';
 import '../../workout/presentation/template_format.dart';
@@ -31,6 +33,7 @@ class ProfileScreen extends ConsumerWidget {
   static const notificationsKey = ValueKey('settings.notifications');
   static const backupKey = ValueKey('settings.backup');
   static const exportKey = ValueKey('settings.export');
+  static const deleteKey = ValueKey('settings.delete');
 
   Future<void> _write(
     BuildContext context,
@@ -118,6 +121,8 @@ class ProfileScreen extends ConsumerWidget {
     final theme = ref.watch(appThemeModeProvider);
     final repo = ref.read(settingsRepositoryProvider);
     final u = settings.units;
+    final user = ref.watch(currentUserProvider).value;
+    final deleting = ref.watch(deletionPendingProvider).value ?? false;
 
     Widget row(Key key, String title, String value, VoidCallback onTap) =>
         ListTile(
@@ -256,6 +261,33 @@ class ProfileScreen extends ConsumerWidget {
                     () => context.push(Routes.export),
                   ),
                 ]),
+                // DEL-01 AC1. With no session only an unfinished deletion
+                // has anything to act on.
+                if (user != null || deleting) ...[
+                  const SizedBox(height: RfSpace.s32),
+                  Material(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(RfRadius.lg),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      key: deleteKey,
+                      minTileHeight: RfSize.minTarget,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: RfSpace.s16,
+                      ),
+                      leading: Icon(Icons.delete_outline, color: c.missedInk),
+                      title: Text(
+                        deleting
+                            ? l10n.deleteFinish
+                            : user?.isGuest ?? false
+                            ? l10n.deleteTitleGuest
+                            : l10n.deleteTitle,
+                        style: t.body.copyWith(color: c.missedInk),
+                      ),
+                      onTap: () => context.push(Routes.deleteAccount),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

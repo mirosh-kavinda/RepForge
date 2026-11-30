@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/auth/data/providers.dart';
 import '../features/auth/presentation/account_screen.dart';
+import '../features/auth/presentation/delete_account_screen.dart';
 import '../features/auth/presentation/email_sign_in_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/body/presentation/body_form_screen.dart';
@@ -90,6 +91,8 @@ abstract final class Routes {
 
   static const backup = '/profile/backup';
   static const export = '/profile/export';
+  static const deleteAccount = '/delete-account';
+  static const deleteExport = '/delete-account/export';
   static const workouts = '/schedule/workouts';
   static const workoutNew = '/schedule/workouts/new';
   static String workoutEdit(String id) => '/schedule/workouts/$id';
@@ -187,6 +190,18 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.account,
         builder: (context, state) => const AccountScreen(),
+      ),
+      // Outside the tabs, so it can't be left while it deletes (DEL-01).
+      GoRoute(
+        path: Routes.deleteAccount,
+        builder: (context, state) => const DeleteAccountScreen(),
+        routes: [
+          // Pushing the tab's own route from here would show the tabs twice.
+          GoRoute(
+            path: 'export',
+            builder: (context, state) => const ExportScreen(),
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.welcome,

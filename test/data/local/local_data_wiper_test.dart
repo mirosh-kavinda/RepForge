@@ -4,6 +4,9 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/data/local/app_database.dart';
 import 'package:repforge/data/local/local_data_wiper.dart';
+import 'package:repforge/data/local/photo_folder.dart';
+import 'package:repforge/features/auth/data/auth_local_store.dart';
+import 'package:repforge/features/auth/data/providers.dart';
 import 'package:repforge/features/library/data/catalog_importer.dart';
 
 void main() {
@@ -75,5 +78,30 @@ void main() {
           .where((n) => !kept.contains(n));
       expect(wiped, contains('outbox'));
     });
+  });
+
+  group('DEL-01 files', () {
+    test('AC6 an export left in the temp folder goes too', () async {
+      final tmp = Directory.systemTemp.createTempSync('del01');
+      addTearDown(() => tmp.deleteSync(recursive: true));
+      File('${tmp.path}/exports/a.zip').createSync(recursive: true);
+      await deleteExports(temp: () async => tmp);
+      expect(Directory('${tmp.path}/exports').existsSync(), isFalse);
+    });
+
+    test(
+      'AC6 edge a file wipe cut short is finished at the next start',
+      () async {
+        var wipes = 0;
+        final wiper = LocalDataWiper(db, fileWipes: [() async => wipes++]);
+        final store = AuthLocalStore(db);
+        await store.setChoiceMade();
+        await finishFileWipe(store, wiper);
+        expect(wipes, 0, reason: 'never while someone is signed in');
+        await store.clearChoice();
+        await finishFileWipe(store, wiper);
+        expect(wipes, 1);
+      },
+    );
   });
 }
