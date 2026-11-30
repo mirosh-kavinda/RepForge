@@ -173,6 +173,8 @@ class WorkoutSessions extends Table with SyncedTable {
   TextColumn get rest => text().nullable()();
   // LOG-05: the workout's note, written after Finish.
   TextColumn get note => text().nullable()();
+  // LOG-06: 1 very easy to 5 all out, written after Finish.
+  IntColumn get effort => integer().nullable()();
 }
 
 // LOG-01. Local only: synced inside its session, never on its own.
@@ -255,7 +257,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 20;
+  int get schemaVersion => 21;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -355,6 +357,9 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(sessionSets, c);
           }
         }
+      }
+      if (from >= 9 && from < 21 && !await _has('workout_sessions', 'effort')) {
+        await m.addColumn(workoutSessions, workoutSessions.effort);
       }
       if (from < 12) {
         await customStatement(

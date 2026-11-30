@@ -76,7 +76,7 @@ class FakeRemoteStore implements RemoteStore {
     Map<String, Object?> a,
     Map<String, Object?> b,
   ) {
-    const free = {'note', 'updatedAt', 'deletedAt', syncedAtField};
+    const free = {'note', 'effort', 'updatedAt', 'deletedAt', syncedAtField};
     for (final k in {...a.keys, ...b.keys}) {
       if (free.contains(k)) continue;
       if ('${a[k]}' != '${b[k]}') return false;

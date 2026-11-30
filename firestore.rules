@@ -13,14 +13,14 @@ service cloud.firestore {
     }
 
     // SYN-01 AC5: a finished workout is append-only; after it is written,
-    // only its note and deletion may change.
+    // only its note, effort (LOG-06) and deletion may change.
     match /users/{uid}/{collection}/{id} {
       allow read, create, delete: if isOwner(uid);
       allow update: if isOwner(uid) && (
         collection != 'sessions' ||
         resource.data.get('endedAt', null) == null ||
         request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['note', 'updatedAt', 'deletedAt', 'syncedAt'])
+          .hasOnly(['note', 'effort', 'updatedAt', 'deletedAt', 'syncedAt'])
       );
     }
 

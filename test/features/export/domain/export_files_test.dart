@@ -198,9 +198,9 @@ void main() {
             '2026-11-23T09:00:00.000Z',
       ]);
       expect(lines(f['workouts.csv']!), [
-        'id,date,name,started_at,ended_at,duration_min,note',
+        'id,date,name,started_at,ended_at,duration_min,note,effort',
         'w1,2026-11-23,Push,2026-11-23T09:00:00.000Z,'
-            '2026-11-23T10:00:00.000Z,60,Felt strong',
+            '2026-11-23T10:00:00.000Z,60,Felt strong,',
       ]);
     });
 

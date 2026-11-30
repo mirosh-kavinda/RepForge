@@ -184,7 +184,7 @@ Design choices:
    time and the refused one is set aside (`sync.setAside.<entity>.<id>`), so it can't block
    the queue. Pull applies a document only when it is newer than the local row (an unsent
    local change is never overwritten), skips one it can't read, and a failed pull never stops
-   the push. A finished session on the phone takes only its note and deletion from the cloud.
+   the push. A finished session on the phone takes only its note, effort and deletion from the cloud.
    Two phones' records for the same (cycle, date): the newer one keeps the key.
 8. Runs only for `AuthUser.canBackUp`; guests queue from the first launch, so signing in
    uploads everything. With body backup off, snapshots stay queued and the profile goes up
@@ -192,7 +192,7 @@ Design choices:
 9. Status lives in `app_meta`: `sync.backedUpAt`, `sync.error`,
    `sync.pulledAt.<uid>.<collection>`. Firestore's own offline cache is off (Drift is the
    store); a commit times out after 30 s as offline. A run stops writing once the signed-in
-   account changes. Rules make a finished session append-only (note, deletion and
+   account changes. Rules make a finished session append-only (note, effort, deletion and
    `syncedAt` may change).
 
 ```

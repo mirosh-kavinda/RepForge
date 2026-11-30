@@ -386,7 +386,7 @@ void main() {
       'AC6 AC9 NFR-10 the note rides in the queued create; later, one update each',
       () async {
         await done('a', DateTime.utc(2026, 11, 16, 9), [set('1', 1, 60)]);
-        await r.setNote('a', '  Felt strong  ');
+        await r.setReview('a', note: '  Felt strong  ');
         expect((await r.finished('a'))!.note, 'Felt strong');
         Future<List<(String, OutboxOp)>> mine() async => [
           for (final e in await outbox())
@@ -396,7 +396,7 @@ void main() {
 
         // After the create has synced, each changed save is one update.
         await db.delete(db.outbox).go();
-        await r.setNote('a', '   ');
+        await r.setReview('a', note: '   ');
         expect((await r.finished('a'))!.note, isNull);
         expect(await mine(), [('session', OutboxOp.update)]);
       },
@@ -406,8 +406,8 @@ void main() {
       'AC6 a note for an unfinished or unknown workout is ignored',
       () async {
         await r.start(draft('live'));
-        await r.setNote('live', 'x');
-        await r.setNote('nope', 'x');
+        await r.setReview('live', note: 'x');
+        await r.setReview('nope', note: 'x');
         expect([
           for (final e in await outbox())
             if (e.$1 == 'session') e,

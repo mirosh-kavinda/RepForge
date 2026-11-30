@@ -83,6 +83,8 @@ abstract class WorkoutSession with _$WorkoutSession {
     Rest? rest,
     // LOG-05: added on the summary after Finish.
     String? note,
+    // LOG-06: 1–5, or null.
+    int? effort,
   }) = _WorkoutSession;
 
   List<LoggedSet> setsOf(String rowId) => [

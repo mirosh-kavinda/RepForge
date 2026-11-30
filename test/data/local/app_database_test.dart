@@ -499,7 +499,7 @@ void main() {
 
   group('FND-03 AppDatabase', () {
     test('schema v1 creates catalog, muscles, FTS, meta and outbox', () async {
-      expect(db.schemaVersion, 20);
+      expect(db.schemaVersion, 21);
       final names =
           (await db
                   .customSelect(

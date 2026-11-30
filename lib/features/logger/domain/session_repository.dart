@@ -98,8 +98,9 @@ abstract interface class SessionRepository {
   // LOG-05 AC8: finished workouts for the calendar date [date].
   Future<List<({String id, String name})>> finishedOn(DateTime date);
 
-  // LOG-05 AC6: null or blank clears it; queued for sync with the workout.
-  Future<void> setNote(String id, String? note);
+  // LOG-05 AC6, LOG-06 AC3: null or blank clears; queued for sync with the
+  // workout, both in one write.
+  Future<void> setReview(String id, {String? note, int? effort});
 
   // AC9: ends it, stores each set's PR flag (LOG-02), queues it once and marks
   // its day done, together. Throws

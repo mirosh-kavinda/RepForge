@@ -15,6 +15,7 @@ import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_art.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_chip.dart';
 import '../../../core/metrics/units.dart';
 import '../../library/presentation/pose_art.dart';
 import '../../onboarding/data/providers.dart';
@@ -63,6 +64,8 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
   final _note = TextEditingController();
   final _card = GlobalKey();
   String? _saved;
+  int? _effort;
+  int? _savedEffort;
   bool _loaded = false;
   bool _sharing = false;
 
@@ -97,7 +100,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
     while (_saving != null) {
       await _saving;
     }
-    if (!_loaded || _text == _saved) return true;
+    if (!_loaded || (_text == _saved && _effort == _savedEffort)) return true;
     final f = _write();
     _saving = f;
     try {
@@ -109,9 +112,13 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
 
   Future<bool> _write() async {
     final text = _text;
+    final effort = _effort;
     try {
-      await ref.read(sessionRepositoryProvider).setNote(widget.sessionId, text);
+      await ref
+          .read(sessionRepositoryProvider)
+          .setReview(widget.sessionId, note: text, effort: effort);
       _saved = text;
+      _savedEffort = effort;
       return true;
     } on Object {
       if (mounted) {
@@ -163,6 +170,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
       _loaded = true;
       _saved = summary.session.note;
       _note.text = _saved ?? '';
+      _effort = _savedEffort = summary.session.effort;
     }
     final locale = Localizations.localeOf(context).toString();
 
@@ -184,6 +192,8 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
         date: date,
         cardKey: _card,
         note: _note,
+        effort: _effort,
+        onEffort: (v) => setState(() => _effort = v),
       );
     } else if (async.isLoading) {
       body = const Center(child: CircularProgressIndicator());
@@ -242,6 +252,8 @@ class _SummaryBody extends StatelessWidget {
     required this.date,
     required this.cardKey,
     required this.note,
+    required this.effort,
+    required this.onEffort,
   });
 
   final WorkoutSummary summary;
@@ -249,6 +261,8 @@ class _SummaryBody extends StatelessWidget {
   final String date;
   final GlobalKey cardKey;
   final TextEditingController note;
+  final int? effort;
+  final ValueChanged<int?> onEffort;
 
   @override
   Widget build(BuildContext context) {
@@ -359,6 +373,32 @@ class _SummaryBody extends StatelessWidget {
             style: t.overline.copyWith(color: c.textSecondary),
           ),
           for (final e in s.exercises) _ExerciseLine(e: e, units: units),
+          const SizedBox(height: RfSpace.s24),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.summaryEffort,
+              style: t.overline.copyWith(color: c.textSecondary),
+            ),
+          ),
+          const SizedBox(height: RfSpace.s8),
+          Wrap(
+            spacing: RfSpace.s8,
+            children: [
+              for (final (i, word) in [
+                l10n.summaryEffort1,
+                l10n.summaryEffort2,
+                l10n.summaryEffort3,
+                l10n.summaryEffort4,
+                l10n.summaryEffort5,
+              ].indexed)
+                RfChip.filter(
+                  label: l10n.summaryEffortChoice(i + 1, word),
+                  selected: effort == i + 1,
+                  onSelected: (on) => onEffort(on ? i + 1 : null),
+                ),
+            ],
+          ),
           const SizedBox(height: RfSpace.s24),
           TextField(
             key: SummaryScreen.noteKey,

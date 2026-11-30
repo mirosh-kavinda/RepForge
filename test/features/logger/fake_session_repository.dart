@@ -293,7 +293,7 @@ class FakeSessionRepository implements SessionRepository {
   ];
 
   @override
-  Future<void> setNote(String id, String? note) async {
+  Future<void> setReview(String id, {String? note, int? effort}) async {
     if (noteFails case final e?) throw e;
     final t = note?.trim();
     notes[id] = t == null || t.isEmpty ? null : t;

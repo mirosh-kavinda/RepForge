@@ -145,6 +145,10 @@ class DriftSessionRepository implements SessionRepository {
       sets: sets.map(_set).toList(),
       rest: _decodeRest(r.rest),
       note: r.note,
+      effort: switch (r.effort) {
+        final e? when e >= 1 && e <= 5 => e,
+        _ => null,
+      },
     );
   }
 
@@ -237,7 +241,11 @@ class DriftSessionRepository implements SessionRepository {
   }
 
   @override
-  Future<void> setNote(String id, String? note) => _db.transaction(() async {
+  Future<void> setReview(
+    String id, {
+    String? note,
+    int? effort,
+  }) => _db.transaction(() async {
     final text = note?.trim();
     final finished =
         await (_db.select(_db.workoutSessions)..where(
@@ -252,10 +260,11 @@ class DriftSessionRepository implements SessionRepository {
         (_db.update(_db.workoutSessions)..where((r) => r.id.equals(id))).write(
           WorkoutSessionsCompanion(
             note: Value(text == null || text.isEmpty ? null : text),
+            effort: Value(effort),
             updatedAt: Value(now),
           ),
         );
-    // NFR-10: while the Finish create is still queued, the note rides in it.
+    // NFR-10: while the Finish create is still queued, the review rides in it.
     final queued =
         await (_db.select(_db.outbox)..where(
               (o) =>

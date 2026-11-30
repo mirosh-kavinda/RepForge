@@ -158,8 +158,9 @@ class SessionCodec extends SyncCodec<$WorkoutSessionsTable, SessionRow> {
   @override
   Set<String> get extraKeys => const {'sets'};
 
-  // AC5: once finished here, only its note and deletion follow the cloud.
-  static const _free = {'note', 'updatedAt', 'deletedAt'};
+  // AC5: once finished here, only its note, effort and deletion
+  // follow the cloud.
+  static const _free = {'note', 'effort', 'updatedAt', 'deletedAt'};
 
   static bool _finished(Json? local) => local?['endedAt'] != null;
 

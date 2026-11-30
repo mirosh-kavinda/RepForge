@@ -4984,6 +4984,15 @@ class $WorkoutSessionsTable extends WorkoutSessions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _effortMeta = const VerificationMeta('effort');
+  @override
+  late final GeneratedColumn<int> effort = GeneratedColumn<int>(
+    'effort',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5001,6 +5010,7 @@ class $WorkoutSessionsTable extends WorkoutSessions
     endedAt,
     rest,
     note,
+    effort,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5105,6 +5115,12 @@ class $WorkoutSessionsTable extends WorkoutSessions
         note.isAcceptableOrUnknown(data['note']!, _noteMeta),
       );
     }
+    if (data.containsKey('effort')) {
+      context.handle(
+        _effortMeta,
+        effort.isAcceptableOrUnknown(data['effort']!, _effortMeta),
+      );
+    }
     return context;
   }
 
@@ -5176,6 +5192,10 @@ class $WorkoutSessionsTable extends WorkoutSessions
         DriftSqlType.string,
         data['${effectivePrefix}note'],
       ),
+      effort: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}effort'],
+      ),
     );
   }
 
@@ -5204,6 +5224,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final DateTime? endedAt;
   final String? rest;
   final String? note;
+  final int? effort;
   const SessionRow({
     required this.id,
     required this.updatedAt,
@@ -5220,6 +5241,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     this.endedAt,
     this.rest,
     this.note,
+    this.effort,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5259,6 +5281,9 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
+    if (!nullToAbsent || effort != null) {
+      map['effort'] = Variable<int>(effort);
+    }
     return map;
   }
 
@@ -5291,6 +5316,9 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           : Value(endedAt),
       rest: rest == null && nullToAbsent ? const Value.absent() : Value(rest),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      effort: effort == null && nullToAbsent
+          ? const Value.absent()
+          : Value(effort),
     );
   }
 
@@ -5317,6 +5345,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
       rest: serializer.fromJson<String?>(json['rest']),
       note: serializer.fromJson<String?>(json['note']),
+      effort: serializer.fromJson<int?>(json['effort']),
     );
   }
   @override
@@ -5340,6 +5369,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       'endedAt': serializer.toJson<DateTime?>(endedAt),
       'rest': serializer.toJson<String?>(rest),
       'note': serializer.toJson<String?>(note),
+      'effort': serializer.toJson<int?>(effort),
     };
   }
 
@@ -5359,6 +5389,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     Value<DateTime?> endedAt = const Value.absent(),
     Value<String?> rest = const Value.absent(),
     Value<String?> note = const Value.absent(),
+    Value<int?> effort = const Value.absent(),
   }) => SessionRow(
     id: id ?? this.id,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -5375,6 +5406,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     endedAt: endedAt.present ? endedAt.value : this.endedAt,
     rest: rest.present ? rest.value : this.rest,
     note: note.present ? note.value : this.note,
+    effort: effort.present ? effort.value : this.effort,
   );
   SessionRow copyWithCompanion(WorkoutSessionsCompanion data) {
     return SessionRow(
@@ -5395,6 +5427,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
       rest: data.rest.present ? data.rest.value : this.rest,
       note: data.note.present ? data.note.value : this.note,
+      effort: data.effort.present ? data.effort.value : this.effort,
     );
   }
 
@@ -5415,7 +5448,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ..write('startedAt: $startedAt, ')
           ..write('endedAt: $endedAt, ')
           ..write('rest: $rest, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('effort: $effort')
           ..write(')'))
         .toString();
   }
@@ -5437,6 +5471,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     endedAt,
     rest,
     note,
+    effort,
   );
   @override
   bool operator ==(Object other) =>
@@ -5456,7 +5491,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           other.startedAt == this.startedAt &&
           other.endedAt == this.endedAt &&
           other.rest == this.rest &&
-          other.note == this.note);
+          other.note == this.note &&
+          other.effort == this.effort);
 }
 
 class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
@@ -5475,6 +5511,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<DateTime?> endedAt;
   final Value<String?> rest;
   final Value<String?> note;
+  final Value<int?> effort;
   final Value<int> rowid;
   const WorkoutSessionsCompanion({
     this.id = const Value.absent(),
@@ -5492,6 +5529,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
     this.endedAt = const Value.absent(),
     this.rest = const Value.absent(),
     this.note = const Value.absent(),
+    this.effort = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   WorkoutSessionsCompanion.insert({
@@ -5510,6 +5548,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
     this.endedAt = const Value.absent(),
     this.rest = const Value.absent(),
     this.note = const Value.absent(),
+    this.effort = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : updatedAt = Value(updatedAt),
        name = Value(name),
@@ -5532,6 +5571,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
     Expression<DateTime>? endedAt,
     Expression<String>? rest,
     Expression<String>? note,
+    Expression<int>? effort,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5550,6 +5590,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
       if (endedAt != null) 'ended_at': endedAt,
       if (rest != null) 'rest': rest,
       if (note != null) 'note': note,
+      if (effort != null) 'effort': effort,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5570,6 +5611,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
     Value<DateTime?>? endedAt,
     Value<String?>? rest,
     Value<String?>? note,
+    Value<int?>? effort,
     Value<int>? rowid,
   }) {
     return WorkoutSessionsCompanion(
@@ -5588,6 +5630,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
       endedAt: endedAt ?? this.endedAt,
       rest: rest ?? this.rest,
       note: note ?? this.note,
+      effort: effort ?? this.effort,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5642,6 +5685,9 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
+    if (effort.present) {
+      map['effort'] = Variable<int>(effort.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5666,6 +5712,7 @@ class WorkoutSessionsCompanion extends UpdateCompanion<SessionRow> {
           ..write('endedAt: $endedAt, ')
           ..write('rest: $rest, ')
           ..write('note: $note, ')
+          ..write('effort: $effort, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -12110,6 +12157,7 @@ typedef $$WorkoutSessionsTableCreateCompanionBuilder =
       Value<DateTime?> endedAt,
       Value<String?> rest,
       Value<String?> note,
+      Value<int?> effort,
       Value<int> rowid,
     });
 typedef $$WorkoutSessionsTableUpdateCompanionBuilder =
@@ -12129,6 +12177,7 @@ typedef $$WorkoutSessionsTableUpdateCompanionBuilder =
       Value<DateTime?> endedAt,
       Value<String?> rest,
       Value<String?> note,
+      Value<int?> effort,
       Value<int> rowid,
     });
 
@@ -12216,6 +12265,11 @@ class $$WorkoutSessionsTableFilterComposer
     column: $table.note,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<int> get effort => $composableBuilder(
+    column: $table.effort,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$WorkoutSessionsTableOrderingComposer
@@ -12301,6 +12355,11 @@ class $$WorkoutSessionsTableOrderingComposer
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get effort => $composableBuilder(
+    column: $table.effort,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$WorkoutSessionsTableAnnotationComposer
@@ -12358,6 +12417,9 @@ class $$WorkoutSessionsTableAnnotationComposer
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get effort =>
+      $composableBuilder(column: $table.effort, builder: (column) => column);
 }
 
 class $$WorkoutSessionsTableTableManager
@@ -12408,6 +12470,7 @@ class $$WorkoutSessionsTableTableManager
                 Value<DateTime?> endedAt = const Value.absent(),
                 Value<String?> rest = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<int?> effort = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutSessionsCompanion(
                 id: id,
@@ -12425,6 +12488,7 @@ class $$WorkoutSessionsTableTableManager
                 endedAt: endedAt,
                 rest: rest,
                 note: note,
+                effort: effort,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12444,6 +12508,7 @@ class $$WorkoutSessionsTableTableManager
                 Value<DateTime?> endedAt = const Value.absent(),
                 Value<String?> rest = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<int?> effort = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutSessionsCompanion.insert(
                 id: id,
@@ -12461,6 +12526,7 @@ class $$WorkoutSessionsTableTableManager
                 endedAt: endedAt,
                 rest: rest,
                 note: note,
+                effort: effort,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

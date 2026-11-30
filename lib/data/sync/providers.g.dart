@@ -168,7 +168,7 @@ final class SyncSchedulerProvider
   }
 }
 
-String _$syncSchedulerHash() => r'6cfe29bcbe89ef81c19123639c770a0c49659ea6';
+String _$syncSchedulerHash() => r'2281884ff91fcb79320f9dde87417b4fa66bc80f';
 
 @ProviderFor(restoreState)
 final restoreStateProvider = RestoreStateProvider._();

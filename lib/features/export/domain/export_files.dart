@@ -73,7 +73,16 @@ List<Object?> _cm(double? cm, bool imp) => [
 ];
 
 String _workouts(ExportData d) => toCsv(
-  ['id', 'date', 'name', 'started_at', 'ended_at', 'duration_min', 'note'],
+  [
+    'id',
+    'date',
+    'name',
+    'started_at',
+    'ended_at',
+    'duration_min',
+    'note',
+    'effort',
+  ],
   [
     for (final w in d.workouts)
       [
@@ -87,6 +96,7 @@ String _workouts(ExportData d) => toCsv(
           _ => null,
         },
         w['note'],
+        w['effort'],
       ],
   ],
 );
