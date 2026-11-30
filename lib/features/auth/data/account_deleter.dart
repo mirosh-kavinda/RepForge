@@ -2,10 +2,10 @@ import '../../../data/sync/deletion_marker.dart';
 import '../../../data/sync/remote_store.dart';
 import '../../../data/sync/restore.dart';
 import '../domain/account_deletion.dart';
+import '../domain/auth_error_codes.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
-import 'auth_error_codes.dart';
 
 typedef BackupSwitch = ({Future<void> Function() stop, void Function() resume});
 

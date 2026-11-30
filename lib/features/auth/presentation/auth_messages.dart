@@ -4,6 +4,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../domain/auth_error_codes.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_user.dart';
 
@@ -16,6 +17,7 @@ String? authMessage(AppLocalizations l10n, AuthFailure? failure) =>
       AuthInvalidEmail() => l10n.authInvalidEmail,
       AuthUseProvider(provider: SignInProvider.apple) => l10n.authUseApple,
       AuthUseProvider() => l10n.authUseGoogle,
+      AuthUnknown(code: googleNotSetUp) => l10n.authGoogleNotSetUp,
       AuthUnknown() => l10n.authUnknown,
     };
 

@@ -4900,5 +4900,9 @@
   "goalPercentValue": "{n} %",
   "@goalPercentValue": {"description": "GOL-03.", "placeholders": {"n": {"type": "String"}}},
   "goalWorkouts": "{n, plural, =1{1 workout} other{{n} workouts}}",
-  "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}}
+  "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}},
+  "authGoogleNotSetUp": "Google sign-in isn't set up in this build. Use email, or skip for now.",
+  "@authGoogleNotSetUp": {
+    "description": "AUTH-01: no Google client id in the build."
+  }
 }

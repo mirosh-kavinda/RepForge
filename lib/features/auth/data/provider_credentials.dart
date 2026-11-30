@@ -3,8 +3,11 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
+import '../domain/auth_error_codes.dart';
 
 // Provider sheets, kept behind an interface so the repository can be tested
 // without platform channels. Null means the user cancelled.
@@ -23,12 +26,27 @@ class PlatformProviderCredentials implements ProviderCredentials {
   final String _serverClientId;
   Future<void>? _googleReady;
 
-  @override
-  Future<AuthCredential?> google() async {
-    _googleReady ??= GoogleSignIn.instance.initialize(
+  // A failed setup is tried again, not remembered until the app restarts.
+  Future<void> _ready() async {
+    final ready = _googleReady ??= GoogleSignIn.instance.initialize(
       serverClientId: _serverClientId.isEmpty ? null : _serverClientId,
     );
-    await _googleReady;
+    try {
+      await ready;
+    } on Object {
+      if (identical(_googleReady, ready)) _googleReady = null;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<AuthCredential?> google() async {
+    // Android can't ask Google for a token without it; say so up front.
+    if (_serverClientId.isEmpty &&
+        defaultTargetPlatform == TargetPlatform.android) {
+      throw FirebaseAuthException(code: googleNotSetUp);
+    }
+    await _ready();
     try {
       final account = await GoogleSignIn.instance.authenticate();
       return GoogleAuthProvider.credential(
@@ -61,7 +79,11 @@ class PlatformProviderCredentials implements ProviderCredentials {
 
   @override
   Future<void> signOut() async {
-    if (_googleReady != null) await GoogleSignIn.instance.signOut();
+    // Also after a restart, when Google hasn't been set up in this run: else
+    // the next sign-in could pick the old account by itself.
+    if (_googleReady == null && _serverClientId.isEmpty) return;
+    await _ready();
+    await GoogleSignIn.instance.signOut();
   }
 
   static String _nonce() {

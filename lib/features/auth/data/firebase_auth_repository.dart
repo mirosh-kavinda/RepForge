@@ -4,11 +4,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../core/ids.dart';
 import '../../../data/local/local_data_wiper.dart';
+import '../domain/auth_error_codes.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
 import '../domain/email_rules.dart';
-import 'auth_error_codes.dart';
 import 'auth_local_store.dart';
 import 'provider_credentials.dart';
 
