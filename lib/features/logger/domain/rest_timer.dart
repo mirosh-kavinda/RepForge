@@ -27,11 +27,15 @@ int? restAfterLog(List<SessionExercise> rows, String rowId) {
   return row.restSec > 0 ? row.restSec : null;
 }
 
-List<int> _open(WorkoutSession s, SessionExercise row) {
+List<int> _open(
+  WorkoutSession s,
+  SessionExercise row, [
+  Map<int, LoggedSet> last = const {},
+]) {
   final logged = s.setsOf(row.id);
   final done = {for (final x in logged) x.setNo};
   return [
-    for (var n = 1; n <= setCount(row, logged); n++)
+    for (var n = 1; n <= setCount(row, logged, last: last); n++)
       if (!done.contains(n)) n,
   ];
 }
@@ -57,6 +61,25 @@ NextSet? nextUp(WorkoutSession s, String rowId) {
     if (open.isNotEmpty) return (rowId: r.id, setNo: open.first);
   }
   return null;
+}
+
+// UI-04 AC1: the exercise the logger opens on. Null without exercises.
+// [last]: last time's sets by exercise, as the cards count them.
+String? openingRow(
+  WorkoutSession s, {
+  Map<String, Map<int, LoggedSet>> last = const {},
+}) {
+  final rows = s.exercises;
+  if (s.rest?.nextRowId case final id? when rows.any((r) => r.id == id)) {
+    return id;
+  }
+  return (rows
+              .where(
+                (r) => _open(s, r, last[r.exerciseId] ?? const {}).isNotEmpty,
+              )
+              .firstOrNull ??
+          rows.lastOrNull)
+      ?.id;
 }
 
 Rest startRest(DateTime now, int seconds, NextSet? next) => Rest(

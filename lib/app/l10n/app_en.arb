@@ -2199,7 +2199,7 @@
   "@summaryDone": {
     "description": "Leave the summary."
   },
-  "summaryNoteFailed": "Couldn't save the note",
+  "summaryNoteFailed": "Couldn't save. Try again.",
   "@summaryNoteFailed": {
     "description": "Note save failed."
   },
@@ -4826,5 +4826,43 @@
         "type": "String"
       }
     }
-  }
+  },
+  "loggerPosition": "Exercise {n} of {total}",
+  "@loggerPosition": {"description": "UI-04.", "placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "loggerNext": "Next: {name}",
+  "@loggerNext": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}}},
+  "loggerPrevious": "Previous: {name}",
+  "@loggerPrevious": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}}},
+  "loggerMovedTo": "{name}, exercise {n} of {total}",
+  "@loggerMovedTo": {"description": "UI-04.", "placeholders": {"name": {"type": "String"}, "n": {"type": "int"}, "total": {"type": "int"}}},
+  "loggerShowAll": "Show all exercises",
+  "@loggerShowAll": {"description": "UI-04."},
+  "loggerShowOne": "Show one exercise",
+  "@loggerShowOne": {"description": "UI-04."},
+  "summaryEffort": "How hard was it?",
+  "@summaryEffort": {
+    "description": "LOG-06."
+  },
+  "summaryEffort1": "Very easy",
+  "@summaryEffort1": {
+    "description": "LOG-06."
+  },
+  "summaryEffort2": "Easy",
+  "@summaryEffort2": {
+    "description": "LOG-06."
+  },
+  "summaryEffort3": "Moderate",
+  "@summaryEffort3": {
+    "description": "LOG-06."
+  },
+  "summaryEffort4": "Hard",
+  "@summaryEffort4": {
+    "description": "LOG-06."
+  },
+  "summaryEffort5": "All out",
+  "@summaryEffort5": {
+    "description": "LOG-06."
+  },
+  "summaryEffortChoice": "{n} {word}",
+  "@summaryEffortChoice": {"description": "LOG-06.", "placeholders": {"n": {"type": "int"}, "word": {"type": "String"}}}
 }

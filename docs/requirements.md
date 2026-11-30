@@ -32,6 +32,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | LOG-02 | Ghost Set + suggested target; PR badge when beaten | MVP | P2 | 02 | Done |
 | LOG-03 | Auto rest timer, notification + vibration, survives lock | MVP | P2 | 02 | Building |
 | LOG-04 | Warm-up / drop sets, failure flag, notes | v1.1 | P4 | 02 | Done |
+| LOG-06 | Session effort on the summary, 1–5, optional | v1.1 | P3 | 16 | Building |
 | LOG-05 | Finish summary: duration, volume, PRs, vs last session | MVP | P2 | 16 | Done |
 | EXL-01 | 800+ exercise library, search < 100 ms offline | MVP | P1 (data) / P2 (UI) | 04 | Done |
 | EXL-02 | Exercise detail: instructions, muscles, equipment, images, offline | MVP | P2 | 14 | Done |
@@ -56,6 +57,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | UI-01 | Illustrations; Home and rest day to the canvas; shared control fixes | P3 | 01, 08, 09, 15 | Done |
 | UI-02 | Art on every screen; logger progress; grouped settings | P3 | 02–05, 10, 13, 14, 16, 18, 22, 23 | Done |
 | UI-03 | Progress, Goals, Notifications, Backup to the canvas | P3 | 06, 07, 21, 24 | Done |
+| UI-04 | One exercise at a time in the logger, full list one tap away | P3 | 02 | Building |
 | IMG-01 | Every network image cached; account photo cleared on sign-out | P3 | 09b, 14, 23 | Done |
 | DEL-01 | Delete my account and data (NFR-05); see roadmap "Next up" | P3 | 23 | Building |
 

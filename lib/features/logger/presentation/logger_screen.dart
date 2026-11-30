@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,10 +23,12 @@ import '../../workout/domain/workout_template.dart';
 import '../data/providers.dart';
 import '../domain/ghost.dart';
 import '../domain/logger_rules.dart';
+import '../domain/rest_timer.dart';
 import '../domain/session_repository.dart';
 import '../domain/set_kinds.dart';
 import '../domain/workout_session.dart';
 import 'edit_set_sheet.dart';
+import 'exercise_pager.dart';
 import 'rest_bar.dart';
 import 'set_kind_sheet.dart';
 import 'set_row.dart';
@@ -42,6 +45,7 @@ class LoggerScreen extends ConsumerStatefulWidget {
   static const finishKey = ValueKey('logger.finish');
   static const addExerciseKey = ValueKey('logger.addExercise');
   static const menuKey = ValueKey('logger.menu');
+  static const viewKey = ValueKey('logger.view');
 
   @override
   ConsumerState<LoggerScreen> createState() => _LoggerScreenState();
@@ -49,6 +53,74 @@ class LoggerScreen extends ConsumerStatefulWidget {
 
 class _LoggerScreenState extends ConsumerState<LoggerScreen> {
   var _finishing = false;
+  // UI-04: the exercise shown, unless all are; its place, for when it goes.
+  var _all = false;
+  String? _sessionId;
+  // False only while last time's sets load: the opening row isn't final.
+  var _chosen = false;
+  String? _rowId;
+  var _index = 0;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _go(WorkoutSession s, SessionExercise row) {
+    setState(() {
+      _rowId = row.id;
+      _chosen = true;
+    });
+    _toTop();
+    final i = s.exercises.indexWhere((r) => r.id == row.id);
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      AppLocalizations.of(
+        context,
+      ).loggerMovedTo(row.name, i + 1, s.exercises.length),
+      Directionality.of(context),
+    );
+  }
+
+  void _track(WorkoutSession s) {
+    // Row ids come from the template, so the next workout may reuse them.
+    if (s.id != _sessionId) {
+      _sessionId = s.id;
+      _rowId = _pendingRow = null;
+      _all = _chosen = false;
+      _index = 0;
+    }
+    if (!_chosen) {
+      final last = {
+        for (final r in s.exercises)
+          r.exerciseId: ref.watch(lastSetsProvider(r.exerciseId)),
+      };
+      _rowId = openingRow(
+        s,
+        last: {
+          for (final MapEntry(:key, :value) in last.entries)
+            key: value.value ?? const {},
+        },
+      );
+      _chosen = last.values.every((v) => v.hasValue || v.hasError);
+    }
+    final i = s.exercises.indexWhere((r) => r.id == _rowId);
+    if (i >= 0) {
+      _index = i;
+    } else if (s.exercises.isEmpty) {
+      _rowId = null;
+      _index = 0;
+    } else {
+      _index = _index.clamp(0, s.exercises.length - 1);
+      _rowId = s.exercises[_index].id;
+    }
+  }
 
   SessionRepository get _repo => ref.read(sessionRepositoryProvider);
 
@@ -120,9 +192,11 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
     if (id == null) return;
     final e = await (await ref.read(exerciseCatalogProvider.future)).byId(id);
     if (e == null) return;
-    await _guard(
-      () => _repo.setExercises(s.id, addExercise(s.exercises, e, newId())),
+    final rowId = newId();
+    final ok = await _guard(
+      () => _repo.setExercises(s.id, addExercise(s.exercises, e, rowId)),
     );
+    if (ok) _show(rowId);
   }
 
   Future<void> _swap(WorkoutSession s, SessionExercise row) async {
@@ -130,7 +204,8 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
     if (id == null) return;
     final e = await (await ref.read(exerciseCatalogProvider.future)).byId(id);
     if (e == null) return;
-    await _guard(
+    final rowId = newId();
+    final ok = await _guard(
       () => _repo.setExercises(
         s.id,
         swapExercise(
@@ -139,10 +214,22 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
           e,
           // The highest logged set, so a gap stays with the old exercise.
           logged: s.setsOf(row.id).fold(0, (n, x) => x.setNo > n ? x.setNo : n),
-          newId: newId(),
+          newId: rowId,
         ),
       ),
     );
+    // With nothing logged the new exercise takes over the row itself.
+    if (ok) _show(s.setsOf(row.id).isEmpty ? row.id : rowId);
+  }
+
+  // The stream may bring the row a frame after the write; until then the
+  // current one stays.
+  String? _pendingRow;
+
+  void _show(String rowId) {
+    if (!mounted) return;
+    setState(() => _pendingRow = rowId);
+    if (!_all) _toTop();
   }
 
   @override
@@ -163,10 +250,30 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
       );
     }
 
+    if (s.exercises.any((r) => r.id == _pendingRow)) {
+      _rowId = _pendingRow;
+      _pendingRow = null;
+      _chosen = true;
+    }
+    _track(s);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(s.name),
         actions: [
+          IconButton(
+            key: LoggerScreen.viewKey,
+            tooltip: _all ? l10n.loggerShowOne : l10n.loggerShowAll,
+            icon: Icon(_all ? Icons.crop_square : Icons.view_list),
+            constraints: const BoxConstraints(
+              minWidth: RfSize.minTarget,
+              minHeight: RfSize.minTarget,
+            ),
+            onPressed: () {
+              setState(() => _all = !_all);
+              _toTop();
+            },
+          ),
           Padding(
             padding: const EdgeInsets.only(right: RfSpace.s4),
             child: RfButton(
@@ -196,25 +303,41 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
           children: [
             WorkoutProgress(session: s),
             Expanded(
-              child: ListView(
+              // Not lazy: a card dropped off screen would lose values changed
+              // but not logged (UI-04 AC7).
+              child: SingleChildScrollView(
+                controller: _scroll,
                 padding: const EdgeInsets.all(RfSpace.s16),
-                children: [
-                  for (final row in s.exercises)
-                    _ExerciseCard(
-                      key: ValueKey(row.id),
-                      session: s,
-                      row: row,
-                      units: units,
-                      guard: _guard,
-                      onSwap: () => _swap(s, row),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final row in s.exercises)
+                      Visibility(
+                        key: ValueKey('${s.id}.${row.id}'),
+                        visible: _all || row.id == _rowId,
+                        maintainState: true,
+                        child: _ExerciseCard(
+                          session: s,
+                          row: row,
+                          units: units,
+                          guard: _guard,
+                          onSwap: () => _swap(s, row),
+                        ),
+                      ),
+                    if (!_all)
+                      ExercisePager(
+                        rows: s.exercises,
+                        index: _index,
+                        onGo: (row) => _go(s, row),
+                      ),
+                    RfButton(
+                      key: LoggerScreen.addExerciseKey,
+                      label: l10n.loggerAddExercise,
+                      variant: RfButtonVariant.secondary,
+                      onPressed: () => _addExercise(s),
                     ),
-                  RfButton(
-                    key: LoggerScreen.addExerciseKey,
-                    label: l10n.loggerAddExercise,
-                    variant: RfButtonVariant.secondary,
-                    onPressed: () => _addExercise(s),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
@@ -231,7 +354,6 @@ class _ExerciseCard extends ConsumerWidget {
     required this.units,
     required this.guard,
     required this.onSwap,
-    super.key,
   });
 
   final WorkoutSession session;
@@ -380,7 +502,8 @@ class _ExerciseCard extends ConsumerWidget {
                     if (x.setNo == n) x,
                 ];
                 return SetRow(
-                  key: ValueKey('${row.id}.$n'),
+                  // A swapped exercise must not take the old one's values.
+                  key: ValueKey('${row.id}.${row.exerciseId}.$n'),
                   row: row,
                   setNo: n,
                   units: units,

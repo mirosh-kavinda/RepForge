@@ -121,6 +121,11 @@ Future<void> openLogger(
     await tester.tap(find.byKey(TodayCard.startKey));
     await tester.pumpAndSettle();
   }
+  // These tests are about the full list (UI-04 AC4).
+  if (find.byKey(LoggerScreen.viewKey).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(LoggerScreen.viewKey));
+    await tester.pumpAndSettle();
+  }
 }
 
 Finder setLabel(String label) => find.bySemanticsLabel(RegExp('^$label'));

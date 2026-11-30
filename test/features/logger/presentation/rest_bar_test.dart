@@ -131,6 +131,9 @@ Future<void> open(
   await tester.pump();
   await tester.tap(find.byKey(TodayCard.startKey));
   await tester.pumpAndSettle();
+  // These tests log across exercises: the full list (UI-04 AC4).
+  await tester.tap(find.byKey(LoggerScreen.viewKey));
+  await tester.pumpAndSettle();
 }
 
 Future<void> logSet(WidgetTester tester, int n, {int at = 0}) async {
