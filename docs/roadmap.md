@@ -63,6 +63,7 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-01 to UI-03: look and feel on a device; Sign in was never seen rendered.
 - IMG-01: a seen picture shows in airplane mode; sign-out removes the account photo.
 - DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
+- NFR-11: native speakers check the drafts in a `--dart-define=PREVIEW_LANGUAGES=true` build.
 - UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 - NFR-01: measure cold start again (Home loads more since UI-01).
@@ -74,7 +75,7 @@ Waiting on a phone or a real Firebase project, not on code:
 | ~~Free app or paid tier?~~ Decided 2026-11-24: free for now; revisit with BOD-02 (photos) | BOD-02 |
 | Ghost Set step: fixed 2.5 kg or smallest plate the user owns (1.25)? | LOG-02 |
 | Health Connect / Apple Health sync: v1.1 or later? | BOD-01 (data shape) |
-| Sinhala and Tamil translations at launch or after? | FND-01 (l10n setup is ready either way) |
+| ~~Sinhala and Tamil translations at launch or after?~~ After (2026-12-01, delegated) | FND-01 (l10n setup is ready either way) |
 
 ## Notes
 

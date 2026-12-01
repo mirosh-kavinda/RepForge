@@ -79,4 +79,4 @@ Each NFR is verified inside the slices that touch it (named in their spec's "Con
 | NFR-08 | Quality | ≥ 80 % unit coverage domain + metrics; widget tests logger + scheduler; sync integration test | CI gate (FND-01) |
 | NFR-09 | Observability | Crash reports, on with an off switch (Building). Performance and Analytics: later (owner, 2026-12-01) | [NFR-09](../specs/NFR-09-crash-reports/spec.md) |
 | NFR-10 | Cost | Free quotas to ~5k MAU: one write per finished workout | LOG-05, SYN-01 |
-| NFR-11 | Localisation | English first; ARB files ready for Sinhala, Tamil | FND-01 |
+| NFR-11 | Localisation | English first; Sinhala and Tamil drafts of the daily loop, off (Building) | [NFR-11](../specs/NFR-11-translations/spec.md) |

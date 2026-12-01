@@ -1,8 +1,13 @@
 import 'dart:ui';
 
-// FND-01 AC5: English only until si/ta are translated (their ARB files stay
-// empty).
-const appLocales = [Locale('en')];
+// NFR-11: si and ta are unchecked drafts, so only preview builds offer them.
+const appLocales = [
+  Locale('en'),
+  if (bool.fromEnvironment('PREVIEW_LANGUAGES')) ...[
+    Locale('si'),
+    Locale('ta'),
+  ],
+];
 
 // NFR-11, SCH-03: strings stay English, but the phone's region (en_GB, en_US …)
 // is kept so dates and the first day of the week follow it.
