@@ -1,3 +1,4 @@
+import '../crash/crash_reports.dart' show crashReportsKey;
 import '../sync/deletion_marker.dart';
 import 'app_database.dart';
 
@@ -15,7 +16,8 @@ class LocalDataWiper {
     'exercise_muscles',
     'app_meta',
   };
-  static const keptMetaKeys = {catalogVersionKey};
+  // Crash reports: the phone's choice, not the account's (NFR-09 AC6).
+  static const keptMetaKeys = {catalogVersionKey, crashReportsKey};
 
   // [keepDeletionOf]: an unfinished deletion of this account stays unfinished
   // (DEL-01), in the same transaction so it can't be lost.

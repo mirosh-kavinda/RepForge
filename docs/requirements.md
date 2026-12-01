@@ -76,6 +76,6 @@ Each NFR is verified inside the slices that touch it (named in their spec's "Con
 | NFR-06 | Accessibility | 48 dp targets, 200 % text, semantics labels, AA contrast both themes | FND-02, every UI slice |
 | NFR-07 | Platforms | Android 8+ / iOS 15+, phone first | FND-01 |
 | NFR-08 | Quality | ≥ 80 % unit coverage domain + metrics; widget tests logger + scheduler; sync integration test | CI gate (FND-01) |
-| NFR-09 | Observability | Crashlytics, Performance, Analytics with defined event list | FND-01 / P3 |
+| NFR-09 | Observability | Crash reports, on with an off switch (Building). Performance and Analytics: later (owner, 2026-12-01) | [NFR-09](../specs/NFR-09-crash-reports/spec.md) |
 | NFR-10 | Cost | Free quotas to ~5k MAU: one write per finished workout | LOG-05, SYN-01 |
 | NFR-11 | Localisation | English first; ARB files ready for Sinhala, Tamil | FND-01 |

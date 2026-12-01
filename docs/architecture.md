@@ -245,6 +245,12 @@ Local only (no FCM in MVP), scheduled on the phone, so they work offline.
   wiped on sign-out. A re-plan replaces future entries and never touches past ones.
 - Taps carry a route as payload (`/home`, `/report/<monday>`).
 
+## Crash reports (NFR-09)
+
+`lib/data/crash`: `CrashReporter` catches uncaught errors from before `runApp` and holds them until
+the `app_meta` choice (`crash.reports`, kept through a wipe) is read. Reports carry the error's type
+and stack only, never its message. Native collection is off until Dart turns it on.
+
 ## Data export (SYN-03)
 
 `features/export` reads every live record straight from Drift (`DriftExportReader`; finished

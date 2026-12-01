@@ -63,6 +63,7 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-01 to UI-03: look and feel on a device; Sign in was never seen rendered.
 - IMG-01: a seen picture shows in airplane mode; sign-out removes the account photo.
 - DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
+- NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 - NFR-01: measure cold start again (Home loads more since UI-01).
 
 ## Open questions (decide before the slice that needs it)

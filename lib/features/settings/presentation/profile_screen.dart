@@ -13,6 +13,7 @@ import '../../../app/widgets/rf_segmented.dart';
 import '../../../app/widgets/rf_stepper.dart';
 import '../../../core/clock.dart';
 import '../../../core/metrics/units.dart';
+import '../../../data/crash/crash_reports.dart';
 import '../../../data/sync/providers.dart';
 import '../../auth/data/deletion_providers.dart';
 import '../../auth/data/providers.dart';
@@ -33,6 +34,7 @@ class ProfileScreen extends ConsumerWidget {
   static const notificationsKey = ValueKey('settings.notifications');
   static const backupKey = ValueKey('settings.backup');
   static const exportKey = ValueKey('settings.export');
+  static const crashKey = ValueKey('settings.crash');
   static const deleteKey = ValueKey('settings.delete');
 
   Future<void> _write(
@@ -119,6 +121,7 @@ class ProfileScreen extends ConsumerWidget {
     final reminder = ref.watch(reminderPrefProvider).value;
     final notif = ref.watch(notificationPrefsProvider).value;
     final theme = ref.watch(appThemeModeProvider);
+    final crash = ref.watch(crashReportsOnProvider);
     final repo = ref.read(settingsRepositoryProvider);
     final u = settings.units;
     final user = ref.watch(currentUserProvider).value;
@@ -259,6 +262,28 @@ class ProfileScreen extends ConsumerWidget {
                     l10n.exportTitle,
                     l10n.exportSummary,
                     () => context.push(Routes.export),
+                  ),
+                  // NFR-09 AC4.
+                  SwitchListTile(
+                    key: crashKey,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: RfSpace.s16,
+                    ),
+                    title: Text(
+                      l10n.crashTitle,
+                      style: t.body.copyWith(color: c.textPrimary),
+                    ),
+                    subtitle: Text(
+                      l10n.crashSummary,
+                      style: t.label.copyWith(color: c.textSecondary),
+                    ),
+                    value: crash.value ?? false,
+                    onChanged: crash.hasValue
+                        ? (on) => _write(
+                            context,
+                            () => ref.read(crashReportsPrefProvider).set(on),
+                          )
+                        : null,
                   ),
                 ]),
                 // DEL-01 AC1. With no session only an unfinished deletion

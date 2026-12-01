@@ -3554,6 +3554,14 @@
       }
     }
   },
+  "crashTitle": "Crash reports",
+  "@crashTitle": {
+    "description": "Profile switch."
+  },
+  "crashSummary": "Sends what failed, where in the app's code, and your phone model. No workouts, body data, name or email.",
+  "@crashSummary": {
+    "description": "What a crash report holds."
+  },
   "settingsSaveFailed": "Couldn't save that change. Try again.",
   "@settingsSaveFailed": {
     "description": "A failed settings write."
