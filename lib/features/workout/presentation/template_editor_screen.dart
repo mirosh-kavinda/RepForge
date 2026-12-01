@@ -7,6 +7,7 @@ import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../app/widgets/rf_chip.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_tappable.dart';
 import '../../../core/metrics/units.dart';
 import '../../library/presentation/exercise_picker_screen.dart';
@@ -101,9 +102,11 @@ class _TemplateEditorScreenState extends ConsumerState<TemplateEditorScreen> {
   Future<void> _addExercises(EditorState s) async {
     final ids = await Navigator.of(context).push<List<String>>(
       MaterialPageRoute(
-        builder: (_) => ExercisePickerScreen(
-          alreadyAdded: {for (final e in s.exercises) e.exerciseId},
-          capacity: rules.remainingSlots(s.exercises),
+        builder: (_) => RfPage(
+          child: ExercisePickerScreen(
+            alreadyAdded: {for (final e in s.exercises) e.exerciseId},
+            capacity: rules.remainingSlots(s.exercises),
+          ),
         ),
       ),
     );

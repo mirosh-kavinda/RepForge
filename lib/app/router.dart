@@ -42,6 +42,7 @@ import '../features/settings/presentation/profile_screen.dart';
 import '../features/workout/presentation/template_editor_screen.dart';
 import '../features/workout/presentation/workouts_screen.dart';
 import 'shell.dart';
+import 'widgets/rf_page.dart';
 
 part 'router.g.dart';
 
@@ -133,6 +134,21 @@ String? appRedirect(
       : null;
 }
 
+// UI-05 AC2: every screen, unless [fullWidth], is an RfPage.
+GoRoute _page({
+  required String path,
+  required GoRouterWidgetBuilder builder,
+  List<RouteBase> routes = const [],
+  bool twoColumns = false,
+  bool fullWidth = false,
+}) => GoRoute(
+  path: path,
+  routes: routes,
+  builder: (context, state) => fullWidth
+      ? builder(context, state)
+      : RfPage(twoColumns: twoColumns, child: builder(context, state)),
+);
+
 /// App router. `indexedStack` keeps every tab's state alive (FND-01 AC6).
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
@@ -149,36 +165,34 @@ GoRouter router(Ref ref) {
       state.matchedLocation,
     ),
     routes: [
-      GoRoute(
-        path: Routes.start,
-        builder: (context, state) => const Scaffold(),
-      ),
-      GoRoute(
+      _page(path: Routes.start, builder: (context, state) => const Scaffold()),
+      _page(
         path: Routes.workout,
         builder: (context, state) => const LoggerScreen(),
       ),
-      GoRoute(
+      _page(
         path: Routes.photoAdd,
+        fullWidth: true,
         builder: (context, state) => const PhotoCaptureScreen(),
       ),
-      GoRoute(
+      _page(
         path: '/summary/:id',
         builder: (context, state) => SummaryScreen(
           sessionId: state.pathParameters['id']!,
           afterFinish: state.uri.queryParameters['after'] == 'finish',
         ),
       ),
-      GoRoute(
+      _page(
         path: Routes.notifications,
         builder: (context, state) => const CentreScreen(),
         routes: [
-          GoRoute(
+          _page(
             path: 'settings',
             builder: (context, state) => const NotificationsSettingsScreen(),
           ),
         ],
       ),
-      GoRoute(
+      _page(
         path: '/report/:week',
         builder: (context, state) => WeekReportScreen(
           week: switch (DateTime.tryParse(state.pathParameters['week']!)) {
@@ -187,45 +201,42 @@ GoRouter router(Ref ref) {
           },
         ),
       ),
-      GoRoute(
+      _page(
         path: Routes.account,
         builder: (context, state) => const AccountScreen(),
       ),
       // Outside the tabs, so it can't be left while it deletes (DEL-01).
-      GoRoute(
+      _page(
         path: Routes.deleteAccount,
         builder: (context, state) => const DeleteAccountScreen(),
         routes: [
           // Pushing the tab's own route from here would show the tabs twice.
-          GoRoute(
+          _page(
             path: 'export',
             builder: (context, state) => const ExportScreen(),
           ),
         ],
       ),
-      GoRoute(
+      _page(
         path: Routes.welcome,
         builder: (context, state) => const WelcomeScreen(),
       ),
-      GoRoute(
+      _page(
         path: Routes.onboarding,
         builder: (context, state) => const GoalLevelScreen(),
         routes: [
-          GoRoute(
+          _page(
             path: 'about',
             builder: (context, state) => const AboutYouScreen(),
           ),
-          GoRoute(
-            path: 'plan',
-            builder: (context, state) => const PlanScreen(),
-          ),
+          _page(path: 'plan', builder: (context, state) => const PlanScreen()),
         ],
       ),
-      GoRoute(
+      _page(
         path: Routes.signIn,
         builder: (context, state) => const SignInScreen(),
         routes: [
-          GoRoute(
+          _page(
             path: 'email',
             builder: (context, state) => const EmailSignInScreen(),
           ),
@@ -236,47 +247,48 @@ GoRouter router(Ref ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(
+              _page(
                 path: Routes.home,
+                twoColumns: true,
                 builder: (context, state) => const HomeScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
+              _page(
                 path: Routes.schedule,
                 builder: (context, state) => const ScheduleScreen(),
                 routes: [
-                  GoRoute(
+                  _page(
                     path: 'cycles',
                     builder: (context, state) => const CyclesScreen(),
                     routes: [
-                      GoRoute(
+                      _page(
                         path: 'new',
                         builder: (context, state) => CycleEditorScreen(
                           copyOf: state.uri.queryParameters['copyOf'],
                         ),
                       ),
-                      GoRoute(
+                      _page(
                         path: ':id',
                         builder: (context, state) =>
                             CycleEditorScreen(id: state.pathParameters['id']),
                       ),
                     ],
                   ),
-                  GoRoute(
+                  _page(
                     path: 'workouts',
                     builder: (context, state) => const WorkoutsScreen(),
                     routes: [
                       // Before ':id', so "new" is not read as an id.
-                      GoRoute(
+                      _page(
                         path: 'new',
                         builder: (context, state) => TemplateEditorScreen(
                           copyOf: state.uri.queryParameters['copyOf'],
                         ),
                       ),
-                      GoRoute(
+                      _page(
                         path: ':id',
                         builder: (context, state) => TemplateEditorScreen(
                           id: state.pathParameters['id'],
@@ -290,20 +302,20 @@ GoRouter router(Ref ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
+              _page(
                 path: Routes.library,
                 builder: (context, state) => const LibraryScreen(),
                 routes: [
-                  GoRoute(
+                  _page(
                     path: 'new',
                     builder: (context, state) => const CustomExerciseForm(),
                   ),
-                  GoRoute(
+                  _page(
                     path: 'exercise/:id',
                     builder: (context, state) =>
                         ExerciseDetailScreen(id: state.pathParameters['id']!),
                     routes: [
-                      GoRoute(
+                      _page(
                         path: 'edit',
                         builder: (context, state) =>
                             CustomExerciseForm(id: state.pathParameters['id']),
@@ -316,45 +328,47 @@ GoRouter router(Ref ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
+              _page(
                 path: Routes.progress,
+                twoColumns: true,
                 builder: (context, state) => const ProgressScreen(),
                 routes: [
-                  GoRoute(
+                  _page(
                     path: 'body',
                     builder: (context, state) => const BodyHistoryScreen(),
                     routes: [
-                      GoRoute(
+                      _page(
                         path: 'new',
                         builder: (context, state) => const BodyFormScreen(),
                       ),
-                      GoRoute(
+                      _page(
                         path: ':id',
                         builder: (context, state) =>
                             BodySnapshotScreen(id: state.pathParameters['id']!),
                       ),
                     ],
                   ),
-                  GoRoute(
+                  _page(
                     path: 'photos',
                     builder: (context, state) => const PhotosScreen(),
                     routes: [
-                      GoRoute(
+                      _page(
                         path: ':id',
+                        fullWidth: true,
                         builder: (context, state) =>
                             PhotoViewScreen(id: state.pathParameters['id']!),
                       ),
                     ],
                   ),
-                  GoRoute(
+                  _page(
                     path: 'goals',
                     builder: (context, state) => const GoalsScreen(),
                     routes: [
-                      GoRoute(
+                      _page(
                         path: 'new',
                         builder: (context, state) => const GoalFormScreen(),
                       ),
-                      GoRoute(
+                      _page(
                         path: ':id/edit',
                         builder: (context, state) => GoalFormScreen(
                           id: state.pathParameters['id'],
@@ -362,7 +376,7 @@ GoRouter router(Ref ref) {
                               .asNameMap()[state.uri.queryParameters['focus']],
                         ),
                       ),
-                      GoRoute(
+                      _page(
                         path: ':id/check-ins',
                         builder: (context, state) =>
                             GoalCheckInsScreen(id: state.pathParameters['id']!),
@@ -375,24 +389,24 @@ GoRouter router(Ref ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
+              _page(
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
-                  GoRoute(
+                  _page(
                     path: 'plates',
                     builder: (context, state) => const PlatesScreen(),
                   ),
-                  GoRoute(
+                  _page(
                     path: 'notifications',
                     builder: (context, state) =>
                         const NotificationsSettingsScreen(),
                   ),
-                  GoRoute(
+                  _page(
                     path: 'backup',
                     builder: (context, state) => const BackupScreen(),
                   ),
-                  GoRoute(
+                  _page(
                     path: 'export',
                     builder: (context, state) => const ExportScreen(),
                   ),

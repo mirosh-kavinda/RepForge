@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/rf_scales.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../auth/presentation/pending_deletion_banner.dart';
 import '../../auth/presentation/restore_card.dart';
 import '../../auth/presentation/verify_email_banner.dart';
@@ -38,11 +39,10 @@ class HomeScreen extends ConsumerWidget {
               VerifyEmailBanner(),
               RestoringLine(),
               HomeRestoreCard(),
-              StreakChip(),
-              CycleStrip(),
-              TodayCard(),
-              HomeStats(),
-              GoalCard(),
+              RfColumns(
+                start: [StreakChip(), CycleStrip(), TodayCard()],
+                end: [HomeStats(), GoalCard()],
+              ),
             ],
           ),
         ),

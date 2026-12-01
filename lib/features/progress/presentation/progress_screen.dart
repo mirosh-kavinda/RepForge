@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/rf_scales.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_segmented.dart';
 import '../../../core/clock.dart';
 import '../../body/presentation/body_card.dart';
@@ -64,12 +65,10 @@ class ProgressScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: RfSpace.s8),
-            const AdherenceSection(),
-            const StrengthSection(),
-            const VolumeSection(),
-            const BodyTrendsSection(),
-            const MuscleCard(),
-            const BodyCard(),
+            const RfColumns(
+              start: [AdherenceSection(), StrengthSection(), VolumeSection()],
+              end: [BodyTrendsSection(), MuscleCard(), BodyCard()],
+            ),
           ],
         ),
       ),

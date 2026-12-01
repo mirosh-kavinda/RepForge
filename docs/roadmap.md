@@ -42,7 +42,7 @@ Exit: the full train-log-review loop works offline on a real phone for one week 
 ## Phase 4 — v1.1 (weeks 11–14)
 
 BOD-02 Progress photos · PRG-03 Muscle heat map · GOL-02 Goal drift alerts · LOG-04 Advanced
-sets · SYN-03 CSV/JSON export · tablet layout.
+sets · SYN-03 CSV/JSON export · UI-05 tablet layout.
 
 ## Next up (marked 2026-11-29)
 
@@ -63,6 +63,7 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-01 to UI-03: look and feel on a device; Sign in was never seen rendered.
 - IMG-01: a seen picture shows in airplane mode; sign-out removes the account photo.
 - DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
+- UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 - NFR-01: measure cold start again (Home loads more since UI-01).
 

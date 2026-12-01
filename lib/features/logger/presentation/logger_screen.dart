@@ -11,6 +11,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_tappable.dart';
 import '../../../core/ids.dart';
 import '../../../core/metrics/units.dart';
@@ -180,8 +181,9 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
   Future<String?> _pick() async {
     final ids = await Navigator.of(context).push<List<String>>(
       MaterialPageRoute(
-        builder: (_) =>
-            const ExercisePickerScreen(alreadyAdded: {}, capacity: 1),
+        builder: (_) => const RfPage(
+          child: ExercisePickerScreen(alreadyAdded: {}, capacity: 1),
+        ),
       ),
     );
     return ids == null || ids.isEmpty ? null : ids.first;
@@ -435,8 +437,9 @@ class _ExerciseCard extends ConsumerWidget {
     // Not the Library tab's route: Back must return to the workout.
     void openDetail() => Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            ExerciseDetailScreen(id: row.exerciseId, readOnly: true),
+        builder: (_) => RfPage(
+          child: ExerciseDetailScreen(id: row.exerciseId, readOnly: true),
+        ),
       ),
     );
 

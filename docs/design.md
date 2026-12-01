@@ -100,6 +100,11 @@ Radius: xs 4 · sm 8 · md 12 (buttons) · lg 16 (cards) · pill. Spacing: 4-pt 
 - **RfChip / RfDayTile** — filter chip (outline → Ember when on), status chip (tint + on-tint);
   day tile states done, today (2 px Ember-ink border, `actionInk`, for ≥ 3:1 in light), rest, missed, planned (dashed); always a text label.
 
+## Tablets (UI-05)
+
+Sizes are `RfSize` tokens. From 840 x 480 the tabs move to a side rail; content is at most 720 wide and
+centred (`RfPage`, applied by the router); Home and Progress go to two columns (`RfColumns`).
+
 ## Screen inventory
 
 | # | Screen | Requirements |

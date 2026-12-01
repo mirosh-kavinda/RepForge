@@ -7,6 +7,7 @@ import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
 import '../../../app/widgets/rf_chip.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_tappable.dart';
 import '../data/providers.dart';
 import '../domain/exercise.dart';
@@ -72,7 +73,8 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
   Future<void> _create() async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
-        builder: (_) => CustomExerciseForm(initialName: _text.trim()),
+        builder: (_) =>
+            RfPage(child: CustomExerciseForm(initialName: _text.trim())),
       ),
     );
     if (id != null) await _search();

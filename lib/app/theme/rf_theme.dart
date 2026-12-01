@@ -96,6 +96,14 @@ ThemeData rfTheme(Brightness brightness) {
         ),
       ),
     ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: c.navBar,
+      indicatorColor: c.actionTint,
+      selectedIconTheme: IconThemeData(color: c.actionOnTint),
+      unselectedIconTheme: IconThemeData(color: c.textSecondary),
+      selectedLabelTextStyle: t.labelStrong.copyWith(color: c.textPrimary),
+      unselectedLabelTextStyle: t.labelStrong.copyWith(color: c.textSecondary),
+    ),
     // The default, Ember itself, is under AA on light surfaces (UI-01 AC10).
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
