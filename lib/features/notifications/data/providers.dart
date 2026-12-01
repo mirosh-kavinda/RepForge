@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -161,7 +162,11 @@ Future<void> notificationScheduler(Ref ref) async {
       history: history.value!,
       workoutNames: {for (final w in templates) w.id: w.name},
       weekly: weekly,
-      texts: L10nNotificationTexts(lookupAppLocalizations(appLocales.first)),
+      texts: L10nNotificationTexts(
+        lookupAppLocalizations(
+          resolveAppLocale(PlatformDispatcher.instance.locales, appLocales),
+        ),
+      ),
       goalAlerts: goalAlerts,
       shown: goalAlerts.isEmpty
           ? const {}

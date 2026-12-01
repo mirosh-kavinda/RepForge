@@ -8,11 +8,11 @@ Status: Approved (2026-12-01, delegated by the owner)
 - `appLocales` adds si and ta only with `--dart-define=PREVIEW_LANGUAGES=true`; a store build never sets
   it (AC1, AC2).
 - gen-l10n fills missing strings from English (AC3).
-- English stays first in `appLocales`: notification texts read it.
+- Notification texts resolve the phone's language the way the app does (AC2).
 
 ## Files
 
-`app_si.arb`, `app_ta.arb`, `app_locale.dart`, `test/app/shell_test.dart`, FND-01 spec, docs.
+`app_si.arb`, `app_ta.arb`, `app_locale.dart`, `notifications/data/providers.dart`, `test/app/shell_test.dart`, FND-01 spec, docs.
 
 ## Verification
 
