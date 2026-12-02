@@ -66,7 +66,6 @@ Waiting on a phone or a real Firebase project, not on code:
 - NFR-11: native speakers check the drafts in a `--dart-define=PREVIEW_LANGUAGES=true` build.
 - UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
-- NFR-01: measure cold start again (Home loads more since UI-01).
 
 ## Open questions (decide before the slice that needs it)
 
@@ -107,3 +106,15 @@ init) land, since both add startup work. iOS not yet measured (needs a Mac).
 The search numbers came from an in-memory DB on a debug build. The integration test now opens a
 file DB on a background isolate, like the app does; re-run it on a profile build next time a
 device is attached.
+
+### NFR-01 cold start, full app (2026-12-02, Note10, Android 12)
+
+Dev flavor, profile APK, signed in with real data, lands on a loaded Home. Same method as above.
+
+| Measure | Result | Target |
+|---|---|---|
+| Cold start, later launches (`TotalTime`) | 1715, 1670, 1663, 1729, 1623, 1664, 1674 ms (~1.67 s) | < 2 s |
+| `--trace-startup` | framework init 196 ms · first frame built 211 ms · first frame rasterized 1157 ms | — |
+
+Passes, with ~0.3 s headroom. Dart work is quick; most of the time is engine start and the
+first raster. Re-measure if a slice adds startup work.
