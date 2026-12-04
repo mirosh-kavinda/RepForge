@@ -267,6 +267,39 @@ final class VolumeProgressProvider
 
 String _$volumeProgressHash() => r'16c4e74bd59a0957652944512cedd3f61340f0e3';
 
+@ProviderFor(rangeMatters)
+final rangeMattersProvider = RangeMattersProvider._();
+
+final class RangeMattersProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  RangeMattersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'rangeMattersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$rangeMattersHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return rangeMatters(ref);
+  }
+}
+
+String _$rangeMattersHash() => r'8b76dd4426ff065480cc36a0d8f424490a42cbd9';
+
 @ProviderFor(bodyProgress)
 final bodyProgressProvider = BodyProgressProvider._();
 
