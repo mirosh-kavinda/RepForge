@@ -62,6 +62,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | UI-05 | Tablet layout: side rail, readable width, two columns on Home and Progress | P4 | all | Building |
 | UI-06 | Control and graphic contrast ≥ 3:1 in both themes ([spec](../specs/UI-06-contrast-hardening/spec.md)) | P4 | all | Building |
 | UI-07 | Home leads with one next step: Start above the list, secondary actions side by side ([spec](../specs/UI-07-home-next-step/spec.md)) | P4 | 01, 15 | Building |
+| UI-08 | Progress puts the change next to the number, as an arrow chip ([spec](../specs/UI-08-progress-change-chips/spec.md)) | P4 | 06 | Building |
 | IMG-01 | Every network image cached; account photo cleared on sign-out | P3 | 09b, 14, 23 | Done |
 | DEL-01 | Delete my account and data (NFR-05); see roadmap "Next up" | P3 | 23 | Building |
 

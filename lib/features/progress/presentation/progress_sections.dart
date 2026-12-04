@@ -124,9 +124,21 @@ class StrengthSection extends ConsumerWidget {
         if (!enoughForLine(points))
           ProgressNote(l10n.strengthNeedTwo)
         else ...[
-          Text(
-            format(points.last.value),
-            style: t.statXl.copyWith(color: c.textPrimary),
+          Wrap(
+            spacing: RfSpace.s12,
+            runSpacing: RfSpace.s4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                format(points.last.value),
+                style: t.statXl.copyWith(color: c.textPrimary),
+              ),
+              ChangeChip(
+                delta: series!.change!,
+                format: format,
+                upIsGood: true,
+              ),
+            ],
           ),
           const SizedBox(height: RfSpace.s8),
           ProgressLineChart(
@@ -142,12 +154,8 @@ class StrengthSection extends ConsumerWidget {
           ),
           const SizedBox(height: RfSpace.s8),
           Text(
-            l10n.strengthBest(format(series!.best!)),
+            l10n.strengthBest(format(series.best!)),
             style: t.body.copyWith(color: c.textPrimary),
-          ),
-          Text(
-            l10n.changeOverRange(signed(l10n, series.change!, format)),
-            style: t.label.copyWith(color: c.textSecondary),
           ),
         ],
         if (best != null && series!.measure == StrengthMeasure.e1rm)
@@ -234,11 +242,12 @@ class BodyTrendsSection extends ConsumerWidget {
         l10n.trendLatest(label, f(p.last.value)),
         style: t.labelStrong.copyWith(color: c.textPrimary),
       ),
-      Text(
-        l10n.changeOverRange(signed(l10n, p.last.value - p.first.value, f)),
-        style: t.label.copyWith(color: c.textSecondary),
-      ),
       const SizedBox(height: RfSpace.s4),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ChangeChip(delta: p.last.value - p.first.value, format: f),
+      ),
+      const SizedBox(height: RfSpace.s8),
       ProgressLineChart(
         lines: [ChartLine(label: label, points: p, color: color, format: f)],
         summary: _summary(l10n, label, range, p, f),

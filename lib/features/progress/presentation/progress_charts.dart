@@ -38,6 +38,68 @@ String signed(AppLocalizations l10n, double delta, String Function(double) f) {
   return delta > 0 ? '+$text' : '$_minus$text';
 }
 
+// UI-08: the change over the range as a chip; the arrow and the sign carry
+// the direction, colour only adds to it.
+class ChangeChip extends StatelessWidget {
+  const ChangeChip({
+    required this.delta,
+    required this.format,
+    this.upIsGood = false,
+    super.key,
+  });
+
+  final double delta;
+  final String Function(double) format;
+  final bool upIsGood;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = RfColors.of(context);
+    final t = RfTextStyles.of(context);
+    final flat = format(0) == format(delta.abs());
+    final up = !flat && delta > 0;
+    final (fill, ink) = upIsGood && up
+        ? (c.successTint, c.successOnTint)
+        : (c.bg, c.textPrimary);
+    final label = l10n.changeOverRange(signed(l10n, delta, format));
+    return Semantics(
+      label: label,
+      excludeSemantics: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: fill,
+          borderRadius: BorderRadius.circular(RfRadius.pill),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: RfSpace.s12,
+            vertical: RfSpace.s4,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                flat
+                    ? Icons.trending_flat
+                    : up
+                    ? Icons.trending_up
+                    : Icons.trending_down,
+                size: RfSpace.s16,
+                color: ink,
+              ),
+              const SizedBox(width: RfSpace.s4),
+              Flexible(
+                child: Text(label, style: t.labelStrong.copyWith(color: ink)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // AC7: what a touched point or bar shows; [noData] for a bar with no value
 // (PRG-02 AC5).
 String tooltipText(
