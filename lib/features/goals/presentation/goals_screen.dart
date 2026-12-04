@@ -270,7 +270,7 @@ class GoalTile extends ConsumerWidget {
                             child: ExcludeSemantics(
                               child: LinearProgressIndicator(
                                 value: percent / 100,
-                                color: c.actionFill,
+                                color: c.actionInk,
                                 backgroundColor: c.divider,
                                 borderRadius: BorderRadius.circular(
                                   RfRadius.pill,

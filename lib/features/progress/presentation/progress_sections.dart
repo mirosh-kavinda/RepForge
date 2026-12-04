@@ -134,7 +134,7 @@ class StrengthSection extends ConsumerWidget {
               ChartLine(
                 label: label,
                 points: points,
-                color: c.actionFill,
+                color: c.actionInk,
                 format: format,
               ),
             ],
@@ -254,9 +254,9 @@ class BodyTrendsSection extends ConsumerWidget {
         if (!enoughForLine(weight))
           ProgressNote(l10n.bodyTrendsNoData)
         else
-          ...line(l10n.bodyWeight, weight, c.actionFill, kg),
+          ...line(l10n.bodyWeight, weight, c.actionInk, kg),
         if (enoughForLine(fat))
-          ...line(l10n.bodyFat, fat, c.actionFill, pct)
+          ...line(l10n.bodyFat, fat, c.actionInk, pct)
         else if (enoughForLine(weight))
           ProgressNote(l10n.bodyFatNeedTwo),
       ],

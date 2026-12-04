@@ -31,7 +31,7 @@ class StepHeader extends StatelessWidget {
                   child: Container(
                     height: RfSpace.s4,
                     decoration: BoxDecoration(
-                      color: i <= step ? c.actionFill : c.surface,
+                      color: i <= step ? c.actionInk : c.divider,
                       borderRadius: BorderRadius.circular(RfRadius.xs),
                     ),
                   ),

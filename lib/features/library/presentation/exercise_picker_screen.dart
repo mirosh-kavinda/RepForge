@@ -308,7 +308,7 @@ class _PickRow extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: picked ? c.actionFill : null,
                       border: Border.all(
-                        color: picked ? c.actionFill : c.border,
+                        color: picked ? c.actionInk : c.textMuted,
                       ),
                       borderRadius: BorderRadius.circular(RfRadius.md),
                     ),

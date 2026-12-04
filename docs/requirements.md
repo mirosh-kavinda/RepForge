@@ -60,6 +60,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | UI-03 | Progress, Goals, Notifications, Backup to the canvas | P3 | 06, 07, 21, 24 | Done |
 | UI-04 | One exercise at a time in the logger, full list one tap away | P3 | 02 | Building |
 | UI-05 | Tablet layout: side rail, readable width, two columns on Home and Progress | P4 | all | Building |
+| UI-06 | Control and graphic contrast ≥ 3:1 in both themes ([spec](../specs/UI-06-contrast-hardening/spec.md)) | P4 | all | Building |
 | IMG-01 | Every network image cached; account photo cleared on sign-out | P3 | 09b, 14, 23 | Done |
 | DEL-01 | Delete my account and data (NFR-05); see roadmap "Next up" | P3 | 23 | Building |
 

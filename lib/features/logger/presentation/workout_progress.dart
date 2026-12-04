@@ -66,7 +66,7 @@ class WorkoutProgress extends ConsumerWidget {
               key: barKey,
               value: total == 0 ? 0 : session.sets.length / total,
               minHeight: RfSize.progressBar,
-              color: c.actionFill,
+              color: c.actionInk,
               backgroundColor: c.divider,
               borderRadius: BorderRadius.circular(RfRadius.pill),
             ),

@@ -38,7 +38,8 @@ ThemeData rfTheme(Brightness brightness) {
     surface: c.surface,
     onSurface: c.textPrimary,
     onSurfaceVariant: c.textSecondary,
-    outline: c.border,
+    // Stock switches draw their off state in outline; border is under 3:1 (UI-06 AC1).
+    outline: c.textMuted,
     outlineVariant: c.divider,
   );
 
@@ -110,6 +111,10 @@ ThemeData rfTheme(Brightness brightness) {
         foregroundColor: c.actionInk,
         minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
       ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: c.actionInk,
+      linearTrackColor: c.divider,
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,

@@ -204,7 +204,7 @@ class ProgressBarChart extends StatelessWidget {
                     else
                       BarChartRodData(
                         toY: noData.contains(p.date) ? 0 : p.value,
-                        color: c.actionFill,
+                        color: c.actionInk,
                         width: RfSize.chartBarWidth,
                         borderRadius: BorderRadius.circular(RfRadius.xs),
                         backDrawRodData: BackgroundBarChartRodData(

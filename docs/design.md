@@ -68,6 +68,11 @@ Values not on the canvas (light action tint/on-tint, rest/missed ink and on-tint
 border, onSolid) were set in the FND-02 spec (2026-11-21) and checked for AA contrast. The
 earlier dark success on-tint #3A4A1E (1.6:1 on its tint) was replaced by Volt #C8F560.
 
+Non-text contrast (UI-06): `border` and `divider` are under 3:1, so they only frame cards and
+separate rows. Anything that shows state — an off switch, an empty pick circle or box — uses
+`textMuted`. Bars, lines, rings, dots and picked borders use action ink, on a `divider` track;
+action fill is kept for solid shapes with text or an icon on them.
+
 ## Logo and voice
 
 Mark: Ember rounded square (radius 22 on 88) with three rising Graphite bars and an up-right
