@@ -39,7 +39,8 @@ On a tablet, phone screens stretch edge to edge: long lines, huge buttons, contr
 
 ## Decisions
 
-- An upright tablet keeps the bottom bar, within thumb reach.
+- A tablet narrower than 840 (most upright tablets) keeps the bottom bar, within thumb reach; the
+  rule is the window's width, not its orientation (clarified 2026-12-04 after review).
 
 ## Data touched
 

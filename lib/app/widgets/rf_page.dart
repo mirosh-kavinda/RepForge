@@ -37,15 +37,29 @@ class RfPage extends StatelessWidget {
 }
 
 // [start] and [end] one above the other, or side by side with room (AC3).
-class RfColumns extends StatelessWidget {
+class RfColumns extends StatefulWidget {
   const RfColumns({required this.start, required this.end, super.key});
 
   final List<Widget> start;
   final List<Widget> end;
 
   @override
+  State<RfColumns> createState() => _RfColumnsState();
+}
+
+class _RfColumnsState extends State<RfColumns> {
+  // AC4: global keys move each section between the two layouts instead of
+  // rebuilding it, so its state (a busy flag, Show all) survives a resize.
+  final _keys = <int, GlobalKey>{};
+
+  Widget _keep(int slot, Widget child) =>
+      KeyedSubtree(key: _keys.putIfAbsent(slot, GlobalKey.new), child: child);
+
+  @override
   Widget build(BuildContext context) {
     final low = MediaQuery.sizeOf(context).height < RfSize.tabletMinHeight;
+    final start = [for (final (i, w) in widget.start.indexed) _keep(i, w)];
+    final end = [for (final (i, w) in widget.end.indexed) _keep(1000 + i, w)];
     Widget column(List<Widget> children) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: children,
