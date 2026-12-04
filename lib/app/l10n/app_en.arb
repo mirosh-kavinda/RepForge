@@ -2600,6 +2600,10 @@
   "@bodyWeight": {
     "description": "Field and result label."
   },
+  "bodyNeedWeight": "Enter your weight to save",
+  "@bodyNeedWeight": {
+    "description": "Beside the disabled Save on the body snapshot form while weight is empty (BOD-01)."
+  },
   "bodyWaist": "Waist",
   "@bodyWaist": {
     "description": "Field label."
