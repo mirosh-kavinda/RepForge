@@ -440,7 +440,10 @@ class _TodayCardState extends ConsumerState<TodayCard> {
         ],
         if (primary != null) ...[const SizedBox(height: RfSpace.s4), primary],
         if (planned != null && !done && !skipped) TodayPlan(workout: planned),
-        if (!locked && !open) button(TodayCard.actionKey, l10n.undo, undo),
+        if (!locked && !open) ...[
+          const SizedBox(height: RfSpace.s4),
+          button(TodayCard.actionKey, l10n.undo, undo),
+        ],
         if (open) ...[
           const SizedBox(height: RfSpace.s4),
           group([markDone, actionsButton()]),
