@@ -9,8 +9,8 @@ const appLocales = [
   ],
 ];
 
-// NFR-11, SCH-03: strings stay English, but the phone's region (en_GB, en_US …)
-// is kept so dates and the first day of the week follow it.
+// NFR-11, SCH-03: strings stay English unless the build sets
+// PREVIEW_LANGUAGES, but the phone's region (en_GB, en_US …) is kept so dates and the first day of the week follow it.
 Locale resolveAppLocale(List<Locale>? device, Iterable<Locale> supported) {
   final languages = {for (final s in supported) s.languageCode};
   for (final l in device ?? const <Locale>[]) {
