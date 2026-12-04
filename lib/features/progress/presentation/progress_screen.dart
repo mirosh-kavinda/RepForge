@@ -8,6 +8,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_segmented.dart';
 import '../../../core/clock.dart';
+import '../../body/data/providers.dart';
 import '../../body/presentation/body_card.dart';
 import '../data/providers.dart';
 import '../domain/progress_rules.dart';
@@ -28,23 +29,43 @@ class ProgressScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final range = ref.watch(selectedRangeProvider);
+    // AC1: with nothing older than 4 weeks, every range shows the same.
+    final shortest = rangeStart(
+      ProgressRange.weeks4,
+      ref.watch(todayProvider),
+    )!;
+    final history = ref.watch(statusHistoryProvider).value ?? const [];
+    final snapshots = ref.watch(bodySnapshotsProvider).value ?? const [];
+    final lifts = ref.watch(strengthProgressProvider).value?.series.points;
+    final weeks = ref.watch(volumeProgressProvider).value ?? const [];
+    final showRange = [
+      for (final h in history) h.date,
+      for (final s in snapshots) s.date,
+      for (final p in lifts ?? const <ChartPoint>[]) p.date,
+      for (final w in weeks)
+        if (w.value > 0) w.date,
+    ].any((d) => d.isBefore(shortest));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabProgress)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(RfSpace.s16),
           children: [
-            RfSegmented<ProgressRange>(
-              label: l10n.rangeLabel,
-              options: {
-                for (final r in ProgressRange.values) r: rangeName(l10n, r),
-              },
-              selected: range,
-              onChanged: (r) {
-                if (r != null) ref.read(selectedRangeProvider.notifier).set(r);
-              },
-            ),
-            const SizedBox(height: RfSpace.s8),
+            if (showRange) ...[
+              RfSegmented<ProgressRange>(
+                label: l10n.rangeLabel,
+                options: {
+                  for (final r in ProgressRange.values) r: rangeName(l10n, r),
+                },
+                selected: range,
+                onChanged: (r) {
+                  if (r != null) {
+                    ref.read(selectedRangeProvider.notifier).set(r);
+                  }
+                },
+              ),
+              const SizedBox(height: RfSpace.s8),
+            ],
             Wrap(
               spacing: RfSpace.s8,
               children: [
