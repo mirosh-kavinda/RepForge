@@ -282,6 +282,22 @@ class _TodayCardState extends ConsumerState<TodayCard> {
       padding: const EdgeInsets.only(top: RfSpace.s4),
       child: Text(text, style: t.label.copyWith(color: color)),
     );
+    // UI-07 AC2, AC4: secondary buttons share a row unless text is large.
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    Widget group(List<Widget?> items) {
+      final xs = items.nonNulls.toList();
+      if (xs.length < 2 || large) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: xs,
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: RfSpace.s8,
+        children: [for (final x in xs) Expanded(child: x)],
+      );
+    }
 
     // AC8: a workout in progress can always be resumed from Home.
     final resume = inProgress == null
@@ -310,16 +326,18 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           ),
         ),
         line(weekday ?? l10n.homeDayOf(i + 1, total), c.restInk),
-        ?resume,
         if (status == DayStatus.moved && r?.linkedDate != null)
           line(
             l10n.homeMovedTo(week.full(r!.linkedDate!.weekday - 1)),
             c.textSecondary,
           ),
-        if (!locked &&
-            (status == DayStatus.unplannedRest || status == DayStatus.moved))
-          button(TodayCard.undoKey, l10n.undo, undo),
-        ?actionsButton(),
+        ?resume,
+        group([
+          if (!locked &&
+              (status == DayStatus.unplannedRest || status == DayStatus.moved))
+            button(TodayCard.undoKey, l10n.undo, undo),
+          actionsButton(),
+        ]),
         const SizedBox(height: RfSpace.s12),
         next,
         const SizedBox(height: RfSpace.s12),
@@ -340,6 +358,34 @@ class _TodayCardState extends ConsumerState<TodayCard> {
       final planned = template == null || template.exercises.isEmpty
           ? null
           : template;
+      // UI-07 AC1: the one main action, before the exercise list.
+      final open = !locked && !done && !skipped;
+      final Widget? primary = !open
+          ? resume
+          : resume ??
+                (template == null
+                    ? null
+                    : button(
+                        TodayCard.startKey,
+                        l10n.homeStartWorkout,
+                        () => _startWorkout(a, template),
+                        variant: RfButtonVariant.primary,
+                      ));
+      final markDone = button(
+        TodayCard.actionKey,
+        l10n.homeMarkDone,
+        () => _write(
+          () => repo.markDone(
+            cycleId: cycle.id,
+            date: a.date,
+            dayId: day.id,
+            dayIndex: i,
+          ),
+        ),
+        variant: primary == null
+            ? RfButtonVariant.primary
+            : RfButtonVariant.secondary,
+      );
       children = [
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -371,7 +417,6 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             ],
           ],
         ),
-        if (planned != null && !done && !skipped) TodayPlan(workout: planned),
         if (swappedLine != null) line(swappedLine, c.textSecondary),
         if (a.today.missedDays > 0)
           line(l10n.homeMissed(a.today.missedDays, name(shown)), c.missedInk),
@@ -393,45 +438,19 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             ],
           ),
         ],
-        if (locked || done || skipped) ?resume,
-        if (!locked) ...[
+        if (primary != null) ...[const SizedBox(height: RfSpace.s4), primary],
+        if (planned != null && !done && !skipped) TodayPlan(workout: planned),
+        if (!locked && !open) button(TodayCard.actionKey, l10n.undo, undo),
+        if (open) ...[
           const SizedBox(height: RfSpace.s4),
-          if (done || skipped)
-            button(TodayCard.actionKey, l10n.undo, undo)
-          else ...[
-            if (resume != null)
-              resume
-            else if (template != null)
-              button(
-                TodayCard.startKey,
-                l10n.homeStartWorkout,
-                () => _startWorkout(a, template),
-                variant: RfButtonVariant.primary,
-              ),
+          group([markDone, actionsButton()]),
+          if (status == DayStatus.planned && r?.linkedDate == null)
             button(
-              TodayCard.actionKey,
-              l10n.homeMarkDone,
-              () => _write(
-                () => repo.markDone(
-                  cycleId: cycle.id,
-                  date: a.date,
-                  dayId: day.id,
-                  dayIndex: i,
-                ),
-              ),
-              variant: resume == null && template == null
-                  ? RfButtonVariant.primary
-                  : RfButtonVariant.secondary,
+              TodayCard.undoKey,
+              l10n.undo,
+              undo,
+              variant: RfButtonVariant.ghost,
             ),
-            ?actionsButton(),
-            if (status == DayStatus.planned && r?.linkedDate == null)
-              button(
-                TodayCard.undoKey,
-                l10n.undo,
-                undo,
-                variant: RfButtonVariant.ghost,
-              ),
-          ],
         ],
         const SizedBox(height: RfSpace.s12),
         next,
