@@ -111,6 +111,21 @@ Future<List<ChartPoint>> volumeProgress(Ref ref) async {
   return weeklyVolume(sets, from, ref.watch(todayProvider));
 }
 
+// AC1: is any workout, schedule day or snapshot older than the shortest
+// range? Reads unfiltered history only, so the answer never depends on the
+// range it shows or hides.
+@riverpod
+Future<bool> rangeMatters(Ref ref) async {
+  ref.watch(activeSessionProvider);
+  final shortest = rangeStart(ProgressRange.weeks4, ref.watch(todayProvider))!;
+  bool old(DateTime? d) => d != null && d.isBefore(shortest);
+  final history = ref.watch(statusHistoryProvider).value ?? const [];
+  final snapshots = ref.watch(bodySnapshotsProvider.future);
+  if (history.any((h) => old(h.date))) return true;
+  if ((await snapshots).any((s) => old(s.date))) return true;
+  return old(await ref.read(sessionRepositoryProvider).firstWorkoutDate());
+}
+
 // AC4.
 @riverpod
 Future<BodyTrends> bodyProgress(Ref ref) async =>

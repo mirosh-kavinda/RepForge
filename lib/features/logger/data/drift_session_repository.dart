@@ -239,6 +239,18 @@ class DriftSessionRepository implements SessionRepository {
   }
 
   @override
+  Future<DateTime?> firstWorkoutDate() async {
+    final first = _db.workoutSessions.date.min();
+    final q = _db.selectOnly(_db.workoutSessions)
+      ..addColumns([first])
+      ..where(
+        _db.workoutSessions.endedAt.isNotNull() &
+            _db.workoutSessions.deletedAt.isNull(),
+      );
+    return (await q.getSingle()).read(first);
+  }
+
+  @override
   Future<List<({String id, String name})>> finishedOn(DateTime date) async {
     final rows =
         await (_db.select(_db.workoutSessions)

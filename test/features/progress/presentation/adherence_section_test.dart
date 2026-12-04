@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforge/app/app.dart';
+import 'package:repforge/app/widgets/rf_page.dart';
 import 'package:repforge/core/clock.dart';
 import 'package:repforge/features/library/data/providers.dart';
 import 'package:repforge/features/progress/data/providers.dart';
@@ -130,12 +131,9 @@ void main() {
       expect(inCard(find.text('10 of 16 training days')), findsOneWidget);
       expect(inCard(find.text('Streak: 4 days')), findsOneWidget);
       expect(inCard(find.text('Best: 7 days')), findsOneWidget);
-      final list = tester.widget<ListView>(find.byType(ListView).first);
-      final types = [
-        for (final w
-            in (list.childrenDelegate as SliverChildListDelegate).children)
-          w.runtimeType,
-      ];
+      // UI-05 puts the sections in RfColumns; its start column is in order.
+      final columns = tester.widget<RfColumns>(find.byType(RfColumns));
+      final types = [for (final w in columns.start) w.runtimeType];
       expect(
         types.indexOf(AdherenceSection),
         lessThan(types.indexOf(StrengthSection)),
@@ -229,7 +227,7 @@ void main() {
           if (e.data?.contains(' · ') ?? false) e.data!,
       ];
       expect(rows.first, startsWith('Fri, Nov 20'));
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+      await tester.ensureVisible(find.byKey(AdherenceSection.showAllKey));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(AdherenceSection.showAllKey));
       await tester.pumpAndSettle();

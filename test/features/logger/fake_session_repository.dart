@@ -293,6 +293,11 @@ class FakeSessionRepository implements SessionRepository {
   ];
 
   @override
+  Future<DateTime?> firstWorkoutDate() async => finishedList.isEmpty
+      ? null
+      : finishedList.map((w) => w.date).reduce((a, b) => a.isBefore(b) ? a : b);
+
+  @override
   Future<List<DateTime>> finishedSince(DateTime since) async => [
     for (final w in finishedList)
       if (!w.endedAt!.isBefore(since)) w.endedAt!,
