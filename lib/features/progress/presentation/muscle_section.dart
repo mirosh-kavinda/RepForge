@@ -164,7 +164,7 @@ class _Bar extends StatelessWidget {
             FractionallySizedBox(
               alignment: Alignment.centerLeft,
               widthFactor: max == 0 ? 0 : count.sets / max,
-              child: ColoredBox(color: under ? c.textMuted : c.actionFill),
+              child: ColoredBox(color: under ? c.textMuted : c.actionInk),
             ),
           ],
         ),

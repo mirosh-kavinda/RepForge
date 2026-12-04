@@ -258,7 +258,7 @@ class ProgressBarChart extends StatelessWidget {
                         width: RfSize.chartBarWidth,
                         borderRadius: BorderRadius.circular(RfRadius.xs),
                         borderSide: BorderSide(
-                          color: c.border,
+                          color: c.textMuted,
                           width: RfStroke.thin,
                         ),
                         borderDashArray: const [4, 4],

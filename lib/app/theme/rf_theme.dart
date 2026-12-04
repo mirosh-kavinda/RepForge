@@ -112,6 +112,16 @@ ThemeData rfTheme(Brightness brightness) {
         minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
       ),
     ),
+    // primary (action fill) is under 3:1 on light surfaces (UI-06 AC2).
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) =>
+            s.contains(WidgetState.selected) &&
+                !s.contains(WidgetState.disabled)
+            ? c.actionInk
+            : null,
+      ),
+    ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: c.actionInk,
       linearTrackColor: c.divider,

@@ -72,7 +72,7 @@ class GoalCard extends StatelessWidget {
                   color: selected ? c.actionFill : null,
                   border: Border.all(
                     color: selected ? c.actionInk : c.textMuted,
-                    width: 2,
+                    width: RfStroke.thick,
                   ),
                 ),
                 child: selected
