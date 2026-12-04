@@ -205,7 +205,7 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // The weight field can be scrolled away; say why Save is off.
-              if (_kg() == null && _weight.text.trim().isEmpty)
+              if (_kg() == null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: RfSpace.s8),
                   child: Text(
