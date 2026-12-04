@@ -123,22 +123,26 @@ class BodyResultsList extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: RfSpace.s12),
+                // Align fills the half, so every value meets the same edge.
                 Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        value,
-                        textAlign: TextAlign.end,
-                        style: t.labelStrong.copyWith(color: c.textPrimary),
-                      ),
-                      if (note != null)
+                  child: Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
                         Text(
-                          note,
+                          value,
                           textAlign: TextAlign.end,
-                          style: t.label.copyWith(color: c.textMuted),
+                          style: t.labelStrong.copyWith(color: c.textPrimary),
                         ),
-                    ],
+                        if (note != null)
+                          Text(
+                            note,
+                            textAlign: TextAlign.end,
+                            style: t.label.copyWith(color: c.textMuted),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ],
