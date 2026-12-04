@@ -3,9 +3,13 @@ import 'package:flutter/foundation.dart';
 // What a report says about an error. Messages are left out: they can hold
 // body data, e.g. a database error's parameters (NFR-09 AC2).
 class ReportedError {
-  ReportedError(Object error) : _type = '${error.runtimeType}';
+  ReportedError(Object error, {this.fatal = true})
+    : _type = '${error.runtimeType}';
 
   final String _type;
+
+  // Framework errors (layout, build) leave the app running.
+  final bool fatal;
 
   @override
   String toString() => _type;
@@ -30,7 +34,7 @@ class CrashReporter {
       present?.call(details);
       // A picture that can't load offline isn't a crash.
       if (details.silent || details.library == 'image resource service') return;
-      _report(details.exception, details.stack);
+      _report(details.exception, details.stack, fatal: false);
     };
     final previous = PlatformDispatcher.instance.onError;
     PlatformDispatcher.instance.onError = (error, stack) {
@@ -50,8 +54,8 @@ class CrashReporter {
     }
   }
 
-  void _report(Object error, StackTrace? stack) {
-    final e = ReportedError(error);
+  void _report(Object error, StackTrace? stack, {bool fatal = true}) {
+    final e = ReportedError(error, fatal: fatal);
     if (_decided) {
       _deliver(e, stack);
     } else if (_held.length < _maxHeld) {

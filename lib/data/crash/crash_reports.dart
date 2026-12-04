@@ -73,10 +73,20 @@ Future<void> _apply({
     // Turned off meanwhile: the next change closes it.
     if (!stillOn()) return;
     CrashReporter.instance.decide(
-      (e, stack) =>
-          crashlytics.recordError(e, stack, fatal: true, printDetails: false),
+      (e, stack) => crashlytics.recordError(
+        e,
+        stack,
+        fatal: e.fatal,
+        printDetails: false,
+      ),
     );
   } on Object {
     CrashReporter.instance.decide(null);
+    // The plugin keeps its last setting across launches: close it too.
+    try {
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
+    } on Object {
+      return;
+    }
   }
 }
