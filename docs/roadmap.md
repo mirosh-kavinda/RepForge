@@ -73,6 +73,10 @@ Order from [research/2026-12-05-usability-whole-app.md](research/2026-12-05-usab
 which follows [the screen ranking](research/2026-12-05-screen-ranking.md); delegated by the owner.
 Done from the first ranking: LOG-07, PRG-03 fix, UI-09.
 
+All built 2026-12-05 (each with its spec-reviewer pass), hand checks open: UI-10, BOD-03, WKT-03,
+the NTF-01 fix (N1, N6), the LOG-05 fix (N5), UI-11, and the small fixes F9, F10, N10–N13. Nothing
+else is queued; every requirement row is Done or Building.
+
 | # | Slice | Findings |
 |---|---|---|
 | 1 | UI-10, Home and logger polish, with Home's next step in view at 200 % text (01, 02) | N4, F4, F5, F8 |
