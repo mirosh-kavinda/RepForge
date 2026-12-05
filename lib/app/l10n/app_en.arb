@@ -5004,5 +5004,9 @@
   "librarySearchHint": "Name, muscle or machine",
   "@librarySearchHint": {
     "description": "EXL-01 AC2: Library search field hint."
+  },
+  "bodyCheckHeight": "Unusual results? Check your height",
+  "@bodyCheckHeight": {
+    "description": "BOD-03 AC6: button under body results no body is likely to have; opens About you."
   }
 }

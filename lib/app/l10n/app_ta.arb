@@ -924,5 +924,6 @@
   "homeLeftOpenNotice": "{when} முதல் {workout} இன்னும் திறந்துள்ளது",
   "homeLeftOpenClose": "முடிக்கவும் அல்லது நீக்கவும்",
   "librarySearch": "தேடு",
-  "librarySearchHint": "பெயர், தசை அல்லது இயந்திரம்"
+  "librarySearchHint": "பெயர், தசை அல்லது இயந்திரம்",
+  "bodyCheckHeight": "வழக்கத்துக்கு மாறான முடிவுகளா? உங்கள் உயரத்தைச் சரிபாருங்கள்"
 }

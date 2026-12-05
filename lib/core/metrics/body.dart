@@ -86,3 +86,13 @@ Estimate<double> ffmi({
     bodyFat: bodyFat,
   ).map((lbm) => lbm / (m * m));
 }
+
+// BOD-03 AC6: past these no body is likely, so the height or weight is
+// probably a typo. FFMI 32 is above the strongest recorded natural lifters.
+const bmiLikelyMin = 12.0;
+const bmiLikelyMax = 60.0;
+const ffmiLikelyMax = 32.0;
+
+bool unlikelyBody({double? bmi, double? ffmi}) =>
+    (bmi != null && (bmi < bmiLikelyMin || bmi > bmiLikelyMax)) ||
+    (ffmi != null && ffmi > ffmiLikelyMax);

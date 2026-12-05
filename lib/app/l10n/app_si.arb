@@ -924,5 +924,6 @@
   "homeLeftOpenNotice": "{when} සිට {workout} තවමත් විවෘතයි",
   "homeLeftOpenClose": "අවසන් කරන්න හෝ ඉවත් කරන්න",
   "librarySearch": "සොයන්න",
-  "librarySearchHint": "නම, මාංශ පේශිය හෝ යන්ත්‍රය"
+  "librarySearchHint": "නම, මාංශ පේශිය හෝ යන්ත්‍රය",
+  "bodyCheckHeight": "අසාමාන්‍ය ප්‍රතිඵල? ඔබේ උස පරීක්ෂා කරන්න"
 }
