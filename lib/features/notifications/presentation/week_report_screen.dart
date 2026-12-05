@@ -225,11 +225,19 @@ class _WeekPage extends ConsumerWidget {
       _Row(
         key: const ValueKey('report.weight'),
         label: l10n.reportWeight,
-        value: weight == null
-            ? l10n.reportWeightNone
-            : _signed(weightText(l10n, weight.abs(), u), weight),
+        value: switch ((weight, r.weightKg)) {
+          (final w?, _) => _signed(weightText(l10n, w.abs(), u), w),
+          (null, final kg?) => weightText(l10n, kg, u),
+          _ => l10n.reportWeightNone,
+        },
+        note: weight == null && r.weightKg != null
+            ? l10n.reportWeightFirst
+            : null,
         semanticValue: weight == null
-            ? null
+            ? switch (r.weightKg) {
+                final kg? => spokenWeight(l10n, kg, u),
+                null => null,
+              }
             : weight < 0
             ? l10n.summaryDown(spokenWeight(l10n, weight.abs(), u))
             : l10n.summaryUp(spokenWeight(l10n, weight.abs(), u)),

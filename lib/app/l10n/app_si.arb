@@ -915,5 +915,6 @@
   "authGoogleNotSetUp": "මෙම සංස්කරණයේ Google පිරීම සකසා නැත. ඊමේල් භාවිත කරන්න, නැතහොත් දැනට මඟ හරින්න.",
   "profileAboutNone": "උස, ස්ත්‍රී/පුරුෂ භාවය සහ උපන් වසර එක් කරන්න",
   "profileFtIn": "අඩි {feet} අඟල් {inches}",
-  "workoutsInCycle": "{cycle} හි"
+  "workoutsInCycle": "{cycle} හි",
+  "reportWeightFirst": "පළමු බර මැනීම, සසඳන්නට තවම කිසිවක් නැත"
 }

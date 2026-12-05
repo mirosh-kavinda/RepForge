@@ -14,3 +14,7 @@ Plan: ./plan.md · One commit `NTF-01: …` after T12 (no per-task commits).
 - [x] T10 Weekly report screen (swipe weeks), route `/report/:week`, Progress link, notification tap payload — test: `test/features/notifications/presentation/week_report_screen_test.dart` (AC3)
 - [x] T11 Sign-out cancels scheduled notifications and clears the centre; docs/architecture.md (NotificationPrefs phone only, notifications section) — test: scheduler test "edge sign-out" (edges)
 - [ ] T12 Run spec-reviewer against spec.md; fix gaps; set NTF-01 Done (manual: nudge, quiet-hours delay, report tap on a phone) — reviewed; gaps fixed (no-cycle weekly report, rest alerts off mid-rest, quiet-hours hint, skip/move/rest-today and cap tests, no body data in text, tabular figures, centre permission re-check); AC9 time-zone wording amended in the spec; Done waits on the manual phone check
+- [x] Fix (2026-12-05, N1 and N6 of the usability review): first weigh-in shows the weight;
+      planned at a rolling cycle's pace from its first day (AC3 amended); reviewed, fixed: pace
+      only from the active cycle's own first day, halves round down, spoken first weight;
+      untested by hand: owner checks the report and Home's week stat on the phone

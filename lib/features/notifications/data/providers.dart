@@ -16,6 +16,7 @@ import '../../logger/data/providers.dart';
 import '../../progress/data/providers.dart';
 import '../../progress/domain/progress_rules.dart';
 import '../../schedule/data/providers.dart';
+import '../../schedule/domain/cycle.dart';
 import '../../settings/data/providers.dart';
 import '../../settings/domain/reminder_rules.dart';
 import '../../workout/data/providers.dart';
@@ -62,6 +63,10 @@ Stream<int> unreadCount(Ref ref) =>
 
 // AC3: the week of [weekOf]. The week in progress counts its training days
 // still to come as planned, as the Monday notification will.
+Future<DateTime?> _firstDay(Ref ref, String cycleId) async => (await ref.watch(
+  dayRecordsProvider(cycleId, DateTime.utc(2000)).future,
+)).firstOrNull?.date;
+
 @riverpod
 Future<WeekReport> weekSummary(Ref ref, DateTime weekOf) async {
   final start = weekStart(weekOf);
@@ -92,6 +97,15 @@ Future<WeekReport> weekSummary(Ref ref, DateTime weekOf) async {
     ],
     sets: sets,
     snapshots: await ref.watch(bodySnapshotsProvider.future),
+    rolling: switch (t?.cycle) {
+      final c? when c.mode == CycleMode.rolling => (
+        training: c.days.where((d) => !d.isRest).length,
+        length: c.days.length,
+        // Its first record; startDate moves with re-anchoring.
+        since: await _firstDay(ref, c.id) ?? ref.watch(todayProvider),
+      ),
+      _ => null,
+    },
   );
 }
 

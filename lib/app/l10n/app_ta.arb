@@ -915,5 +915,6 @@
   "authGoogleNotSetUp": "இந்தப் பதிப்பில் Google உள்நுழைவு அமைக்கப்படவில்லை. மின்னஞ்சலைப் பயன்படுத்தவும் அல்லது இப்போதைக்குத் தவிர்க்கவும்.",
   "profileAboutNone": "உயரம், பாலினம், பிறந்த ஆண்டைச் சேர்க்கவும்",
   "profileFtIn": "{feet} அடி {inches} அங்குலம்",
-  "workoutsInCycle": "{cycle} இல்"
+  "workoutsInCycle": "{cycle} இல்",
+  "reportWeightFirst": "முதல் எடை அளவீடு, ஒப்பிட இன்னும் எதுவும் இல்லை"
 }

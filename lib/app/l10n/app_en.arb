@@ -4971,5 +4971,9 @@
   "@workoutsInCycle": {
     "description": "WKT-03 AC3: on a workout the active cycle uses; cycle is its name.",
     "placeholders": {"cycle": {"type": "String"}}
+  },
+  "reportWeightFirst": "First weigh-in, nothing to compare yet",
+  "@reportWeightFirst": {
+    "description": "NTF-01 AC3 amendment: weighed this week, nothing earlier to compare."
   }
 }
