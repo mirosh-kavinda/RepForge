@@ -919,5 +919,6 @@
   "fieldWithUnit": "{label} ({unit})",
   "goalNeedLift": "සුරැකීමට එසවීමක් තෝරන්න",
   "goalNeedTarget": "සුරැකීමට ඉලක්කයක් ඇතුළත් කරන්න",
-  "notificationsSettingsTitle": "දැනුම්දීම් සැකසුම්"
+  "notificationsSettingsTitle": "දැනුම්දීම් සැකසුම්",
+  "goalsNoneBody": "එසවීමක්, ඔබේ බර, ශරීර මේදය හෝ ඔබ පුහුණු වන වාර ගණන සඳහා ඉලක්කයක් සකසා, ඔබ නියමිත වේගයේ සිටිනවාදැයි බලන්න."
 }

@@ -4980,5 +4980,9 @@
   "notificationsSettingsTitle": "Notification settings",
   "@notificationsSettingsTitle": {
     "description": "N11: the settings screen's title, apart from the centre's."
+  },
+  "goalsNoneBody": "Set a target for a lift, your body weight, body fat or how often you train, and see whether you're on pace.",
+  "@goalsNoneBody": {
+    "description": "N13: what a goal does, on the empty Goals screen."
   }
 }

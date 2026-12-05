@@ -65,8 +65,18 @@ class GoalsScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.goalsNone,
+                      style: t.heading.copyWith(color: c.textPrimary),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: RfSpace.s8),
+                  // N13: say what a goal does before asking for one.
                   Text(
-                    l10n.goalsNone,
+                    l10n.goalsNoneBody,
                     style: t.body.copyWith(color: c.textSecondary),
                     textAlign: TextAlign.center,
                   ),

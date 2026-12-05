@@ -10,3 +10,4 @@ Plan: ./plan.md · One commit `GOL-01: …` after T8 (no per-task commits).
 - [x] T6 Home goal card / "Set a goal" link — test: `test/features/goals/presentation/goal_card_test.dart` (AC10, NFR-06)
 - [x] T7 NFR-06 pass on the goal screens (200 %, 48 dp, semantics); docs/architecture.md — test: NFR-06 cases in the T4–T6 files
 - [x] T8 Run spec-reviewer against spec.md; fix gaps; set GOL-01 Done
+- [x] Fix (2026-12-05, N13 of the usability review): the empty Goals screen says what a goal does; untested by hand
