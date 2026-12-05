@@ -127,8 +127,8 @@ class ProfileScreen extends ConsumerWidget {
     final crash = ref.watch(crashReportsOnProvider);
     final repo = ref.read(settingsRepositoryProvider);
     final u = settings.units;
-    final userAsync = ref.watch(currentUserProvider);
-    final user = userAsync.value;
+    final restored = ref.watch(authRestoredProvider);
+    final user = ref.watch(currentUserProvider).value;
     final deleting = ref.watch(deletionPendingProvider).value ?? false;
 
     Widget row(Key key, String title, String value, VoidCallback onTap) =>
@@ -174,9 +174,9 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabProfile)),
-      // N12: the account card would arrive after the rest and push it down;
-      // the session is read from the phone, so this wait is brief.
-      body: !userAsync.hasValue && !userAsync.hasError
+      // N12: until the saved session is read back, a null user is "not known
+      // yet", and the account card would arrive late and push Settings down.
+      body: !restored.hasValue && !restored.hasError
           ? const SizedBox.shrink()
           : ListView(
               children: [

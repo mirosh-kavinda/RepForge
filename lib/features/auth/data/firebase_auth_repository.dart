@@ -36,6 +36,14 @@ class FirebaseAuthRepository implements AuthRepository {
   final _users = StreamController<AuthUser?>.broadcast();
   StreamSubscription<User?>? _sub;
   AuthUser? _current;
+  final _restored = Completer<void>();
+
+  @override
+  Future<void> get restored => _restored.future;
+
+  void _markRestored() {
+    if (!_restored.isCompleted) _restored.complete();
+  }
 
   @override
   AuthUser? get currentUser => _current;
@@ -50,11 +58,16 @@ class FirebaseAuthRepository implements AuthRepository {
     final localId = await _store.localGuestId();
     if (localId != null) _emit(AuthUser.localGuest(id: localId));
     final auth = await _auth;
-    if (auth == null) return;
+    if (auth == null) return _markRestored();
+    // Firebase's first event is the session read back from the phone.
     _sub = auth.userChanges().listen((user) async {
-      if (user != null) return _emit(_map(user));
-      final id = await _store.localGuestId();
-      _emit(id == null ? null : AuthUser.localGuest(id: id));
+      if (user != null) {
+        _emit(_map(user));
+      } else {
+        final id = await _store.localGuestId();
+        _emit(id == null ? null : AuthUser.localGuest(id: id));
+      }
+      _markRestored();
     });
     await upgradeLocalGuest();
   }

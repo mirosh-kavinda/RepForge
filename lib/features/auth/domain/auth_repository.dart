@@ -11,6 +11,10 @@ abstract interface class AuthRepository {
 
   AuthUser? get currentUser;
 
+  // Completes once the saved session has been read back (or there is no
+  // backend): before that, a null user means "not known yet", not signed out.
+  Future<void> get restored;
+
   // False offline or when this build has no backend (AC9).
   Future<bool> isOnline();
 

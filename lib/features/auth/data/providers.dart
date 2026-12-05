@@ -93,5 +93,13 @@ AuthRepository authRepository(Ref ref) {
 Stream<AuthUser?> currentUser(Ref ref) =>
     ref.watch(authRepositoryProvider).userChanges();
 
+// AUTH-01 fix (N12): the session is known; bounded, so a backend that never
+// answers can't hold a screen back.
+@Riverpod(keepAlive: true, retry: _noRetry)
+Future<void> authRestored(Ref ref) => ref
+    .watch(authRepositoryProvider)
+    .restored
+    .timeout(const Duration(seconds: 3), onTimeout: () {});
+
 void startAuth(ProviderContainer container) =>
     container.read(authRepositoryProvider);

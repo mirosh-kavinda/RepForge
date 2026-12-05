@@ -127,7 +127,8 @@ sealed class FocusTip {
   const FocusTip();
 }
 
-// "Shoulders got 8 sets, under 10. Add 2 sets next week."
+// "Of the groups you trained, Shoulders got 8 sets, under 10. Add 2 sets next
+// week."
 class FocusUnder extends FocusTip {
   const FocusUnder(this.group, this.sets);
 

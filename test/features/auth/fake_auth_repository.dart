@@ -58,6 +58,9 @@ class FakeAuthRepository implements AuthRepository {
   AuthUser? get currentUser => _user;
 
   @override
+  Future<void> get restored async {}
+
+  @override
   Future<bool> isOnline() async => online;
 
   @override

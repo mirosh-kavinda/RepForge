@@ -269,7 +269,7 @@ final class WeekSummaryProvider
   }
 }
 
-String _$weekSummaryHash() => r'84d79fa801c22dda7ba50c56f9ece9649d47e323';
+String _$weekSummaryHash() => r'239efaadfc7c183be49577f8661d73a32fd25efc';
 
 final class WeekSummaryFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<WeekReport>, DateTime> {

@@ -11,4 +11,4 @@ Plan: ./plan.md · One commit `PRG-03: …` after T7 (no per-task commits).
 - [x] T7 Run spec-reviewer against spec.md; fix gaps; set PRG-03 Done — reviewed, no correctness bugs; gaps fixed (bounded set query, in-progress / midnight / 200 % stacking tests, number column, legend wording and wrap, figure height token); AC7 and NFR-06 wording amended to match the build
 - [x] Fix (2026-12-05, F3 of the screen ranking): a set counts once per group (AC2 amended);
       untested by hand: owner checks Legs after squats reads one per set
-- [x] Fix (2026-12-05, N10 of the usability review): the focus tip says it picks among trained groups (AC6 wording amended); si/ta drafts unchanged, for the translators; untested by hand
+- [x] Fix (2026-12-05, N10 of the usability review): the focus tip says it picks among trained groups (AC6 wording amended); si/ta drafts carry the same prefix; untested by hand

@@ -59,8 +59,9 @@ class GoalsScreen extends ConsumerWidget {
       body: SafeArea(
         child: switch (all) {
           null => const Center(child: CircularProgressIndicator()),
+          // Scrolls, so 200 % text never overflows (NFR-06).
           [] => Center(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(RfSpace.s24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

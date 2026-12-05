@@ -824,7 +824,7 @@
   "musclesLegendLight": "5க்குக் கீழ்",
   "musclesLegendMedium": "5 முதல் 10க்குக் கீழ்",
   "focusTitle": "அடுத்த வாரக் கவனம்",
-  "focusUnder": "{group}: {sets, plural, =1{1 செட்} other{{sets} செட்கள்}}, 10க்குக் கீழ். அடுத்த வாரம் {add, plural, =1{1 செட்} other{{add} செட்கள்}} சேர்க்கவும்.",
+  "focusUnder": "நீங்கள் பயிற்சி செய்த குழுக்களில், {group}: {sets, plural, =1{1 செட்} other{{sets} செட்கள்}}, 10க்குக் கீழ். அடுத்த வாரம் {add, plural, =1{1 செட்} other{{add} செட்கள்}} சேர்க்கவும்.",
   "focusAllMet": "பயிற்சி பெற்ற ஒவ்வொரு குழுவும் 10+ செட்கள் பெற்றது.",
   "homeMorning": "காலை வணக்கம்",
   "homeAfternoon": "மதிய வணக்கம்",
