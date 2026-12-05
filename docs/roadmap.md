@@ -67,6 +67,22 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 
+## Next up (marked 2026-12-05, from review round 3)
+
+Order from [research/2026-12-05-review-round-3.md](research/2026-12-05-review-round-3.md):
+200 % text, the app's Dark setting and the screens the usability review did not walk;
+delegated by the owner. The usability-review queue below is built.
+
+| # | Slice | Findings |
+|---|---|---|
+| 1 | LOG-07 fix: Home on a done day shows a left-open workout as its own line (01) | R1 |
+| 2 | PRG-03 fix: muscle bars measured against 10 sets (06, 22) | R2 |
+| 3 | EXL-01 fix: Library keyboard on return, history above how-to, search label (09, 10) | R3, R7, R11 |
+| 4 | BOD-03 fix: "check your height" when results are out of human range (06) | R4 |
+| 5 | PRG-02 fix: missed days group a workout that waited (06) | R5 |
+| 6 | SCH-01 fix: picker marks current and in-cycle workouts; a tapped day opens its actions (03, 17) | R6, R8 |
+| 7 | Small fixes in their own slices | R9, R10, R12, R13 |
+
 ## Next up (marked 2026-12-05, from the usability review)
 
 Order from [research/2026-12-05-usability-whole-app.md](research/2026-12-05-usability-whole-app.md),
