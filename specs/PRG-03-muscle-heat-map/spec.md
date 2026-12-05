@@ -36,8 +36,9 @@ on a body figure and in numbers, makes gaps easy to spot, and a short tip says w
   legend names the steps. Screen readers get one summary instead of the figures ("Most
   trained: Back 18 sets, Chest 16. Not trained: Core.").
 - **AC6** — Given the Weekly report with at least one group trained and under 10 sets, then a
-  "Focus next week" tip names the trained group furthest under 10: "Shoulders got 8 sets,
-  under 10. Add 2 sets next week." Given every trained group is at 10+, it says "Every
+  "Focus next week" tip names the trained group furthest under 10: "Of the groups you
+  trained, Shoulders got 8 sets, under 10. Add 2 sets next week." (wording amended 2026-12-05,
+  usability review N10: without it, naming Arms beside untrained Chest read as a mistake) Given every trained group is at 10+, it says "Every
   trained group got 10+ sets." Untrained groups are never named in the tip.
 - **AC7** — Given no finished sets in the window that count toward a group, then the section says "No sets in these
   7 days" (Progress) or "No sets this week" (report), the figures show all muscles as none,

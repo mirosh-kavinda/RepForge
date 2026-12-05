@@ -4540,7 +4540,7 @@
   "@focusTitle": {
     "description": "Weekly report tip title."
   },
-  "focusUnder": "{group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
+  "focusUnder": "Of the groups you trained, {group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
   "@focusUnder": {
     "description": "Weekly report tip.",
     "placeholders": {
