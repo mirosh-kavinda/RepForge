@@ -67,6 +67,19 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 
+## Next up (marked 2026-12-05, from the screen ranking)
+
+Order from [research/2026-12-05-screen-ranking.md](research/2026-12-05-screen-ranking.md),
+delegated by the owner.
+
+| # | Slice | Finding |
+|---|---|---|
+| 1 | LOG-07, a workout left open asks before it goes on (01, 02) | F1 |
+| 2 | PRG-03 fix, a set counts once per muscle group (06, 22) | F3 |
+| 3 | UI-09, waiting not missed: one carried-over line, Progress leads with lifts (01, 06) | F2, F6 |
+| 4 | UI-10, Home and logger polish (01, 02) | F4, F5, F8 |
+| 5 | Small fixes in BOD-01 and SET-01, Schedule wrap | F7, F9, F10 |
+
 ## Open questions (decide before the slice that needs it)
 
 | Question | Blocks |

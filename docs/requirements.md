@@ -32,6 +32,7 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | LOG-02 | Ghost Set + suggested target; PR badge when beaten | MVP | P2 | 02 | Done |
 | LOG-03 | Auto rest timer, notification + vibration, survives lock | MVP | P2 | 02 | Building |
 | LOG-04 | Warm-up / drop sets, failure flag, notes | v1.1 | P4 | 02 | Done |
+| LOG-07 | A workout left open asks before it goes on (finish as it was, or start again) | v1.1 | P4 | 01, 02 | — |
 | LOG-06 | Session effort on the summary, 1–5, optional | v1.1 | P3 | 16 | Building |
 | LOG-05 | Finish summary: duration, volume, PRs, vs last session | MVP | P2 | 16 | Done |
 | EXL-01 | 800+ exercise library, search < 100 ms offline | MVP | P1 (data) / P2 (UI) | 04 | Done |
@@ -63,6 +64,8 @@ Screen numbers refer to the design canvas (see [design.md](design.md)).
 | UI-06 | Control and graphic contrast ≥ 3:1 in both themes ([spec](../specs/UI-06-contrast-hardening/spec.md)) | P4 | all | Building |
 | UI-07 | Home leads with one next step: Start above the list, secondary actions side by side ([spec](../specs/UI-07-home-next-step/spec.md)) | P4 | 01, 15 | Building |
 | UI-08 | Progress puts the change next to the number, as an arrow chip ([spec](../specs/UI-08-progress-change-chips/spec.md)) | P4 | 06 | Building |
+| UI-09 | Waiting, not missed: one carried-over line on Home; Progress leads with lifts | P4 | 01, 06 | — |
+| UI-10 | Home and logger polish: steady loading, next set open, quieter Finish, no "0 kg" ghost | P4 | 01, 02 | — |
 | IMG-01 | Every network image cached; account photo cleared on sign-out | P3 | 09b, 14, 23 | Done |
 | DEL-01 | Delete my account and data (NFR-05); see roadmap "Next up" | P3 | 23 | Building |
 
