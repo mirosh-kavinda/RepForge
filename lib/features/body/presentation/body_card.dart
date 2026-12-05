@@ -9,7 +9,6 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
-import '../../../app/widgets/rf_tappable.dart';
 import '../../../core/metrics/units.dart';
 import '../../onboarding/data/providers.dart';
 import '../data/providers.dart';
@@ -58,6 +57,10 @@ class BodyCard extends ConsumerWidget {
               results: r,
               units: units,
               fatFromScale: latest.fatFromScale,
+              onFixProfile: () => context.push(Routes.bodyDetails),
+              profileMissing: profileMissing(
+                ref.watch(bodyProfileProvider).value,
+              ),
             ),
         ],
         const SizedBox(height: RfSpace.s12),
@@ -79,28 +82,26 @@ class BodyCard extends ConsumerWidget {
               variant: RfButtonVariant.secondary,
               onPressed: () => context.push(Routes.photos),
             ),
+            // UI-11 AC3: the history is its own button, not the whole card.
+            RfButton(
+              key: openKey,
+              label: l10n.bodyHistoryTitle,
+              size: RfButtonSize.md,
+              variant: RfButtonVariant.ghost,
+              onPressed: () => context.push(Routes.body),
+            ),
           ],
         ),
       ],
     );
 
-    return Semantics(
-      button: true,
-      label: l10n.bodyOpenHistory,
-      onTap: () => context.push(Routes.body),
-      child: RfTappable(
-        key: openKey,
-        radius: RfRadius.lg,
-        onTap: () => context.push(Routes.body),
-        child: Container(
-          padding: const EdgeInsets.all(RfSpace.s16),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(RfRadius.lg),
-          ),
-          child: body,
-        ),
+    return Container(
+      padding: const EdgeInsets.all(RfSpace.s16),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(RfRadius.lg),
       ),
+      child: body,
     );
   }
 }

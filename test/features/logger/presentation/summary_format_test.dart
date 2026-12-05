@@ -12,19 +12,19 @@ void main() {
     test('AC2 duration: m:ss under an hour, else h:mm', () {
       expect(
         durationText(l10n, const Duration(minutes: 42, seconds: 7)),
-        '42:07 min',
+        '42 min 7 s',
       );
       expect(
         durationText(l10n, const Duration(hours: 1, minutes: 2)),
-        '1:02 h',
+        '1 h 02 min',
       );
-      expect(durationText(l10n, Duration.zero), '0:00 min');
+      expect(durationText(l10n, Duration.zero), '0 s');
     });
 
     test('edge over 24 h shows all the hours', () {
       expect(
         durationText(l10n, const Duration(hours: 26, minutes: 5)),
-        '26:05 h',
+        '26 h 05 min',
       );
     });
 
@@ -53,7 +53,7 @@ void main() {
       expect(amountText(l10n, Measure.reps, 18, UnitSystem.metric), '18 reps');
       expect(
         amountText(l10n, Measure.time, 105, UnitSystem.metric),
-        '1:45 min',
+        '1 min 45 s',
       );
       expect(
         amountChange(l10n, Measure.reps, -2, UnitSystem.metric).text,

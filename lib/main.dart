@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
 import 'app/router.dart';
+import 'data/crash/crash_reporter.dart';
+import 'data/crash/crash_reports.dart';
 import 'data/notifications/local_notifications.dart';
 import 'data/sync/providers.dart';
 import 'features/auth/data/providers.dart';
@@ -13,6 +15,7 @@ import 'features/library/data/providers.dart';
 import 'features/notifications/data/providers.dart';
 
 void main() {
+  CrashReporter.instance.install();
   LicenseRegistry.addLicense(() async* {
     for (final (font, file) in [
       ('Space Grotesk', 'OFL-SpaceGrotesk.txt'),
@@ -29,6 +32,7 @@ void main() {
   );
   startCatalogImport(container);
   startAuth(container);
+  startCrashReports(container, container.read(firebaseReadyProvider.future));
   // SET-01, NTF-01: notifications follow the plan while the app runs; a
   // tap opens what it's about.
   LocalNotifications.instance.onTap = (payload) =>

@@ -141,6 +141,18 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
     final massWord = metric ? l10n.unitKilograms : l10n.unitPounds;
     final lengthWord = metric ? l10n.unitCentimetres : l10n.unitInches;
     final profileAsync = ref.watch(bodyProfileProvider);
+    final today = ref.watch(todayProvider);
+    final savedToday =
+        ref
+            .watch(bodySnapshotsProvider)
+            .value
+            ?.any(
+              (s) =>
+                  s.date.year == today.year &&
+                  s.date.month == today.month &&
+                  s.date.day == today.day,
+            ) ??
+        false;
 
     final weightError = _rangeError(l10n, _weight, Measure.weightKg, _kg());
     final errors = {
@@ -163,9 +175,7 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
       String? error,
     }) => Padding(
       padding: const EdgeInsets.only(top: RfSpace.s12),
-      // NFR-06: the unit in words, not "k g".
       child: Semantics(
-        hint: l10n.fieldInUnit(label, unitWord),
         child: TextField(
           key: key,
           controller: ctl,
@@ -174,7 +184,18 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
             FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
           ],
           decoration: InputDecoration(
-            labelText: label,
+            // UI-11 AC1: the unit shows before anything is typed; read once,
+            // in words, not "k g" (NFR-06). A label that names it already
+            // ("Body fat % …") stays as it is.
+            label: Semantics(
+              label: l10n.fieldInUnit(label, unitWord),
+              excludeSemantics: true,
+              child: Text(
+                label.contains(suffix)
+                    ? label
+                    : l10n.fieldWithUnit(label, suffix),
+              ),
+            ),
             suffixText: suffix,
             errorText: error,
           ),
@@ -188,13 +209,29 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(RfSpace.s16),
-          child: RfButton(
-            key: BodyFormScreen.saveKey,
-            label: l10n.bodySave,
-            loading: _saving,
-            onPressed: ok && !_saving && profileAsync.hasValue
-                ? () => _save(profile)
-                : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The weight field can be scrolled away; say why Save is off.
+              if (_kg() == null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: RfSpace.s8),
+                  child: Text(
+                    l10n.bodyNeedWeight,
+                    textAlign: TextAlign.center,
+                    style: t.label.copyWith(color: c.textSecondary),
+                  ),
+                ),
+              RfButton(
+                key: BodyFormScreen.saveKey,
+                label: l10n.bodySave,
+                loading: _saving,
+                onPressed: ok && !_saving && profileAsync.hasValue
+                    ? () => _save(profile)
+                    : null,
+              ),
+            ],
           ),
         ),
       ),
@@ -204,10 +241,12 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.bodyReplaces,
-                style: t.label.copyWith(color: c.textSecondary),
-              ),
+              // AC6: only true when today already has one.
+              if (savedToday)
+                Text(
+                  l10n.bodyReplaces,
+                  style: t.label.copyWith(color: c.textSecondary),
+                ),
               field(
                 BodyFormScreen.weightKey,
                 _weight,

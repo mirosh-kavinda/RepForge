@@ -21,7 +21,10 @@ on a body figure and in numbers, makes gaps easy to spot, and a short tip says w
 - **AC2** — Given the counts, then muscles roll up into six groups: Chest (chest); Back
   (lats, middle back, lower back, traps); Shoulders (shoulders); Arms (biceps, triceps,
   forearms); Legs (quadriceps, hamstrings, glutes, calves, adductors, abductors); Core
-  (abdominals). Totals show rounded to whole sets (½ rounds up).
+  (abdominals). A set counts once per group: 1 when one of its primary muscles is in the
+  group, else ½ when a secondary one is (amended 2026-12-05 after the screen ranking, F3:
+  summing muscles counted one squat set toward Legs two or three times). The figures keep
+  each muscle's own count. Totals show rounded to whole sets (½ rounds up).
 - **AC3** — Given the Progress tab, then a "Sets per muscle · last 7 days" card covers today
   and the 6 days before. Given the Weekly report, then the same section covers that report's
   Monday–Sunday week.
@@ -33,8 +36,9 @@ on a body figure and in numbers, makes gaps easy to spot, and a short tip says w
   legend names the steps. Screen readers get one summary instead of the figures ("Most
   trained: Back 18 sets, Chest 16. Not trained: Core.").
 - **AC6** — Given the Weekly report with at least one group trained and under 10 sets, then a
-  "Focus next week" tip names the trained group furthest under 10: "Shoulders got 8 sets,
-  under 10. Add 2 sets next week." Given every trained group is at 10+, it says "Every
+  "Focus next week" tip names the trained group furthest under 10: "Of the groups you
+  trained, Shoulders got 8 sets, under 10. Add 2 sets next week." (wording amended 2026-12-05,
+  usability review N10: without it, naming Arms beside untrained Chest read as a mistake) Given every trained group is at 10+, it says "Every
   trained group got 10+ sets." Untrained groups are never named in the tip.
 - **AC7** — Given no finished sets in the window that count toward a group, then the section says "No sets in these
   7 days" (Progress) or "No sets this week" (report), the figures show all muscles as none,

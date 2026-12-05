@@ -305,7 +305,7 @@ void main() {
       );
       expect(
         find.textContaining(
-          'Chest got 8 sets, under 10. Add 2 sets next week.',
+          'Of the groups you trained, Chest got 8 sets, under 10. Add 2 sets next week.',
         ),
         findsOneWidget,
       );

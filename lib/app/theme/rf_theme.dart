@@ -38,7 +38,8 @@ ThemeData rfTheme(Brightness brightness) {
     surface: c.surface,
     onSurface: c.textPrimary,
     onSurfaceVariant: c.textSecondary,
-    outline: c.border,
+    // Stock switches draw their off state in outline; border is under 3:1 (UI-06 AC1).
+    outline: c.textMuted,
     outlineVariant: c.divider,
   );
 
@@ -96,12 +97,34 @@ ThemeData rfTheme(Brightness brightness) {
         ),
       ),
     ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: c.navBar,
+      indicatorColor: c.actionTint,
+      selectedIconTheme: IconThemeData(color: c.actionOnTint),
+      unselectedIconTheme: IconThemeData(color: c.textSecondary),
+      selectedLabelTextStyle: t.labelStrong.copyWith(color: c.textPrimary),
+      unselectedLabelTextStyle: t.labelStrong.copyWith(color: c.textSecondary),
+    ),
     // The default, Ember itself, is under AA on light surfaces (UI-01 AC10).
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: c.actionInk,
         minimumSize: const Size(RfSize.minTarget, RfSize.minTarget),
       ),
+    ),
+    // primary (action fill) is under 3:1 on light surfaces (UI-06 AC2).
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) =>
+            s.contains(WidgetState.selected) &&
+                !s.contains(WidgetState.disabled)
+            ? c.actionInk
+            : null,
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: c.actionInk,
+      linearTrackColor: c.divider,
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,

@@ -209,7 +209,7 @@ class _EntryTile extends StatelessWidget {
                   width: RfSpace.s8,
                   height: RfSpace.s8,
                   decoration: BoxDecoration(
-                    color: c.actionFill,
+                    color: c.actionInk,
                     shape: BoxShape.circle,
                   ),
                 ),

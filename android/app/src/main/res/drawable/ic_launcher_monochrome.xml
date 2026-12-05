@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icons use only the shape, so the grey track is left out. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.14"
+        android:scaleY="0.14"
+        android:translateX="54"
+        android:translateY="54">
+        <path
+            android:pathData="M0,-200A200,200 0 1,1 -200,0"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeWidth="32" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M-96,-10H96A4,4 0 0,1 100,-6V6A4,4 0 0,1 96,10H-96A4,4 0 0,1 -100,6V-6A4,4 0 0,1 -96,-10ZM-79,-50H-61A5,5 0 0,1 -56,-45V45A5,5 0 0,1 -61,50H-79A5,5 0 0,1 -84,45V-45A5,5 0 0,1 -79,-50ZM61,-50H79A5,5 0 0,1 84,-45V45A5,5 0 0,1 79,50H61A5,5 0 0,1 56,45V-45A5,5 0 0,1 61,-50Z" />
+    </group>
+</vector>

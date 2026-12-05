@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/theme/rf_scales.dart';
@@ -11,6 +12,7 @@ import '../../schedule/domain/day_record.dart';
 import '../../workout/data/providers.dart';
 
 // UI-01 AC4: yesterday, today, next and then, by the calendar's rules.
+// UI-09 AC2: a missed yesterday is a plain tile named by its weekday.
 class CycleStrip extends ConsumerWidget {
   const CycleStrip({super.key});
 
@@ -56,7 +58,10 @@ class CycleStrip extends ConsumerWidget {
         2 => l10n.homeStripThen,
         _ => switch (status) {
           DayStatus.done => l10n.dayDone,
-          DayStatus.missed => l10n.dayMissed,
+          // Short, so it fits four across at large text.
+          DayStatus.missed => DateFormat.E(
+            Localizations.localeOf(context).toString(),
+          ).format(d.date),
           DayStatus.skipped => l10n.homeSkipped,
           _ => l10n.dayRest,
         },
@@ -69,8 +74,6 @@ class CycleStrip extends ConsumerWidget {
           ? (c.actionTint, c.actionOnTint, c.actionInk)
           : done
           ? (c.successTint, c.successOnTint, c.successBorder)
-          : status == DayStatus.missed
-          ? (c.missedTint, c.missedOnTint, c.missedTint)
           : rest
           ? (c.restTint, c.restOnTint, c.restTint)
           : (c.surface, c.textMuted, c.border);

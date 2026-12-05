@@ -47,13 +47,13 @@ void main() {
       expect(app.supportedLocales, [const Locale('en')]);
     });
 
-    test('AC5: Sinhala and Tamil ARB files exist and are empty', () async {
+    test('AC5: Sinhala and Tamil ARB files exist', () async {
       for (final code in ['si', 'ta']) {
         final file = File('lib/app/l10n/app_$code.arb');
         expect(file.existsSync(), isTrue, reason: 'app_$code.arb missing');
         final json =
             jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
-        expect(json.keys.where((k) => !k.startsWith('@@')), isEmpty);
+        expect(json['@@locale'], code);
       }
     });
 

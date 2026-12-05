@@ -206,7 +206,7 @@ void main() {
     testWidgets('AC2 name, date, duration, sets and volume', (tester) async {
       await openSummary(tester);
       expect(find.text('Legs · Mon, Nov 23, 2026'), findsOneWidget);
-      expect(find.text('1:02 h'), findsOneWidget);
+      expect(find.text('1 h 02 min'), findsOneWidget);
       expect(find.text('3'), findsOneWidget);
       expect(find.text('1,025 kg'), findsWidgets);
     });
@@ -224,7 +224,7 @@ void main() {
       expect(find.text('1,025 kg · +25 kg vs last time'), findsOneWidget);
       expect(find.text('Plank'), findsOneWidget);
       expect(find.text('60 s'), findsOneWidget);
-      expect(find.text('1:00 min'), findsOneWidget);
+      expect(find.text('1 min'), findsOneWidget);
     });
 
     testWidgets('LOG-04 AC8 set types, failure and the exercise note', (
@@ -337,7 +337,7 @@ void main() {
       final s = share.shared.single;
       expect(s.png, [1, 2, 3]);
       expect(s.fileName, endsWith('.png'));
-      expect(s.text, 'Legs · Mon, Nov 23, 2026 · 1:02 h · 1,025 kg');
+      expect(s.text, 'Legs · Mon, Nov 23, 2026 · 1 h 02 min · 1,025 kg');
     });
 
     testWidgets('AC7 the shared card renders to a PNG', (tester) async {
@@ -422,7 +422,7 @@ void main() {
       await openSummary(tester, textScale: 2);
       expect(tester.takeException(), isNull);
       expect(
-        find.bySemanticsLabel('Time, 1:02 h, down 3 min vs last time'),
+        find.bySemanticsLabel('Time, 1 h 02 min, down 3 min vs last time'),
         findsOneWidget,
       );
       expect(

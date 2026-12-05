@@ -16,6 +16,7 @@ class WeekReport {
     required this.prs,
     required this.streak,
     required this.weightChangeKg,
+    this.weightKg,
   });
 
   final DateTime start;
@@ -29,6 +30,8 @@ class WeekReport {
   final int streak;
   // Null unless weight was logged this week and there's one to compare.
   final double? weightChangeKg;
+  // The week's last weigh-in, shown when there is none before to compare.
+  final double? weightKg;
 
   DateTime get end => DateTime.utc(start.year, start.month, start.day + 6);
 
@@ -43,14 +46,22 @@ bool _within(DateTime d, DateTime from, DateTime to) =>
 double _volume(Iterable<DatedSet> sets) =>
     metrics.volume([for (final x in sets) ?forVolume(x.set)]);
 
+// The active rolling cycle: its training days, length, and its first day
+// here (AC3 amendment).
+typedef CyclePace = ({int training, int length, DateTime since});
+
 // [history] oldest first as [dayHistory] gives it; [stillPlanned] the
 // week's training days not yet reached (they count as planned, AC2).
+// [rolling]: the active cycle rolls, so a missed day only waits. From its
+// first day on, planned is its pace, not every waiting day; days before keep
+// their own records (another cycle, or none).
 WeekReport weekReport({
   required DateTime weekOf,
   required List<DatedStatus> history,
   List<DateTime> stillPlanned = const [],
   required List<DatedSet> sets,
   required List<BodySnapshot> snapshots,
+  CyclePace? rolling,
 }) {
   final start = weekStart(weekOf);
   final end = DateTime.utc(start.year, start.month, start.day + 6);
@@ -101,13 +112,39 @@ WeekReport weekReport({
       ? earlier.last
       : (inWeek.length > 1 ? inWeek.first : null);
 
+  final done = days.done + unscheduled;
+  var planned =
+      days.planned +
+      unscheduled +
+      stillPlanned.where((d) => _within(d, start, end)).length;
+  if (rolling != null && rolling.length > 0 && !rolling.since.isAfter(end)) {
+    final since = rolling.since;
+    bool before(DateTime d) => d.isBefore(since);
+    final earlier = m.trainingDays([
+      for (final x in history)
+        if (_within(x.date, start, end) && before(x.date)) x.status,
+    ]);
+    final unscheduledDates = {
+      for (final x in week)
+        if (!scheduled.contains(x.date)) x.date,
+    };
+    final unscheduledBefore = unscheduledDates.where(before).length;
+    final doneFrom =
+        days.done - earlier.done + unscheduledDates.length - unscheduledBefore;
+    final from = since.isAfter(start) ? since : start;
+    final covered = end.difference(from).inDays + 1;
+    // Halves round down: a train / rest cycle is 3 a week, not 4.
+    final pace = (covered * rolling.training / rolling.length - 0.5).ceil();
+    planned =
+        earlier.planned +
+        unscheduledBefore +
+        (pace < doneFrom ? doneFrom : pace);
+  }
+
   return WeekReport(
     start: start,
-    done: days.done + unscheduled,
-    planned:
-        days.planned +
-        unscheduled +
-        stillPlanned.where((d) => _within(d, start, end)).length,
+    done: done,
+    planned: planned,
     volumeKg: volume,
     volumeChangePct: previous == 0
         ? null
@@ -117,5 +154,6 @@ WeekReport weekReport({
     weightChangeKg: inWeek.isEmpty || base == null
         ? null
         : inWeek.last.$2 - base.$2,
+    weightKg: inWeek.lastOrNull?.$2,
   );
 }

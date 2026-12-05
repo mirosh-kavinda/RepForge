@@ -98,6 +98,9 @@ abstract interface class SessionRepository {
   // GOL-03 AC4: when each workout finished from [since] on ended.
   Future<List<DateTime>> finishedSince(DateTime since);
 
+  // PRG-01 AC1: the date of the oldest finished workout, or null for none.
+  Future<DateTime?> firstWorkoutDate();
+
   // LOG-05 AC8: finished workouts for the calendar date [date].
   Future<List<({String id, String name})>> finishedOn(DateTime date);
 
@@ -108,5 +111,6 @@ abstract interface class SessionRepository {
   // AC9: ends it, stores each set's PR flag (LOG-02), queues it once and marks
   // its day done, together. Throws
   // [NoSetsLogged] and writes nothing when no set was logged.
-  Future<void> finish(String sessionId);
+  // LOG-07 AC3: [endedAt] ends a left-open workout at its last set.
+  Future<void> finish(String sessionId, {DateTime? endedAt});
 }

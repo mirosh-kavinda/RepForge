@@ -1402,15 +1402,12 @@
       }
     }
   },
-  "homeMissed": "{count, plural, =1{{name} · missed yesterday} other{{name} · missed {count} days}}",
-  "@homeMissed": {
-    "description": "Home: today's training day carried over from missed days.",
+  "homeWaiting": "{count, plural, =1{Waiting 1 day} other{Waiting {count} days}}",
+  "@homeWaiting": {
+    "description": "UI-09: Home line when today's training day waited through missed days.",
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -1741,6 +1738,50 @@
   "loggerNeedSet": "Log at least one set",
   "@loggerNeedSet": {
     "description": "Finish with no sets."
+  },
+  "loggerLeftOpenTitle": "This workout is still open",
+  "@loggerLeftOpenTitle": {
+    "description": "LOG-07 sheet title: a workout left open for hours."
+  },
+  "loggerLeftOpenStarted": "Started {when}",
+  "@loggerLeftOpenStarted": {
+    "description": "LOG-07 sheet: when the open workout started.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenLastSet": "Last set at {time}",
+  "@loggerLeftOpenLastSet": {
+    "description": "LOG-07 sheet: time of its latest set.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenFinishAt": "Finish at {time}",
+  "@loggerLeftOpenFinishAt": {
+    "description": "LOG-07 sheet: finish, ending at the last set's time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenDiscard": "Discard it",
+  "@loggerLeftOpenDiscard": {
+    "description": "LOG-07 sheet: remove an open workout with no sets."
+  },
+  "homeOpenSince": "Open since {when}",
+  "@homeOpenSince": {
+    "description": "LOG-07: Home line under Resume for a workout left open.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
   },
   "loggerWeight": "Weight",
   "@loggerWeight": {
@@ -2077,24 +2118,6 @@
   "summaryNoneLabel": "No weighted sets",
   "@summaryNoneLabel": {
     "description": "Screen reader text for no volume."
-  },
-  "summaryMinSec": "{v} min",
-  "@summaryMinSec": {
-    "description": "A duration under an hour, m:ss.",
-    "placeholders": {
-      "v": {
-        "type": "String"
-      }
-    }
-  },
-  "summaryHourMin": "{v} h",
-  "@summaryHourMin": {
-    "description": "A duration of an hour or more, h:mm.",
-    "placeholders": {
-      "v": {
-        "type": "String"
-      }
-    }
   },
   "summaryMinutes": "{n} min",
   "@summaryMinutes": {
@@ -2600,6 +2623,10 @@
   "@bodyWeight": {
     "description": "Field and result label."
   },
+  "bodyNeedWeight": "Enter your weight to save",
+  "@bodyNeedWeight": {
+    "description": "Beside the disabled Save on the body snapshot form while weight is empty (BOD-01)."
+  },
   "bodyWaist": "Waist",
   "@bodyWaist": {
     "description": "Field label."
@@ -2897,10 +2924,6 @@
         "type": "String"
       }
     }
-  },
-  "bodyOpenHistory": "Body, open past snapshots",
-  "@bodyOpenHistory": {
-    "description": "Screen reader: the Body card."
   },
   "rangeLabel": "Time range",
   "@rangeLabel": {
@@ -3553,6 +3576,14 @@
         "type": "String"
       }
     }
+  },
+  "crashTitle": "Crash reports",
+  "@crashTitle": {
+    "description": "Profile switch."
+  },
+  "crashSummary": "Sends what failed, where in the app's code, and your phone model. No workouts, body data, name or email.",
+  "@crashSummary": {
+    "description": "What a crash report holds."
   },
   "settingsSaveFailed": "Couldn't save that change. Try again.",
   "@settingsSaveFailed": {
@@ -4509,7 +4540,7 @@
   "@focusTitle": {
     "description": "Weekly report tip title."
   },
-  "focusUnder": "{group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
+  "focusUnder": "Of the groups you trained, {group} got {sets, plural, =1{1 set} other{{sets} sets}}, under 10. Add {add, plural, =1{1 set} other{{add} sets}} next week.",
   "@focusUnder": {
     "description": "Weekly report tip.",
     "placeholders": {
@@ -4904,5 +4935,54 @@
   "authGoogleNotSetUp": "Google sign-in isn't set up in this build. Use email, or skip for now.",
   "@authGoogleNotSetUp": {
     "description": "AUTH-01: no Google client id in the build."
+  },
+  "profileAboutNone": "Add height, sex and birth year",
+  "@profileAboutNone": {
+    "description": "BOD-03 AC1: the About you row in Profile when nothing is set."
+  },
+  "profileFtIn": "{feet} ft {inches} in",
+  "@profileFtIn": {
+    "description": "BOD-03 AC1: a height in feet and inches.",
+    "placeholders": {"feet": {"type": "int"}, "inches": {"type": "int"}}
+  },
+  "workoutsInCycle": "In {cycle}",
+  "@workoutsInCycle": {
+    "description": "WKT-03 AC3: on a workout the active cycle uses; cycle is its name.",
+    "placeholders": {"cycle": {"type": "String"}}
+  },
+  "reportWeightFirst": "First weigh-in, nothing to compare yet",
+  "@reportWeightFirst": {
+    "description": "NTF-01 AC3 amendment: weighed this week, nothing earlier to compare."
+  },
+  "summaryHoursMinutes": "{h} h {m} min",
+  "@summaryHoursMinutes": {
+    "description": "LOG-05 AC2 amendment: a duration of an hour or more; m is two digits.",
+    "placeholders": {"h": {"type": "int"}, "m": {"type": "String"}}
+  },
+  "summaryMinutesSeconds": "{m} min {s} s",
+  "@summaryMinutesSeconds": {
+    "description": "LOG-05 AC2 amendment: a timed total under an hour.",
+    "placeholders": {"m": {"type": "int"}, "s": {"type": "int"}}
+  },
+  "fieldWithUnit": "{label} ({unit})",
+  "@fieldWithUnit": {
+    "description": "UI-11 AC1: a number field's label with its unit, e.g. Weight (kg).",
+    "placeholders": {"label": {"type": "String"}, "unit": {"type": "String"}}
+  },
+  "goalNeedLift": "Pick a lift to save",
+  "@goalNeedLift": {
+    "description": "UI-11 AC2: why Save is off on a strength goal."
+  },
+  "goalNeedTarget": "Enter a target to save",
+  "@goalNeedTarget": {
+    "description": "UI-11 AC2: why Save is off with no target."
+  },
+  "notificationsSettingsTitle": "Notification settings",
+  "@notificationsSettingsTitle": {
+    "description": "N11: the settings screen's title, apart from the centre's."
+  },
+  "goalsNoneBody": "Set a target for a lift, your body weight, body fat or how often you train, and see whether you're on pace.",
+  "@goalsNoneBody": {
+    "description": "N13: what a goal does, on the empty Goals screen."
   }
 }

@@ -34,7 +34,7 @@ class RestoringLine extends ConsumerWidget {
               child: CircularProgressIndicator(
                 strokeWidth: RfStroke.medium,
                 value: p.total == 0 ? null : p.done / p.total,
-                color: c.actionFill,
+                color: c.actionInk,
               ),
             ),
             const SizedBox(width: RfSpace.s8),

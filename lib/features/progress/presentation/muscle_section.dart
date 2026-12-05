@@ -6,7 +6,6 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../core/clock.dart';
-import '../../library/domain/exercise.dart';
 import '../data/providers.dart';
 import '../domain/muscle_rules.dart';
 import 'body_figure.dart';
@@ -68,7 +67,7 @@ class MuscleSection extends StatelessWidget {
 
   final String title;
   final String emptyText;
-  final Map<Muscle, double> sets;
+  final MuscleCounts sets;
   final bool showTip;
 
   @override
@@ -76,7 +75,7 @@ class MuscleSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
-    final ranked = rankedGroups(groupSets(sets));
+    final ranked = rankedGroups(sets.groups);
     final empty = ranked.every((g) => g.sets == 0);
     final tip = showTip ? focusText(l10n, focusTip(ranked)) : null;
 
@@ -108,7 +107,7 @@ class MuscleSection extends StatelessWidget {
                             constraints: const BoxConstraints(
                               maxHeight: RfSize.bodyFigureMaxHeight,
                             ),
-                            child: BodyFigure(side: side, sets: sets),
+                            child: BodyFigure(side: side, sets: sets.muscles),
                           ),
                           const SizedBox(height: RfSpace.s4),
                           ExcludeSemantics(
@@ -164,7 +163,7 @@ class _Bar extends StatelessWidget {
             FractionallySizedBox(
               alignment: Alignment.centerLeft,
               widthFactor: max == 0 ? 0 : count.sets / max,
-              child: ColoredBox(color: under ? c.textMuted : c.actionFill),
+              child: ColoredBox(color: under ? c.textMuted : c.actionInk),
             ),
           ],
         ),
@@ -338,7 +337,7 @@ class MuscleCard extends ConsumerWidget {
     return MuscleSection(
       title: l10n.musclesTitle7,
       emptyText: l10n.musclesEmpty7,
-      sets: async.value ?? const {},
+      sets: async.value ?? noMuscleCounts,
     );
   }
 }

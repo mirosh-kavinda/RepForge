@@ -96,7 +96,7 @@ class GoalCard extends ConsumerWidget {
                   Expanded(
                     child: LinearProgressIndicator(
                       value: (status?.percent ?? 0) / 100,
-                      color: c.actionFill,
+                      color: c.actionInk,
                       backgroundColor: c.divider,
                       borderRadius: BorderRadius.circular(RfRadius.pill),
                     ),

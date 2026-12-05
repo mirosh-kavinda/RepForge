@@ -96,7 +96,7 @@ final class TemplatesProvider
   }
 }
 
-String _$templatesHash() => r'79034fa2ecde4c848f647a0474d355bf8c209bd8';
+String _$templatesHash() => r'30df13805a94a72491543c8a3bdb6787458fa925';
 
 @ProviderFor(workoutMuscles)
 final workoutMusclesProvider = WorkoutMusclesFamily._();

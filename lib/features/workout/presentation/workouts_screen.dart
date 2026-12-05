@@ -8,7 +8,10 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_chip.dart';
 import '../../../app/widgets/rf_tappable.dart';
+import '../../schedule/data/providers.dart';
+import '../../schedule/domain/cycle.dart';
 import '../data/providers.dart';
 import '../domain/template_rules.dart';
 import '../domain/workout_template.dart';
@@ -55,6 +58,11 @@ class WorkoutsScreen extends ConsumerWidget {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     final templates = ref.watch(templatesProvider);
+    // WKT-03 AC3.
+    final cycle = ref.watch(activeCycleProvider).value;
+    final inCycle = {
+      for (final d in cycle?.days ?? const <CycleDay>[]) ?d.workoutId,
+    };
 
     final newButton = RfButton(
       key: newKey,
@@ -110,6 +118,9 @@ class WorkoutsScreen extends ConsumerWidget {
                   itemBuilder: (context, i) {
                     final w = value[i];
                     final summary = _summary(l10n, w);
+                    final mark = cycle != null && inCycle.contains(w.id)
+                        ? l10n.workoutsInCycle(cycle.name)
+                        : null;
                     void open() => context.push(Routes.workoutEdit(w.id));
                     return Container(
                       key: ValueKey(w.id),
@@ -123,7 +134,7 @@ class WorkoutsScreen extends ConsumerWidget {
                             child: Semantics(
                               container: true,
                               button: true,
-                              label: '${w.name}, $summary',
+                              label: [w.name, ?mark, summary].join(', '),
                               onTap: open,
                               excludeSemantics: true,
                               child: RfTappable(
@@ -136,6 +147,13 @@ class WorkoutsScreen extends ConsumerWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(w.name, style: t.heading),
+                                      if (mark != null) ...[
+                                        const SizedBox(height: RfSpace.s4),
+                                        RfChip.status(
+                                          label: mark,
+                                          role: RfRole.action,
+                                        ),
+                                      ],
                                       const SizedBox(height: RfSpace.s4),
                                       Text(
                                         summary,

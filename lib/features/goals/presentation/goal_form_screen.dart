@@ -257,6 +257,17 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
       _ => units == UnitSystem.metric ? l10n.unitKg : l10n.unitLb,
     };
 
+    final whyOff = ready || _saving
+        ? null
+        : _type == GoalType.strength && _lift == null && lifts.isNotEmpty
+        ? l10n.goalNeedLift
+        : current != null && _target.text.trim().isEmpty
+        ? l10n.goalNeedTarget
+        // An edited strength goal whose lift has no logged sets left.
+        : _type == GoalType.strength && history != null && current == null
+        ? l10n.goalNoLifts
+        : null;
+
     Widget note(String text) => Padding(
       padding: const EdgeInsets.only(top: RfSpace.s8),
       child: Text(text, style: t.body.copyWith(color: c.textSecondary)),
@@ -269,11 +280,27 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(RfSpace.s16),
-          child: RfButton(
-            key: GoalFormScreen.saveKey,
-            label: l10n.goalSave,
-            loading: _saving,
-            onPressed: ready ? () => _save(start!, target) : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // UI-11 AC2: why Save is off, when the form doesn't already say.
+              if (whyOff case final why?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: RfSpace.s8),
+                  child: Text(
+                    why,
+                    textAlign: TextAlign.center,
+                    style: t.label.copyWith(color: c.textSecondary),
+                  ),
+                ),
+              RfButton(
+                key: GoalFormScreen.saveKey,
+                label: l10n.goalSave,
+                loading: _saving,
+                onPressed: ready ? () => _save(start!, target) : null,
+              ),
+            ],
           ),
         ),
       ),
@@ -343,7 +370,6 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
               note(l10n.goalNow(goalValue(l10n, _type, current, units))),
               const SizedBox(height: RfSpace.s12),
               Semantics(
-                hint: l10n.fieldInUnit(l10n.goalTarget, unitWord),
                 child: TextField(
                   key: GoalFormScreen.targetKey,
                   controller: _target,
@@ -357,7 +383,14 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                     ),
                   ],
                   decoration: InputDecoration(
-                    labelText: l10n.goalTarget,
+                    // UI-11 AC1; read once, in words (NFR-06).
+                    label: Semantics(
+                      label: l10n.fieldInUnit(l10n.goalTarget, unitWord),
+                      excludeSemantics: true,
+                      child: Text(
+                        l10n.fieldWithUnit(l10n.goalTarget, unitShort),
+                      ),
+                    ),
                     suffixText: unitShort,
                     errorText: targetProblemText(l10n, problem),
                   ),

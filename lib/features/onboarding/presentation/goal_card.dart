@@ -46,7 +46,7 @@ class GoalCard extends StatelessWidget {
             color: c.surface,
             borderRadius: BorderRadius.circular(RfRadius.lg),
             border: Border.all(
-              color: selected ? c.actionFill : c.border,
+              color: selected ? c.actionInk : c.border,
               width: selected ? 2 : 1,
             ),
           ),
@@ -70,9 +70,10 @@ class GoalCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: selected ? c.actionFill : null,
-                  border: selected
-                      ? null
-                      : Border.all(color: c.border, width: 2),
+                  border: Border.all(
+                    color: selected ? c.actionInk : c.textMuted,
+                    width: RfStroke.thick,
+                  ),
                 ),
                 child: selected
                     ? Icon(Icons.check, size: RfSpace.s16, color: c.onSolid)

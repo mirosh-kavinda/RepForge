@@ -62,6 +62,9 @@ class FakeTemplateRepository implements TemplateRepository {
 
   @override
   Future<void> ensureStarters() async => startersCalls++;
+
+  @override
+  Future<int> mergeStarterCopies() async => 0;
 }
 
 Exercise fakeExercise(String id, String name, List<Muscle> muscles) => Exercise(

@@ -42,7 +42,7 @@ Exit: the full train-log-review loop works offline on a real phone for one week 
 ## Phase 4 — v1.1 (weeks 11–14)
 
 BOD-02 Progress photos · PRG-03 Muscle heat map · GOL-02 Goal drift alerts · LOG-04 Advanced
-sets · SYN-03 CSV/JSON export · tablet layout.
+sets · SYN-03 CSV/JSON export · UI-05 tablet layout.
 
 ## Next up (marked 2026-11-29)
 
@@ -52,7 +52,7 @@ Owner decided on 2026-11-30. Build in this order.
 |---|---|---|
 | 1 | Account deletion, DEL-01 (NFR-05; before release) | Built 2026-11-30, phone check open. At once, app only, type DELETE and sign in again |
 | 2 | UI-04, logger: one exercise at a time with Next (02) | Built, hand check open. Yes, full list one tap away for supersets |
-| 3 | LOG-06, session effort on the summary (16) | Built, hand check open; deploy firestore.rules before release. 1–5, optional |
+| 3 | LOG-06, session effort on the summary (16) | Built, hand check open; rules on dev (2026-12-05), prod before release. 1–5, optional |
 | 4 | GOL-03, body-fat and habit goals (07, 19) | Built, hand check open. Both: body fat from the Body Snapshot estimate; habit counts completed workouts |
 
 Dropped this round: library filters by level and compound / isolation (04).
@@ -63,7 +63,29 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-01 to UI-03: look and feel on a device; Sign in was never seen rendered.
 - IMG-01: a seen picture shows in airplane mode; sign-out removes the account photo.
 - DEL-01: also cut the network mid-erase, and close the app while the sign-in is being deleted.
-- NFR-01: measure cold start again (Home loads more since UI-01).
+- NFR-11: native speakers check the drafts in a `--dart-define=PREVIEW_LANGUAGES=true` build.
+- UI-05: hand check on a tablet, and on a phone on its side.
+- NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
+
+## Next up (marked 2026-12-05, from the usability review)
+
+Order from [research/2026-12-05-usability-whole-app.md](research/2026-12-05-usability-whole-app.md),
+which follows [the screen ranking](research/2026-12-05-screen-ranking.md); delegated by the owner.
+Done from the first ranking: LOG-07, PRG-03 fix, UI-09.
+
+All built 2026-12-05 (each with its spec-reviewer pass), hand checks open: UI-10, BOD-03, WKT-03,
+the NTF-01 fix (N1, N6), the LOG-05 fix (N5), UI-11, and the small fixes F9, F10, N10–N13. Nothing
+else is queued; every requirement row is Done or Building.
+
+| # | Slice | Findings |
+|---|---|---|
+| 1 | UI-10, Home and logger polish, with Home's next step in view at 200 % text (01, 02) | N4, F4, F5, F8 |
+| 2 | BOD-03, edit height, sex and birth year in Profile; BMI hint links there (06, 23) | N3, F7 |
+| 3 | WKT-03, no duplicate starter workouts; workouts in use are marked (13, 18) | N2 |
+| 4 | NTF-01 / PRG-02 fix: report weight wording; "planned" in a rolling cycle (01, 22) | N1, N6 |
+| 5 | LOG-05 fix: summary weights, duration, back arrow (16) | N5 |
+| 6 | UI-11, forms with units and a reason for Save; Body card; tappable cycle days (03, 05, 06, 19) | N7–N9 |
+| 7 | Small fixes in their own slices | F9, F10, N10–N13 |
 
 ## Open questions (decide before the slice that needs it)
 
@@ -72,7 +94,7 @@ Waiting on a phone or a real Firebase project, not on code:
 | ~~Free app or paid tier?~~ Decided 2026-11-24: free for now; revisit with BOD-02 (photos) | BOD-02 |
 | Ghost Set step: fixed 2.5 kg or smallest plate the user owns (1.25)? | LOG-02 |
 | Health Connect / Apple Health sync: v1.1 or later? | BOD-01 (data shape) |
-| Sinhala and Tamil translations at launch or after? | FND-01 (l10n setup is ready either way) |
+| ~~Sinhala and Tamil translations at launch or after?~~ After (2026-12-01, delegated) | FND-01 (l10n setup is ready either way) |
 
 ## Notes
 
@@ -104,3 +126,15 @@ init) land, since both add startup work. iOS not yet measured (needs a Mac).
 The search numbers came from an in-memory DB on a debug build. The integration test now opens a
 file DB on a background isolate, like the app does; re-run it on a profile build next time a
 device is attached.
+
+### NFR-01 cold start, full app (2026-12-02, Note10, Android 12)
+
+Dev flavor, profile APK, signed in with real data, lands on a loaded Home. Same method as above.
+
+| Measure | Result | Target |
+|---|---|---|
+| Cold start, later launches (`TotalTime`) | 1715, 1670, 1663, 1729, 1623, 1664, 1674 ms (~1.67 s) | < 2 s |
+| `--trace-startup` | framework init 196 ms · first frame built 211 ms · first frame rasterized 1157 ms | — |
+
+Passes, with ~0.3 s headroom. Dart work is quick; most of the time is engine start and the
+first raster. Re-measure if a slice adds startup work.

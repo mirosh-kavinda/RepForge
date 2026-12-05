@@ -68,10 +68,18 @@ Values not on the canvas (light action tint/on-tint, rest/missed ink and on-tint
 border, onSolid) were set in the FND-02 spec (2026-11-21) and checked for AA contrast. The
 earlier dark success on-tint #3A4A1E (1.6:1 on its tint) was replaced by Volt #C8F560.
 
+Non-text contrast (UI-06): `border` and `divider` are under 3:1, so they only frame cards and
+separate rows. Anything that shows state — an off switch, an empty pick circle or box — uses
+`textMuted`. Bars, lines, rings, dots and picked borders use action ink, on a `divider` track;
+action fill is kept for solid shapes with text or an icon on them.
+
 ## Logo and voice
 
-Mark: Ember rounded square (radius 22 on 88) with three rising Graphite bars and an up-right
-arrow — progressive overload. Wordmark "Rep" + "Forge" in Ember, Space Grotesk 700.
+Mark (same as the portfolio listing, 2026-12-05): a barbell inside a ring that is three
+quarters Ember, the rolling cycle. Master: `store/icon.svg` (#17171C ground, #25252D track,
+#FF8A4C arc, #F7F3EF barbell); the PNGs are rendered from it. In app, `logo.svg` uses the
+border, actionInk and textPrimary tokens so it follows the theme. Wordmark "Rep" + "Forge" in
+Ember, Space Grotesk 700.
 Voice: short, direct, coach-like, numbers first ("+2.5 kg today. You've got this.").
 
 ## Type, shape, spacing
@@ -99,6 +107,11 @@ Radius: xs 4 · sm 8 · md 12 (buttons) · lg 16 (cards) · pill. Spacing: 4-pt 
   textMuted; swipe left delete; long-press notes / RPE.
 - **RfChip / RfDayTile** — filter chip (outline → Ember when on), status chip (tint + on-tint);
   day tile states done, today (2 px Ember-ink border, `actionInk`, for ≥ 3:1 in light), rest, missed, planned (dashed); always a text label.
+
+## Tablets (UI-05)
+
+Sizes are `RfSize` tokens. From 840 x 480 the tabs move to a side rail; content is at most 720 wide and
+centred (`RfPage`, applied by the router); Home and Progress go to two columns (`RfColumns`).
 
 ## Screen inventory
 

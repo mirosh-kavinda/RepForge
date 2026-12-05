@@ -11,7 +11,9 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../app/widgets/rf_page.dart';
 import '../../../app/widgets/rf_tappable.dart';
+import '../../../core/clock.dart';
 import '../../../core/ids.dart';
 import '../../../core/metrics/units.dart';
 import '../../library/data/providers.dart';
@@ -29,6 +31,7 @@ import '../domain/set_kinds.dart';
 import '../domain/workout_session.dart';
 import 'edit_set_sheet.dart';
 import 'exercise_pager.dart';
+import 'left_open_sheet.dart';
 import 'rest_bar.dart';
 import 'set_kind_sheet.dart';
 import 'set_row.dart';
@@ -61,6 +64,8 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
   String? _rowId;
   var _index = 0;
   final _scroll = ScrollController();
+  // LOG-07 AC5: asked once per workout while this screen is open.
+  String? _askedFor;
 
   @override
   void dispose() {
@@ -138,9 +143,9 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
     return false;
   }
 
-  Future<void> _finish(WorkoutSession s) async {
+  Future<void> _finish(WorkoutSession s, {DateTime? endedAt}) async {
     setState(() => _finishing = true);
-    final ok = await _guard(() => _repo.finish(s.id));
+    final ok = await _guard(() => _repo.finish(s.id, endedAt: endedAt));
     if (!mounted) return;
     setState(() => _finishing = false);
     if (!ok) return;
@@ -168,7 +173,11 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
       ),
     );
     if (!(yes ?? false) || !mounted) return;
-    final actions = RestActions(ref, l10n);
+    await _drop(s);
+  }
+
+  Future<void> _drop(WorkoutSession s) async {
+    final actions = RestActions(ref, AppLocalizations.of(context));
     if (await _guard(() => _repo.discard(s.id)) && mounted) {
       await actions.cancelAlarm();
       if (!mounted) return;
@@ -176,12 +185,28 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
     }
   }
 
+  // LOG-07 AC3–AC5.
+  Future<void> _askLeftOpen(WorkoutSession s) async {
+    if (!mounted) return;
+    final choice = await askLeftOpen(context, s);
+    if (!mounted) return;
+    switch (choice) {
+      case LeftOpenChoice.finish:
+        await _finish(s, endedAt: s.lastSetAt);
+      case LeftOpenChoice.discard:
+        await _drop(s);
+      case LeftOpenChoice.keepGoing || null:
+        break;
+    }
+  }
+
   // AC7: one exercise from the library, by id.
   Future<String?> _pick() async {
     final ids = await Navigator.of(context).push<List<String>>(
       MaterialPageRoute(
-        builder: (_) =>
-            const ExercisePickerScreen(alreadyAdded: {}, capacity: 1),
+        builder: (_) => const RfPage(
+          child: ExercisePickerScreen(alreadyAdded: {}, capacity: 1),
+        ),
       ),
     );
     return ids == null || ids.isEmpty ? null : ids.first;
@@ -256,6 +281,12 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
       _chosen = true;
     }
     _track(s);
+    if (_askedFor != s.id) {
+      _askedFor = s.id;
+      if (leftOpen(s, ref.read(clockProvider)())) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _askLeftOpen(s));
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -280,6 +311,10 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
               key: LoggerScreen.finishKey,
               label: l10n.loggerFinish,
               size: RfButtonSize.md,
+              // UI-10 AC4: quiet until there is something to finish.
+              variant: s.sets.isEmpty
+                  ? RfButtonVariant.secondary
+                  : RfButtonVariant.primary,
               loading: _finishing,
               onPressed: () => _finish(s),
             ),
@@ -371,6 +406,12 @@ class _ExerciseCard extends ConsumerWidget {
     final last = ref.watch(lastSetsProvider(row.exerciseId)).value ?? const {};
     final logged = session.setsOf(row.id);
     final count = setCount(row, logged, last: last);
+    // UI-10 AC3: the first set not yet logged is the one open.
+    final loggedNos = {for (final x in logged) x.setNo};
+    var next = 1;
+    while (loggedNos.contains(next)) {
+      next++;
+    }
     // LOG-02: worked out on screen, so edits and deletes re-evaluate (AC7).
     final goals = targets(row, last, units);
     final prs = prSets([
@@ -435,8 +476,9 @@ class _ExerciseCard extends ConsumerWidget {
     // Not the Library tab's route: Back must return to the workout.
     void openDetail() => Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            ExerciseDetailScreen(id: row.exerciseId, readOnly: true),
+        builder: (_) => RfPage(
+          child: ExerciseDetailScreen(id: row.exerciseId, readOnly: true),
+        ),
       ),
     );
 
@@ -515,6 +557,7 @@ class _ExerciseCard extends ConsumerWidget {
                   ghost: ghostOf(n),
                   target: goals[n],
                   isPr: done.isNotEmpty && prs.contains(done.first.id),
+                  open: n <= next,
                   prefill: prefill(
                     row,
                     n,

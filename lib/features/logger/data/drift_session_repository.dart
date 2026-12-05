@@ -142,6 +142,7 @@ class DriftSessionRepository implements SessionRepository {
       dayId: r.dayId,
       dayIndex: r.dayIndex,
       endedAt: r.endedAt,
+      lastSetAt: sets.isEmpty ? null : sets.last.loggedAt,
       sets: sets.map(_set).toList(),
       rest: _decodeRest(r.rest),
       note: r.note,
@@ -236,6 +237,18 @@ class DriftSessionRepository implements SessionRepository {
       for (final t in all)
         if (!t.isBefore(since)) t,
     ];
+  }
+
+  @override
+  Future<DateTime?> firstWorkoutDate() async {
+    final first = _db.workoutSessions.date.min();
+    final q = _db.selectOnly(_db.workoutSessions)
+      ..addColumns([first])
+      ..where(
+        _db.workoutSessions.endedAt.isNotNull() &
+            _db.workoutSessions.deletedAt.isNull(),
+      );
+    return (await q.getSingle()).read(first);
   }
 
   @override
@@ -646,63 +659,65 @@ class DriftSessionRepository implements SessionRepository {
   });
 
   @override
-  Future<void> finish(String sessionId) => _db.transaction(() async {
-    final s = await (_db.select(
-      _db.workoutSessions,
-    )..where((r) => r.id.equals(sessionId))).getSingle();
-    final count =
-        await (_db.selectOnly(_db.sessionSets)
-              ..addColumns([_db.sessionSets.id.count()])
-              ..where(_db.sessionSets.sessionId.equals(sessionId)))
-            .map((r) => r.read(_db.sessionSets.id.count()))
-            .getSingle();
-    if ((count ?? 0) == 0) throw NoSetsLogged();
-    final sets =
-        await (_db.select(_db.sessionSets)
-              ..where((r) => r.sessionId.equals(sessionId))
-              ..orderBy([(r) => OrderingTerm.asc(r.loggedAt)]))
-            .get();
-    for (final exerciseId in {for (final r in sets) r.exerciseId}) {
-      final mine = [
-        for (final r in sets)
-          if (r.exerciseId == exerciseId) _set(r),
-      ];
-      final prs = prSets(mine, await history(exerciseId));
-      if (prs.isEmpty) continue;
-      await (_db.update(_db.sessionSets)..where((r) => r.id.isIn(prs))).write(
-        SessionSetsCompanion(
-          isPr: const Value(true),
-          updatedAt: Value(_now().toUtc()),
-        ),
-      );
-    }
-    await _writer.run(
-      table: _table,
-      entity: _entity,
-      id: sessionId,
-      op: OutboxOp.create,
-      write: (now) =>
-          (_db.update(
-            _db.workoutSessions,
-          )..where((r) => r.id.equals(sessionId))).write(
-            WorkoutSessionsCompanion(
-              endedAt: Value(now),
-              rest: const Value(null),
-            ),
+  Future<void> finish(String sessionId, {DateTime? endedAt}) => _db.transaction(
+    () async {
+      final s = await (_db.select(
+        _db.workoutSessions,
+      )..where((r) => r.id.equals(sessionId))).getSingle();
+      final count =
+          await (_db.selectOnly(_db.sessionSets)
+                ..addColumns([_db.sessionSets.id.count()])
+                ..where(_db.sessionSets.sessionId.equals(sessionId)))
+              .map((r) => r.read(_db.sessionSets.id.count()))
+              .getSingle();
+      if ((count ?? 0) == 0) throw NoSetsLogged();
+      final sets =
+          await (_db.select(_db.sessionSets)
+                ..where((r) => r.sessionId.equals(sessionId))
+                ..orderBy([(r) => OrderingTerm.asc(r.loggedAt)]))
+              .get();
+      for (final exerciseId in {for (final r in sets) r.exerciseId}) {
+        final mine = [
+          for (final r in sets)
+            if (r.exerciseId == exerciseId) _set(r),
+        ];
+        final prs = prSets(mine, await history(exerciseId));
+        if (prs.isEmpty) continue;
+        await (_db.update(_db.sessionSets)..where((r) => r.id.isIn(prs))).write(
+          SessionSetsCompanion(
+            isPr: const Value(true),
+            updatedAt: Value(_now().toUtc()),
           ),
-    );
-    if ((s.cycleId, s.dayId, s.dayIndex) case (
-      final cycleId?,
-      final dayId?,
-      final dayIndex?,
-    )) {
-      await _days.markDone(
-        cycleId: cycleId,
-        date: s.date,
-        dayId: dayId,
-        dayIndex: dayIndex,
-        fromWorkout: true,
+        );
+      }
+      await _writer.run(
+        table: _table,
+        entity: _entity,
+        id: sessionId,
+        op: OutboxOp.create,
+        write: (now) =>
+            (_db.update(
+              _db.workoutSessions,
+            )..where((r) => r.id.equals(sessionId))).write(
+              WorkoutSessionsCompanion(
+                endedAt: Value(endedAt?.toUtc() ?? now),
+                rest: const Value(null),
+              ),
+            ),
       );
-    }
-  });
+      if ((s.cycleId, s.dayId, s.dayIndex) case (
+        final cycleId?,
+        final dayId?,
+        final dayIndex?,
+      )) {
+        await _days.markDone(
+          cycleId: cycleId,
+          date: s.date,
+          dayId: dayId,
+          dayIndex: dayIndex,
+          fromWorkout: true,
+        );
+      }
+    },
+  );
 }

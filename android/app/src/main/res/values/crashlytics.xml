@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NFR-09: built without the Crashlytics Gradle plugin, so there is no build id
+     to require; Crashlytics would refuse to start. -->
+<resources>
+    <bool name="com.crashlytics.RequireBuildId">false</bool>
+</resources>

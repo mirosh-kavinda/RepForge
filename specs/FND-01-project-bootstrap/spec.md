@@ -26,7 +26,7 @@ are enforced from the first commit instead of retrofitted.
 - **AC4** — Given CI, when coverage for `lib/core/**` and `lib/features/*/domain/**` is below
   80 %, then the job fails (gate enabled, initially over an empty set).
 - **AC5** — Given the app, when it starts, then strings come from ARB files (`lib/app/l10n/`),
-  English only, with Sinhala and Tamil files present but empty.
+  English only, with Sinhala and Tamil files present (drafts, off: see NFR-11).
 - **AC6** — Given the bottom navigation shell, when I tap Home, Schedule, Library, Progress or
   Profile, then the matching placeholder screen shows and the tab state is kept.
 

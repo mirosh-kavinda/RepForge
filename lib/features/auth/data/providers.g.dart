@@ -272,3 +272,36 @@ final class CurrentUserProvider
 }
 
 String _$currentUserHash() => r'396586a1ee36d43d393e01fe3ef972d6b02fc51c';
+
+@ProviderFor(authRestored)
+final authRestoredProvider = AuthRestoredProvider._();
+
+final class AuthRestoredProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
+  AuthRestoredProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: _noRetry,
+        name: r'authRestoredProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authRestoredHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<void> create(Ref ref) {
+    return authRestored(ref);
+  }
+}
+
+String _$authRestoredHash() => r'456dd5dfff69dfb0a3560a1b1667cf4ca0539371';

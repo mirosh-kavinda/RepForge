@@ -11,6 +11,7 @@ import '../../../data/local/base_columns.dart';
 import '../../../data/sync/sync_state.dart';
 import '../../../data/sync/synced_writer.dart';
 import '../domain/body_repository.dart';
+import '../domain/body_rules.dart';
 import '../domain/body_snapshot.dart';
 
 class DriftBodyRepository implements BodyRepository {
@@ -155,6 +156,76 @@ class DriftBodyRepository implements BodyRepository {
           );
         }
         return id;
+      });
+
+  @override
+  Future<void> saveDetails({Sex? sex, int? birthYear, double? heightCm}) =>
+      _db.transaction(() async {
+        final p = await _profile().getSingleOrNull();
+        if (p == null) return;
+        // Nothing changed: no sync writes.
+        if (p.sex == sex?.name &&
+            p.birthYear == birthYear &&
+            p.heightCm == heightCm) {
+          return;
+        }
+        await _writer.run(
+          table: 'user_profiles',
+          entity: 'userProfile',
+          id: p.id,
+          op: OutboxOp.update,
+          write: (_) =>
+              (_db.update(
+                _db.userProfiles,
+              )..where((r) => r.id.equals(p.id))).write(
+                UserProfilesCompanion(
+                  sex: Value(sex?.name),
+                  birthYear: Value(birthYear),
+                  heightCm: Value(heightCm),
+                ),
+              ),
+        );
+        final s =
+            await (_db.selectActive(_db.bodySnapshots)
+                  ..orderBy([
+                    (s) => OrderingTerm.desc(s.date),
+                    (s) => OrderingTerm.desc(s.updatedAt),
+                  ])
+                  ..limit(1))
+                .getSingleOrNull();
+        // Onboarding snapshots saved no results; they are worked out on view.
+        if (s == null || s.results == null || s.weightKg == null) return;
+        final profile = BodyProfile(
+          sex: sex,
+          birthYear: birthYear,
+          heightCm: heightCm,
+          activity: _enum(ActivityLevel.values, p.activityLevel),
+        );
+        final input = BodyInput(
+          weightKg: s.weightKg!,
+          activity:
+              _enum(ActivityLevel.values, s.activity) ??
+              profile.activity ??
+              defaultActivity,
+          waistCm: s.waistCm,
+          neckCm: s.neckCm,
+          hipCm: s.hipCm,
+          scaleBodyFatPct: s.scaleBodyFatPct,
+        );
+        // Age as on the snapshot's day.
+        final results = computeBodyResults(input, profile, s.date);
+        await _writer.run(
+          table: _table,
+          entity: _entity,
+          id: s.id,
+          op: OutboxOp.update,
+          write: (_) =>
+              (_db.update(
+                _db.bodySnapshots,
+              )..where((r) => r.id.equals(s.id))).write(
+                BodySnapshotsCompanion(results: Value(encodeResults(results))),
+              ),
+        );
       });
 
   @override

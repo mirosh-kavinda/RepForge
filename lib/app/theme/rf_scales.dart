@@ -24,6 +24,12 @@ abstract final class RfStroke {
 
 abstract final class RfSize {
   static const minTarget = 48.0;
+  // Tablet layout (UI-05). Two columns are measured inside the page padding.
+  static const wideMinWidth = 840.0;
+  static const tabletMinHeight = 480.0;
+  static const pageMaxWidth = 720.0;
+  static const twoColumnMaxWidth = 1080.0;
+  static const twoColumnMinWidth = wideMinWidth - 2 * RfSpace.s16;
   static const buttonLg = 52.0;
   static const buttonMd = 44.0;
   static const stepperButton = 44.0;

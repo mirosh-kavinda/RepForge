@@ -59,14 +59,25 @@ class GoalsScreen extends ConsumerWidget {
       body: SafeArea(
         child: switch (all) {
           null => const Center(child: CircularProgressIndicator()),
+          // Scrolls, so 200 % text never overflows (NFR-06).
           [] => Center(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(RfSpace.s24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.goalsNone,
+                      style: t.heading.copyWith(color: c.textPrimary),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: RfSpace.s8),
+                  // N13: say what a goal does before asking for one.
                   Text(
-                    l10n.goalsNone,
+                    l10n.goalsNoneBody,
                     style: t.body.copyWith(color: c.textSecondary),
                     textAlign: TextAlign.center,
                   ),
@@ -270,7 +281,7 @@ class GoalTile extends ConsumerWidget {
                             child: ExcludeSemantics(
                               child: LinearProgressIndicator(
                                 value: percent / 100,
-                                color: c.actionFill,
+                                color: c.actionInk,
                                 backgroundColor: c.divider,
                                 borderRadius: BorderRadius.circular(
                                   RfRadius.pill,

@@ -76,7 +76,7 @@ class StarterPlanCards extends StatelessWidget {
                     color: c.surface,
                     borderRadius: BorderRadius.circular(RfRadius.lg),
                     border: Border.all(
-                      color: selected == p ? c.actionFill : c.border,
+                      color: selected == p ? c.actionInk : c.border,
                       width: selected == p ? RfStroke.thick : RfStroke.thin,
                     ),
                   ),

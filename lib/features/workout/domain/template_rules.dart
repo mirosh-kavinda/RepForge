@@ -216,3 +216,44 @@ enum WeightError { unreadable, outOfRange }
   }
   return (kg: kg, error: null);
 }
+
+// WKT-03 AC1, AC4: a restore can bring back the account's own starter copies
+// after a new install seeded fresh ones. Among workouts that still match a
+// starter row for row (name included, ids aside), one stays: those in use,
+// else the oldest (smallest UUID v7, so every phone keeps the same one). A
+// renamed duplicate or hand-made twin that differs from the starter is never
+// a candidate.
+List<String> starterCopiesToRemove(
+  List<WorkoutTemplate> all,
+  List<WorkoutTemplate> starters,
+  Set<String> inUse,
+) {
+  WorkoutTemplate content(WorkoutTemplate t) => t.copyWith(
+    id: '',
+    exercises: [for (final e in t.exercises) e.copyWith(id: '')],
+  );
+  final starterContent = {for (final s in starters) content(s)};
+  final groups = <WorkoutTemplate, List<WorkoutTemplate>>{};
+  for (final t in all) {
+    final c = content(t);
+    if (starterContent.contains(c)) (groups[c] ??= []).add(t);
+  }
+  return [
+    for (final g in groups.values)
+      if (g.length > 1)
+        ...() {
+          final used = g.where((t) => inUse.contains(t.id)).toList();
+          final keep = used.isNotEmpty
+              ? {for (final t in used) t.id}
+              : {
+                  g
+                      .map((t) => t.id)
+                      .reduce((a, b) => a.compareTo(b) <= 0 ? a : b),
+                };
+          return [
+            for (final t in g)
+              if (!keep.contains(t.id)) t.id,
+          ];
+        }(),
+  ];
+}

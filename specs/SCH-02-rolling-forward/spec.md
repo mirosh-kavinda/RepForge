@@ -32,6 +32,8 @@ training day is still up next, and rest days pass on their own, so the plan neve
   still that day and each passed date is recorded as missed (once per date).
 - **AC8** — Given AC6 or AC7, then Home says the day is carried over ("Push · missed
   yesterday" or "· missed 3 days"), in text.
+  Amended 2026-12-05 by [UI-09](../UI-09-waiting-not-missed/spec.md) AC1: Home now says "Waiting
+  1 day" or "Waiting 3 days"; the missed record itself is unchanged.
 - **AC9** — Given today is a rest day, then Home shows the rest-day variant (screen 15): a "Rest
   day" heading, the day ("Day n of N"), and "Next: <workout>", with no "Mark done".
 - **AC10** — Given the Schedule card (SCH-01 AC6), then its "today" marker follows the rolled

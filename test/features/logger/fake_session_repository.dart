@@ -293,6 +293,11 @@ class FakeSessionRepository implements SessionRepository {
   ];
 
   @override
+  Future<DateTime?> firstWorkoutDate() async => finishedList.isEmpty
+      ? null
+      : finishedList.map((w) => w.date).reduce((a, b) => a.isBefore(b) ? a : b);
+
+  @override
   Future<List<DateTime>> finishedSince(DateTime since) async => [
     for (final w in finishedList)
       if (!w.endedAt!.isBefore(since)) w.endedAt!,
@@ -306,7 +311,7 @@ class FakeSessionRepository implements SessionRepository {
   }
 
   @override
-  Future<void> finish(String sessionId) async {
+  Future<void> finish(String sessionId, {DateTime? endedAt}) async {
     _fail();
     final s = _active!;
     if (s.sets.isEmpty) throw NoSetsLogged();
@@ -319,7 +324,7 @@ class FakeSessionRepository implements SessionRepository {
         fromWorkout: true,
       );
     }
-    finishedList.add(s.copyWith(endedAt: endAt));
+    finishedList.add(s.copyWith(endedAt: endedAt ?? endAt));
     _set(null);
   }
 }

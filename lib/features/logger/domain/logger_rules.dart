@@ -9,6 +9,14 @@ typedef SetValues = ({double kg, int? reps, int? seconds});
 
 SetValues _of(LoggedSet s) => (kg: s.kg, reps: s.reps, seconds: s.seconds);
 
+// LOG-07 AC1. A last set after [now] (clock moved back) is not left open.
+const leftOpenAfter = Duration(hours: 3);
+
+bool leftOpen(WorkoutSession s, DateTime now) {
+  final quiet = now.difference(s.lastSetAt ?? s.startedAt);
+  return !quiet.isNegative && quiet >= leftOpenAfter;
+}
+
 // LOG-01 AC2, AC4, LOG-02 AC5: the suggested target from last time, else the
 // last set logged in this row now, else the template's target.
 // LOG-04: a set that isn't a warm-up never takes a warm-up's values.

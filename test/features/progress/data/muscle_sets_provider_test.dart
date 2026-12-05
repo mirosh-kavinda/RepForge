@@ -63,7 +63,7 @@ void main() {
     addTearDown(c.dispose);
 
     final m = await c.read(muscleSetsInProvider(d(17), d(23)).future);
-    expect(m, {
+    expect(m.muscles, {
       Muscle.chest: 3,
       Muscle.quadriceps: 2,
       Muscle.glutes: 1,
@@ -107,10 +107,13 @@ void main() {
     );
     addTearDown(c.dispose);
 
-    expect(await c.read(muscleSetsInProvider(d(22), d(23)).future), {
+    expect((await c.read(muscleSetsInProvider(d(22), d(23)).future)).muscles, {
       Muscle.chest: 4,
     });
-    expect(await c.read(muscleSetsInProvider(d(23), d(24)).future), isEmpty);
+    expect(
+      (await c.read(muscleSetsInProvider(d(23), d(24)).future)).muscles,
+      isEmpty,
+    );
   });
 
   test('LOG-04 AC3 AC4 warm-ups count for no muscle; drop sets do', () async {
@@ -136,7 +139,7 @@ void main() {
     );
     addTearDown(c.dispose);
     final m = await c.read(muscleSetsInProvider(d(17), d(23)).future);
-    expect(m[Muscle.chest], 2);
+    expect(m.muscles[Muscle.chest], 2);
   });
 }
 

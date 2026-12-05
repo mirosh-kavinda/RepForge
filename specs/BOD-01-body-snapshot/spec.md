@@ -43,6 +43,8 @@ and a calorie target, saved together so they can be compared over time.
 ## Edge cases
 
 - Weight out of the metrics' accepted range (e.g. 5 kg, 500 kg): Save refuses with the range.
+- Weight empty or not a number: Save stays off and says so in words beside it ("Enter your weight to save"), since
+  the weight field may be scrolled out of view (found on a phone, 2026-12-04).
 - Tape values that give an impossible body fat (e.g. neck ≥ waist): body fat "—" with the reason.
 - The onboarding snapshot (weight, waist) shows in history like any other.
 - Changing units later changes only how values show, not what is stored.

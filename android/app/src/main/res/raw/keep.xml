@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only named from Dart, so release builds would strip it. -->
+<!-- Only looked up by name, so release builds would strip them. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_notification" />
+    tools:keep="@drawable/ic_notification,@bool/com_crashlytics_RequireBuildId" />

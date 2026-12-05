@@ -13,6 +13,7 @@ import '../../body/presentation/body_results.dart';
 import '../../logger/presentation/summary_format.dart';
 import '../../onboarding/data/providers.dart';
 import '../../progress/data/providers.dart';
+import '../../progress/domain/muscle_rules.dart';
 import '../../progress/domain/progress_rules.dart';
 import '../../progress/presentation/muscle_section.dart';
 import '../data/providers.dart';
@@ -224,11 +225,19 @@ class _WeekPage extends ConsumerWidget {
       _Row(
         key: const ValueKey('report.weight'),
         label: l10n.reportWeight,
-        value: weight == null
-            ? l10n.reportWeightNone
-            : _signed(weightText(l10n, weight.abs(), u), weight),
+        value: switch ((weight, r.weightKg)) {
+          (final w?, _) => _signed(weightText(l10n, w.abs(), u), w),
+          (null, final kg?) => weightText(l10n, kg, u),
+          _ => l10n.reportWeightNone,
+        },
+        note: weight == null && r.weightKg != null
+            ? l10n.reportWeightFirst
+            : null,
         semanticValue: weight == null
-            ? null
+            ? switch (r.weightKg) {
+                final kg? => spokenWeight(l10n, kg, u),
+                null => null,
+              }
             : weight < 0
             ? l10n.summaryDown(spokenWeight(l10n, weight.abs(), u))
             : l10n.summaryUp(spokenWeight(l10n, weight.abs(), u)),
@@ -263,7 +272,7 @@ class _WeekMuscles extends ConsumerWidget {
     return MuscleSection(
       title: l10n.musclesTitleWeek,
       emptyText: l10n.musclesEmptyWeek,
-      sets: async.value ?? const {},
+      sets: async.value ?? noMuscleCounts,
       showTip: true,
     );
   }

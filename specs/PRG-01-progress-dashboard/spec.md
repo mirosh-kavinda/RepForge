@@ -16,7 +16,9 @@ lift, weekly volume and body trends — answer "am I getting stronger, and is my
 ## Acceptance criteria
 
 - **AC1** — Given the Progress tab, then above the Body card there is a range switch (4 weeks,
-  3 months, 1 year, All; default 3 months) that applies to every chart on the tab.
+  3 months, 1 year, All; default 3 months) that applies to every chart on the tab. While all my
+  workout, schedule and body history fits in the last 4 weeks, the switch is hidden: every range would show
+  the same (amended 2026-12-04, delegated by the owner, after a phone test).
 - **AC2** — Given finished workouts, then a Strength section shows one exercise (first time:
   the exercise I've logged most sets of) with a line of its best estimated 1RM per workout in
   the range, and a summary: best e1RM, best set (heaviest weight × reps) and its change from

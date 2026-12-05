@@ -29,6 +29,14 @@ summary shows the habit is paying off, and quiet hours keep the app from becomin
   the Weekly report screen opens on that week: workouts done of planned, total volume and the
   change from the week before, PRs, current streak, and body weight change if logged that week.
   Opened from Progress mid-week, it shows the week so far, with the previous week a swipe away.
+  *Amended 2026-12-05 (usability review N1, N6; delegated by the owner):* a weigh-in this week
+  with none before it to compare shows that weight, noted "First weigh-in, nothing to compare
+  yet", never "Not logged". In a rolling cycle a missed day only waits (UI-09), so from the
+  active rolling cycle's first day, "planned" is its pace instead of every waiting day: its
+  training days ÷ its length × the week's days from then, halves rounded down, never below the
+  workouts done in those days. Days before it (another cycle, or none) keep their own count. The
+  same count shows on Home's week stat and in the Monday notification. Weekday cycles and Progress
+  adherence are unchanged.
 - **AC4** — Given a notification due inside quiet hours (default 22:00–06:00), then it
   arrives when quiet hours end, if it still applies; the rest timer is never held.
 - **AC5** — Given the workout reminder (SET-01) and a streak nudge, then no more than 2

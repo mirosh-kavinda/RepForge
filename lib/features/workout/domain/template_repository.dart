@@ -15,4 +15,7 @@ abstract interface class TemplateRepository {
 
   // Seeds the starter workouts once per local user (AC12).
   Future<void> ensureStarters();
+
+  // WKT-03 AC1, AC2: removes exact starter copies; returns how many.
+  Future<int> mergeStarterCopies();
 }

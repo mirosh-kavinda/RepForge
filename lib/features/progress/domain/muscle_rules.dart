@@ -45,13 +45,40 @@ Map<Muscle, double> muscleSets(
   return out;
 }
 
-Map<MuscleGroup, double> groupSets(Map<Muscle, double> sets) => {
-  for (final g in MuscleGroup.values)
-    g: [
-      for (final MapEntry(:key, :value) in sets.entries)
-        if (groupOf(key) == g) value,
-    ].fold(0.0, (a, b) => a + b),
-};
+// AC2 (amended 2026-12-05): a set counts once per group: 1 when a primary
+// muscle is in it, else ½ when a secondary one is. Summing muscles counted a
+// squat set toward Legs two or three times.
+Map<MuscleGroup, double> groupSets(
+  Iterable<String> setExerciseIds,
+  Map<String, ExerciseMuscles> musclesOf,
+) {
+  final out = {for (final g in MuscleGroup.values) g: 0.0};
+  for (final id in setExerciseIds) {
+    final m = musclesOf[id];
+    if (m == null) continue;
+    final primary = {for (final x in m.primary) ?groupOf(x)};
+    final secondary = {
+      for (final x in m.secondary) ?groupOf(x),
+    }.difference(primary);
+    for (final g in primary) {
+      out[g] = out[g]! + 1;
+    }
+    for (final g in secondary) {
+      out[g] = out[g]! + 0.5;
+    }
+  }
+  return out;
+}
+
+typedef MuscleCounts = ({
+  Map<Muscle, double> muscles,
+  Map<MuscleGroup, double> groups,
+});
+
+const noMuscleCounts = (
+  muscles: <Muscle, double>{},
+  groups: <MuscleGroup, double>{},
+);
 
 // AC2: whole sets, ½ rounds up.
 int displaySets(double sets) => (sets + 0.5).floor();
@@ -100,7 +127,8 @@ sealed class FocusTip {
   const FocusTip();
 }
 
-// "Shoulders got 8 sets, under 10. Add 2 sets next week."
+// "Of the groups you trained, Shoulders got 8 sets, under 10. Add 2 sets next
+// week."
 class FocusUnder extends FocusTip {
   const FocusUnder(this.group, this.sets);
 

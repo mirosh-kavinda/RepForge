@@ -5,7 +5,6 @@ import '../../../core/metrics/adherence.dart' as m;
 import '../../../data/local/database_provider.dart';
 import '../../body/data/providers.dart';
 import '../../library/data/providers.dart';
-import '../../library/domain/exercise.dart';
 import '../../logger/data/providers.dart';
 import '../../logger/domain/set_kinds.dart';
 import '../../schedule/data/providers.dart';
@@ -111,6 +110,21 @@ Future<List<ChartPoint>> volumeProgress(Ref ref) async {
   return weeklyVolume(sets, from, ref.watch(todayProvider));
 }
 
+// AC1: is any workout, schedule day or snapshot older than the shortest
+// range? Reads unfiltered history only, so the answer never depends on the
+// range it shows or hides.
+@riverpod
+Future<bool> rangeMatters(Ref ref) async {
+  ref.watch(activeSessionProvider);
+  final shortest = rangeStart(ProgressRange.weeks4, ref.watch(todayProvider))!;
+  bool old(DateTime? d) => d != null && d.isBefore(shortest);
+  final history = ref.watch(statusHistoryProvider).value ?? const [];
+  final snapshots = ref.watch(bodySnapshotsProvider.future);
+  if (history.any((h) => old(h.date))) return true;
+  if ((await snapshots).any((s) => old(s.date))) return true;
+  return old(await ref.read(sessionRepositoryProvider).firstWorkoutDate());
+}
+
 // AC4.
 @riverpod
 Future<BodyTrends> bodyProgress(Ref ref) async =>
@@ -175,11 +189,7 @@ AsyncValue<AdherenceSummary> adherence(Ref ref) => ref
 // PRG-03 AC1, AC3: sets per muscle for workouts dated in [from, to), the day
 // each was started for (as volume and the weekly report).
 @riverpod
-Future<Map<Muscle, double>> muscleSetsIn(
-  Ref ref,
-  DateTime from,
-  DateTime to,
-) async {
+Future<MuscleCounts> muscleSetsIn(Ref ref, DateTime from, DateTime to) async {
   ref.watch(activeSessionProvider);
   // Bounded in the query, so an old report week reads only that week (NFR-01).
   final sets = await ref
@@ -193,9 +203,13 @@ Future<Map<Muscle, double>> muscleSetsIn(
   final catalog = await ref.watch(exerciseCatalogProvider.future);
   final unique = ids.toSet().toList();
   final found = await Future.wait(unique.map(catalog.byId));
-  return muscleSets(ids, {
+  final musclesOf = {
     for (final (i, id) in unique.indexed)
       if (found[i] case final e?)
         id: (primary: e.primaryMuscles, secondary: e.secondaryMuscles),
-  });
+  };
+  return (
+    muscles: muscleSets(ids, musclesOf),
+    groups: groupSets(ids, musclesOf),
+  );
 }
