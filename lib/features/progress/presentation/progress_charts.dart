@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -216,69 +218,126 @@ class ProgressBarChart extends StatelessWidget {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     final locale = Localizations.localeOf(context).toString();
+    // UI-09 AC4: each week's start under its bar, thinned so none overlap.
+    // Measured, since text size and script (Sinhala, Tamil) change both.
+    final labelStyle = t.label.copyWith(color: c.textSecondary);
+    final labels = [
+      for (final p in points) DateFormat.MMMd(locale).format(p.date),
+    ];
+    var labelWidth = 0.0;
+    var labelHeight = 0.0;
+    for (final l in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: l, style: labelStyle),
+        textScaler: MediaQuery.textScalerOf(context),
+        textDirection: Directionality.of(context),
+        maxLines: 1,
+      )..layout();
+      labelWidth = math.max(labelWidth, painter.width);
+      labelHeight = math.max(labelHeight, painter.height);
+      painter.dispose();
+    }
+    final reserved = labelHeight + RfSpace.s4;
     return Semantics(
       container: true,
       label: summary,
       excludeSemantics: true,
       child: SizedBox(
-        height: RfSize.barChartHeight,
-        child: BarChart(
-          BarChartData(
-            maxY: maxY,
-            gridData: const FlGridData(show: false),
-            borderData: FlBorderData(show: false),
-            titlesData: const FlTitlesData(show: false),
-            barTouchData: BarTouchData(
-              allowTouchBarBackDraw: maxY != null,
-              touchTooltipData: BarTouchTooltipData(
-                getTooltipColor: (_) => c.surface,
-                getTooltipItem: (group, _, rod, _) => BarTooltipItem(
-                  tooltipText(
-                    locale,
-                    points[group.x].date,
-                    points[group.x].value,
-                    format,
-                    noData: noData.contains(points[group.x].date)
-                        ? noDataText
-                        : null,
+        height: RfSize.barChartHeight + reserved,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Bars spread evenly: about width / (n + 1) between centres.
+            final every = math.max(
+              1,
+              ((labelWidth + RfSpace.s8) * (points.length + 1) / box.maxWidth)
+                  .ceil(),
+            );
+            return BarChart(
+              BarChartData(
+                maxY: maxY,
+                gridData: const FlGridData(show: false),
+                borderData: FlBorderData(show: false),
+                titlesData: FlTitlesData(
+                  leftTitles: const AxisTitles(),
+                  rightTitles: const AxisTitles(),
+                  topTitles: const AxisTitles(),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: reserved,
+                      getTitlesWidget: (v, meta) {
+                        final i = v.toInt();
+                        final last = points.length - 1;
+                        if (i < 0 || i > last || (last - i) % every != 0) {
+                          return const SizedBox.shrink();
+                        }
+                        return SideTitleWidget(
+                          meta: meta,
+                          space: RfSpace.s4,
+                          child: Text(
+                            labels[i],
+                            maxLines: 1,
+                            softWrap: false,
+                            style: labelStyle,
+                          ),
+                        );
+                      },
+                    ),
                   ),
-                  t.label.copyWith(color: c.textPrimary),
                 ),
-              ),
-            ),
-            barGroups: [
-              for (final (i, p) in points.indexed)
-                BarChartGroupData(
-                  x: i,
-                  barRods: [
-                    if (noData.contains(p.date) && maxY != null)
-                      BarChartRodData(
-                        toY: maxY!,
-                        color: c.surface,
-                        width: RfSize.chartBarWidth,
-                        borderRadius: BorderRadius.circular(RfRadius.xs),
-                        borderSide: BorderSide(
-                          color: c.textMuted,
-                          width: RfStroke.thin,
-                        ),
-                        borderDashArray: const [4, 4],
-                      )
-                    else
-                      BarChartRodData(
-                        toY: noData.contains(p.date) ? 0 : p.value,
-                        color: c.actionInk,
-                        width: RfSize.chartBarWidth,
-                        borderRadius: BorderRadius.circular(RfRadius.xs),
-                        backDrawRodData: BackgroundBarChartRodData(
-                          show: maxY != null,
-                          toY: maxY,
-                          color: c.divider,
-                        ),
+                barTouchData: BarTouchData(
+                  allowTouchBarBackDraw: maxY != null,
+                  touchTooltipData: BarTouchTooltipData(
+                    getTooltipColor: (_) => c.surface,
+                    getTooltipItem: (group, _, rod, _) => BarTooltipItem(
+                      tooltipText(
+                        locale,
+                        points[group.x].date,
+                        points[group.x].value,
+                        format,
+                        noData: noData.contains(points[group.x].date)
+                            ? noDataText
+                            : null,
                       ),
-                  ],
+                      t.label.copyWith(color: c.textPrimary),
+                    ),
+                  ),
                 ),
-            ],
-          ),
+                barGroups: [
+                  for (final (i, p) in points.indexed)
+                    BarChartGroupData(
+                      x: i,
+                      barRods: [
+                        if (noData.contains(p.date) && maxY != null)
+                          BarChartRodData(
+                            toY: maxY!,
+                            color: c.surface,
+                            width: RfSize.chartBarWidth,
+                            borderRadius: BorderRadius.circular(RfRadius.xs),
+                            borderSide: BorderSide(
+                              color: c.textMuted,
+                              width: RfStroke.thin,
+                            ),
+                            borderDashArray: const [4, 4],
+                          )
+                        else
+                          BarChartRodData(
+                            toY: noData.contains(p.date) ? 0 : p.value,
+                            color: c.actionInk,
+                            width: RfSize.chartBarWidth,
+                            borderRadius: BorderRadius.circular(RfRadius.xs),
+                            backDrawRodData: BackgroundBarChartRodData(
+                              show: maxY != null,
+                              toY: maxY,
+                              color: c.divider,
+                            ),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

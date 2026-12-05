@@ -1402,15 +1402,12 @@
       }
     }
   },
-  "homeMissed": "{count, plural, =1{{name} · missed yesterday} other{{name} · missed {count} days}}",
-  "@homeMissed": {
-    "description": "Home: today's training day carried over from missed days.",
+  "homeWaiting": "{count, plural, =1{Waiting 1 day} other{Waiting {count} days}}",
+  "@homeWaiting": {
+    "description": "UI-09: Home line when today's training day waited through missed days.",
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "name": {
-        "type": "String"
       }
     }
   },

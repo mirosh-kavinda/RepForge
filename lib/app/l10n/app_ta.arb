@@ -295,7 +295,7 @@
   "homeMarkDone": "முடிந்ததாகக் குறி",
   "homeDone": "முடிந்தது",
   "homeNext": "அடுத்து: {name}",
-  "homeMissed": "{count, plural, =1{{name} · நேற்று தவறியது} other{{name} · {count} நாட்கள் தவறின}}",
+  "homeWaiting": "{count, plural, =1{1 நாளாக காத்திருக்கிறது} other{{count} நாட்களாக காத்திருக்கிறது}}",
   "homeRestDay": "ஓய்வு நாள்",
   "cycleModeLabel": "சுழற்சி முறை",
   "cycleModeRolling": "நகரும்",

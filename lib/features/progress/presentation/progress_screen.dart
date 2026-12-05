@@ -72,7 +72,8 @@ class ProgressScreen extends ConsumerWidget {
             ),
             const SizedBox(height: RfSpace.s8),
             const RfColumns(
-              start: [AdherenceSection(), StrengthSection(), VolumeSection()],
+              // UI-09 AC3: lifts first.
+              start: [StrengthSection(), VolumeSection(), AdherenceSection()],
               end: [BodyTrendsSection(), MuscleCard(), BodyCard()],
             ),
           ],

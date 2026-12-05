@@ -464,8 +464,9 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           ],
         ),
         if (swappedLine != null) line(swappedLine, c.textSecondary),
-        if (a.today.missedDays > 0)
-          line(l10n.homeMissed(a.today.missedDays, name(shown)), c.missedInk),
+        if (a.today.missedDays > 0 && !done && !skipped)
+          // UI-09 AC1: the day waited; said once, calmly.
+          line(l10n.homeWaiting(a.today.missedDays), c.textSecondary),
         if (done || skipped) ...[
           const SizedBox(height: RfSpace.s8),
           Row(

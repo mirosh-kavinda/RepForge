@@ -295,7 +295,7 @@
   "homeMarkDone": "නිම කළ බව සලකුණු කරන්න",
   "homeDone": "නිමයි",
   "homeNext": "ඊළඟ: {name}",
-  "homeMissed": "{count, plural, =1{{name} · ඊයේ මඟ හැරුණි} other{{name} · දින {count}ක් මඟ හැරුණි}}",
+  "homeWaiting": "{count, plural, =1{දින 1ක් රැඳී ඇත} other{දින {count}ක් රැඳී ඇත}}",
   "homeRestDay": "විවේක දිනය",
   "cycleModeLabel": "චක්‍ර ආකාරය",
   "cycleModeRolling": "පෙරළෙන",
