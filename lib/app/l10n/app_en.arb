@@ -2748,9 +2748,9 @@
       }
     }
   },
-  "bodyPct": "{n} %",
+  "bodyPct": "{n}\u00a0%",
   "@bodyPct": {
-    "description": "A percentage.",
+    "description": "No-break space: the number never splits from % at large text. A percentage.",
     "placeholders": {
       "n": {
         "type": "String"
@@ -3322,7 +3322,7 @@
       }
     }
   },
-  "goalPercent": "{n} %",
+  "goalPercent": "{n}\u00a0%",
   "@goalPercent": {
     "description": "Progress toward the target.",
     "placeholders": {
@@ -3738,7 +3738,7 @@
   "@exportSummary": {
     "description": "SYN-03: settings row subtitle."
   },
-  "exportMaking": "Preparing your export: {percent} %",
+  "exportMaking": "Preparing your export: {percent}\u00a0%",
   "@exportMaking": {
     "description": "SYN-03: progress while the zip is made.",
     "placeholders": {
@@ -3881,7 +3881,7 @@
   "@notifStreakHeader": {
     "description": "Settings section."
   },
-  "notifStreakSwitch": "Nudge me if a workout is still open",
+  "notifStreakSwitch": "Nudge me if a training day isn't done yet",
   "@notifStreakSwitch": {
     "description": "Streak nudge switch."
   },
@@ -3959,7 +3959,7 @@
       }
     }
   },
-  "notifStreakTitle": "{workout} day still open",
+  "notifStreakTitle": "{workout} day not done yet",
   "@notifStreakTitle": {
     "description": "Streak nudge title.",
     "placeholders": {
@@ -4512,7 +4512,7 @@
   "@musclesNoneTrained": {
     "description": "Figure summary when nothing was trained."
   },
-  "musclesFront": "Front",
+  "musclesFront": "Front view",
   "@musclesFront": {
     "description": "Caption under the front body figure."
   },
@@ -4924,11 +4924,11 @@
   "@goalUnitWorkouts": {
     "description": "GOL-03."
   },
-  "goalTargetTooHigh": "Enter less than 100 %",
+  "goalTargetTooHigh": "Enter less than 100\u00a0%",
   "@goalTargetTooHigh": {
     "description": "GOL-03."
   },
-  "goalPercentValue": "{n} %",
+  "goalPercentValue": "{n}\u00a0%",
   "@goalPercentValue": {"description": "GOL-03.", "placeholders": {"n": {"type": "String"}}},
   "goalWorkouts": "{n, plural, =1{1 workout} other{{n} workouts}}",
   "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}},
@@ -4984,5 +4984,43 @@
   "goalsNoneBody": "Set a target for a lift, your body weight, body fat or how often you train, and see whether you're on pace.",
   "@goalsNoneBody": {
     "description": "N13: what a goal does, on the empty Goals screen."
+  },
+  "homeLeftOpenNotice": "{workout} from {when} is still open",
+  "@homeLeftOpenNotice": {
+    "description": "LOG-07 AC8: Home, a workout left open on a day already done, skipped or rest.",
+    "placeholders": {
+      "workout": {"type": "String"},
+      "when": {"type": "String"}
+    }
+  },
+  "homeLeftOpenClose": "Finish or discard",
+  "@homeLeftOpenClose": {
+    "description": "LOG-07 AC8: opens the left-open workout, where its sheet offers the choices."
+  },
+  "librarySearch": "Search",
+  "@librarySearch": {
+    "description": "EXL-01 AC2: Library search field label, short so it fits at 200 % text."
+  },
+  "librarySearchHint": "Name, muscle or machine",
+  "@librarySearchHint": {
+    "description": "EXL-01 AC2: Library search field hint."
+  },
+  "bodyCheckHeight": "Unusual results? Check your height",
+  "@bodyCheckHeight": {
+    "description": "BOD-03 AC6: button under body results no body is likely to have; opens About you."
+  },
+  "adherenceMissedRun": "{from} – {to} · {workout} · Missed, {days} days",
+  "@adherenceMissedRun": {
+    "description": "PRG-02 AC6: one workout missed several days in a row.",
+    "placeholders": {
+      "from": {"type": "String"},
+      "to": {"type": "String"},
+      "workout": {"type": "String"},
+      "days": {"type": "int"}
+    }
+  },
+  "cyclePickInCycle": "In this cycle",
+  "@cyclePickInCycle": {
+    "description": "SCH-01 AC1: in the workout picker, a workout already on one of the cycle's days."
   }
 }

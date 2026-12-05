@@ -31,6 +31,12 @@ The lifter needs to close it as it really was, or carry on, by choice.
 - **AC6** — Given a left-open workout, then Home says under Resume "Open since <weekday, date, time>", and it
   appears once the 3 hours pass while Home is open or on return to the app.
 - **AC7** — Given no network, then all of it works; the finished workout is backed up once.
+- **AC8** — Given a left-open workout and today already done, skipped or a rest day, then Home
+  does not show it as the card's main "Resume workout"; it shows its own line, "<workout> from
+  <weekday, date, time> is still open", and a secondary "Finish or discard" button that opens it,
+  where AC2's sheet offers the choices. With today still to do, AC6 is unchanged (amended
+  2026-12-05, review round 3 R1: "Done", "Resume workout" and "Undo" together, both "Push", read
+  as reopening today's workout).
 
 ## Edge cases
 

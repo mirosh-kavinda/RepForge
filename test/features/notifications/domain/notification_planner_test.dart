@@ -20,7 +20,7 @@ class Texts implements NotificationTexts {
   @override
   String reminderBody() => 'planned';
   @override
-  String streakTitle(String? w) => '${w ?? 'Workout'} day still open';
+  String streakTitle(String? w) => '${w ?? 'Workout'} day not done yet';
   @override
   String streakBody(int n) => 'keep $n';
   @override
@@ -91,7 +91,7 @@ void main() {
   group('NTF-01 planner', () {
     test('AC1 one nudge, on the next open training day, with its streak', () {
       final out = plan();
-      expect(out.map(show), ['streak 11/24 19:00 Push day still open']);
+      expect(out.map(show), ['streak 11/24 19:00 Push day not done yet']);
       expect(out.single.body, 'keep 2');
       expect(out.single.target, Routes.home);
       expect(out.single.key, 'streak:2026-11-24');
@@ -103,7 +103,7 @@ void main() {
         training: [(date: d(26), workoutId: 'pull')],
         statuses: [...history.take(3), st(24, m.DayStatus.done)],
       );
-      expect(out.map(show), ['streak 11/26 19:00 Pull day still open']);
+      expect(out.map(show), ['streak 11/26 19:00 Pull day not done yet']);
       // 22, 23, 24 and Wednesday's rest.
       expect(out.single.body, 'keep 4');
     });
@@ -152,7 +152,7 @@ void main() {
       final off = plan(
         prefs: const NotificationPrefs(streakMinutes: 23 * 60, quietOn: false),
       );
-      expect(off.map(show), ['streak 11/24 23:00 Push day still open']);
+      expect(off.map(show), ['streak 11/24 23:00 Push day not done yet']);
     });
 
     test('AC5 at most 2 nudges a day: reminder and streak', () {

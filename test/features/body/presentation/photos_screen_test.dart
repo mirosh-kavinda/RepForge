@@ -198,7 +198,7 @@ void main() {
         ],
       );
       expect(find.text('Weight 77.0 kg → 74.2 kg'), findsOneWidget);
-      expect(find.text('Body fat 17.1 % → 14.6 %'), findsOneWidget);
+      expect(find.text('Body fat 17.1\u00a0% → 14.6\u00a0%'), findsOneWidget);
     });
 
     testWidgets('AC8 a side without a snapshot shows a dash; units follow', (

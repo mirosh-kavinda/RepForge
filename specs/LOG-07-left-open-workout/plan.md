@@ -27,6 +27,14 @@ Spec: ./spec.md · Status: Approved (2026-12-05, delegated by the owner)
   `jm` for the last set, by locale. Home re-checks on app resume and by a one-shot timer at
   the 3-hour mark. (AC6, from review)
 
+## Fix (2026-12-05, AC8)
+
+- `TodayCard`: `stale = inProgress != null && leftOpen(inProgress, now)`. On the rest branch, and
+  on the training branch when today is not open (done, skipped, locked), a stale workout shows
+  `homeLeftOpenNotice(name, openSince)` and a secondary `homeLeftOpenClose` button
+  (`_startWorkout(a, null)` opens it; the logger shows the sheet) in place of Resume.
+- Strings: `homeLeftOpenNotice`, `homeLeftOpenClose` in en, si, ta.
+
 ## Strings
 
 `loggerLeftOpenTitle`, `loggerLeftOpenStarted`, `loggerLeftOpenLastSet`,

@@ -19,3 +19,4 @@ Plan: ./plan.md · One commit `NTF-01: …` after T12 (no per-task commits).
       only from the active cycle's own first day, halves round down, spoken first weight;
       untested by hand: owner checks the report and Home's week stat on the phone
 - [x] Fix (2026-12-05, N11 of the usability review): the settings screen is titled "Notification settings"; untested by hand
+- [x] Fix (2026-12-05, review round 3 R12, AC1 wording): the streak nudge reads "<workout> day not done yet", apart from a left-open workout; the centre keeps sent items by design (AC7); test strings follow; si/ta drafts already say "remaining"; untested by hand

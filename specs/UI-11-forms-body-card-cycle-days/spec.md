@@ -20,7 +20,9 @@ the history and a screen reader heard one button; cycle days on Schedule could n
 - **AC3** — Given the Progress Body card, then it is not itself a button: New snapshot, Progress
   photos and a third button, "Body snapshots", each stand alone and are read as three buttons.
 - **AC4** — Given the active cycle on Schedule, then tapping any of its days opens that cycle in
-  the cycle editor, and each day is read as a button.
+  the cycle editor with that day's workout picker open (Change workout, or Make training day for
+  a rest day), and each day is read as a button. Closing the picker leaves the editor open
+  (amended 2026-12-05, review round 3 R8: the editor opened at the top, the tapped day lost).
 
 ## Edge cases
 

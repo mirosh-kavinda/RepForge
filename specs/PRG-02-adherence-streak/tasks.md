@@ -9,3 +9,5 @@ Plan: ./plan.md · One commit `PRG-02: …` after T7 (no per-task commits).
 - [x] T5 Home streak chip; tap opens Progress — test: `test/features/home/presentation/streak_chip_test.dart` (AC1, AC9, NFR-06)
 - [x] T6 Adherence card above Strength: %, "18 of 20", current / best streak, weekly bars, missed list with Show all, screen-reader summary — test: `test/features/progress/presentation/adherence_section_test.dart` (AC3–AC8, NFR-06)
 - [x] T7 Run spec-reviewer against spec.md; fix gaps; docs/architecture.md note; set PRG-02 Done
+- [x] Fix (2026-12-05, review round 3 R5, AC6 amended): missed days in a row of the same workout are one row with the dates and count;
+      spec-reviewer: no findings, existing fixtures unaffected; seen on the phone (25–30 Nov Pull, one row); untested by hand otherwise

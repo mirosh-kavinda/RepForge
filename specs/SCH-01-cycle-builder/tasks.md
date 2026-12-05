@@ -10,3 +10,5 @@ Plan: ./plan.md · Batched commit with WKT-01 and the next slices (user preferen
 - [x] T6 Onboarding step 3 + step 2 Continue — test: `onboarding_flow_test.dart` (AC10, ONB-01 AC6/AC7)
 - [x] T7 Run spec-reviewer against spec.md; fix gaps
 - [x] Fix (2026-12-05, F9 of the screen ranking): "6 ex" kept on one line; untested by hand
+- [x] Fix (2026-12-05, review round 3 R6, AC1 amended): the workout picker says "In this cycle"; in the editor the current one was already the picked radio (R6 corrected); spec-reviewer:
+      Home wording clarified, a stale day index no longer opens the picker later; untested by hand

@@ -71,7 +71,43 @@ class WeekAdherence {
   final double? percent;
 }
 
-typedef MissedDay = ({DateTime date, bool skipped, String? workoutId});
+// [date] is the newest day; [days] > 1 is a run of the same workout missed
+// day after day, from [since] (AC6).
+typedef MissedDay = ({
+  DateTime date,
+  DateTime since,
+  int days,
+  bool skipped,
+  String? workoutId,
+});
+
+// AC6: a rolling cycle repeats a waiting workout each day; one row says so.
+List<MissedDay> _grouped(List<MissedDay> newestFirst) {
+  final out = <MissedDay>[];
+  for (final x in newestFirst) {
+    final last = out.lastOrNull;
+    final dayBefore = last == null
+        ? null
+        : DateTime.utc(last.since.year, last.since.month, last.since.day - 1);
+    if (last != null &&
+        !last.skipped &&
+        !x.skipped &&
+        x.workoutId != null &&
+        x.workoutId == last.workoutId &&
+        x.date == dayBefore) {
+      out[out.length - 1] = (
+        date: last.date,
+        since: x.date,
+        days: last.days + 1,
+        skipped: false,
+        workoutId: last.workoutId,
+      );
+    } else {
+      out.add(x);
+    }
+  }
+  return out;
+}
 
 class AdherenceSummary {
   const AdherenceSummary({
@@ -137,14 +173,16 @@ AdherenceSummary adherenceSummary(
     streak: m.cycleStreak(all),
     bestStreak: m.bestCycleStreak(all),
     weeks: weeks,
-    missed: [
+    missed: _grouped([
       for (final x in inRange.reversed)
         if (x.status == m.DayStatus.missed || x.status == m.DayStatus.skipped)
           (
             date: x.date,
+            since: x.date,
+            days: 1,
             skipped: x.status == m.DayStatus.skipped,
             workoutId: x.workoutId,
           ),
-    ],
+    ]),
   );
 }

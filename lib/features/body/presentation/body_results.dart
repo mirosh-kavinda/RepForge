@@ -6,6 +6,7 @@ import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
 import '../../../app/widgets/rf_button.dart';
+import '../../../core/metrics/body.dart';
 import '../../../core/metrics/display.dart';
 import '../../../core/metrics/estimate.dart';
 import '../../../core/metrics/units.dart';
@@ -102,6 +103,7 @@ class BodyResultsList extends StatelessWidget {
     required this.fatFromScale,
     this.onFixProfile,
     this.profileMissing = const {},
+    this.checkUnlikely = false,
     super.key,
   });
 
@@ -113,6 +115,9 @@ class BodyResultsList extends StatelessWidget {
   // What the profile still lacks now: an older snapshot's note for a detail
   // set since is no longer a way to fix it.
   final Set<Measure> profileMissing;
+  // AC6: only for the newest snapshot, the one a height fix works out again;
+  // an older one keeps its results, so the button there could never clear.
+  final bool checkUnlikely;
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +178,14 @@ class BodyResultsList extends StatelessWidget {
         ) when profileMissing.contains(field))
           reasonText(l10n, e),
     };
+
+    // AC6: values no body is likely to have point at a typo in the height.
+    final unlikely =
+        checkUnlikely &&
+        unlikelyBody(
+          bmi: results[BodyMetric.bmi]?.valueOrNull,
+          ffmi: results[BodyMetric.ffmi]?.valueOrNull,
+        );
 
     Widget metric(BodyMetric m) {
       final label = metricLabel(l10n, m);
@@ -240,12 +253,12 @@ class BodyResultsList extends StatelessWidget {
             spoken: l10n.bodyNotAvailable,
             note: reasonText(l10n, protein),
           ),
-        if (onFixProfile case final fix? when fixes.isNotEmpty)
+        if (onFixProfile case final fix? when fixes.isNotEmpty || unlikely)
           Wrap(
             spacing: RfSpace.s8,
             runSpacing: RfSpace.s8,
             children: [
-              for (final text in fixes)
+              for (final text in [...fixes, if (unlikely) l10n.bodyCheckHeight])
                 RfButton(
                   label: text,
                   size: RfButtonSize.md,

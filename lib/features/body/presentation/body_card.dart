@@ -61,6 +61,7 @@ class BodyCard extends ConsumerWidget {
               profileMissing: profileMissing(
                 ref.watch(bodyProfileProvider).value,
               ),
+              checkUnlikely: true,
             ),
         ],
         const SizedBox(height: RfSpace.s12),

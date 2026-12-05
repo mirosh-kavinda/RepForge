@@ -11,7 +11,7 @@ summary shows the habit is paying off, and quiet hours keep the app from becomin
 
 ## User stories
 
-- As a lifter, I'm nudged in the evening if today's workout is still open and my streak is
+- As a lifter, I'm nudged in the evening if today's workout isn't done yet and my streak is
   at stake.
 - As a lifter, I get a short summary of last week every Monday.
 - As a user, I can see what the app told me, choose which notifications I get, and when not.
@@ -20,7 +20,8 @@ summary shows the habit is paying off, and quiet hours keep the app from becomin
 
 - **AC1** — Given streak nudges on (default 19:00), a training day not yet done and a cycle
   streak of 1 or more, then at that time I get one notification naming the day and the
-  streak ("Push day still open: keep your 12-day streak"); none on rest days, none once the
+  streak ("Push day not done yet: keep your 12-day streak"; wording amended 2026-12-05, review
+  round 3 R12: "still open" is LOG-07's word for a workout left open); none on rest days, none once the
   day is done, skipped or moved, none with no streak.
 - **AC2** — Given weekly report on, then every Monday at 08:00 I get one notification
   summing up the previous Monday–Sunday ("Last week: 3 of 4 workouts, 2 PRs"); none for a

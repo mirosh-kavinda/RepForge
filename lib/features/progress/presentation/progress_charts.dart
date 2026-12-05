@@ -271,9 +271,25 @@ class ProgressBarChart extends StatelessWidget {
                         if (i < 0 || i > last || (last - i) % every != 0) {
                           return const SizedBox.shrink();
                         }
+                        // Bars sit at (i + 1) / (n + 1) of the width. The last
+                        // label is shifted in to fit, so one that would meet
+                        // it, or need shifting itself, is left out.
+                        final x = (i + 1) * box.maxWidth / (points.length + 1);
+                        if (i != last &&
+                            (x - labelWidth / 2 < 0 ||
+                                x + labelWidth / 2 + RfSpace.s8 >
+                                    box.maxWidth - labelWidth)) {
+                          return const SizedBox.shrink();
+                        }
                         return SideTitleWidget(
                           meta: meta,
                           space: RfSpace.s4,
+                          // An end label is shifted in, not cut at the card's
+                          // edge (large text).
+                          fitInside: SideTitleFitInsideData.fromTitleMeta(
+                            meta,
+                            distanceFromEdge: 0,
+                          ),
                           child: Text(
                             labels[i],
                             maxLines: 1,

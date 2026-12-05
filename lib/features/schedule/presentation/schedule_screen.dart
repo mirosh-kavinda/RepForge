@@ -231,7 +231,7 @@ class _ActiveCycleCard extends ConsumerWidget {
                 isDone: i == now?.index && now!.doneToday,
                 note: i == now?.index ? note : null,
                 // UI-11 AC4: change what a day trains from the day itself.
-                onTap: () => context.push(Routes.cycleEdit(cycle.id)),
+                onTap: () => context.push(Routes.cycleEdit(cycle.id, day: i)),
               ),
             ),
         ],

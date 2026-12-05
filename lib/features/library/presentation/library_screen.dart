@@ -70,6 +70,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   // EXL-03 AC1: a new exercise opens its detail.
   Future<void> _create() async {
+    _closeKeyboard();
     final id = await context.push<String>(Routes.exerciseNew);
     if (id != null && mounted) await context.push(Routes.exercise(id));
   }
@@ -187,8 +188,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               child: TextField(
                 key: LibraryScreen.searchKey,
                 controller: _search,
+                // AC2: a tap elsewhere (a tab, the Equipment sheet) gives up
+                // focus, or the keyboard returns over the tab bar.
+                onTapOutside: (_) => _closeKeyboard(),
+                // AC2: a short label, so 200 % text cuts nothing.
                 decoration: InputDecoration(
-                  labelText: l10n.pickerSearch,
+                  labelText: l10n.librarySearch,
+                  hintText: l10n.librarySearchHint,
                   prefixIcon: const Icon(Icons.search),
                 ),
                 onChanged: (_) {
@@ -237,7 +243,10 @@ class ExerciseRow extends StatelessWidget {
     final c = RfColors.of(context);
     final t = RfTextStyles.of(context);
     final meta = exerciseMeta(l10n, exercise);
-    void open() => context.push(Routes.exercise(exercise.id));
+    void open() {
+      _closeKeyboard();
+      context.push(Routes.exercise(exercise.id));
+    }
 
     return Semantics(
       button: true,
@@ -275,3 +284,7 @@ class ExerciseRow extends StatelessWidget {
     );
   }
 }
+
+// AC2: the field would get focus back on return and reopen the keyboard over
+// the tab bar.
+void _closeKeyboard() => FocusManager.instance.primaryFocus?.unfocus();

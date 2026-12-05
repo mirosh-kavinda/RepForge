@@ -144,7 +144,7 @@ void main() {
       final gate = Completer<ExportFile>();
       await openExport(tester, ex: FakeExporter()..gate = gate, settle: false);
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Preparing your export: 40 %'), findsOneWidget);
+      expect(find.text('Preparing your export: 40\u00a0%'), findsOneWidget);
       final handle = tester.ensureSemantics();
       final bar = tester.getSemantics(find.byType(LinearProgressIndicator));
       expect(bar.label, 'Export my data');

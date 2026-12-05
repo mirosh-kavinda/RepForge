@@ -45,6 +45,7 @@ class TodayCard extends ConsumerStatefulWidget {
   static const dayActionsKey = ValueKey('today.dayActions');
   static const undoKey = ValueKey('today.undo');
   static const startKey = ValueKey('today.start');
+  static const leftOpenKey = ValueKey('today.leftOpen');
 
   @override
   ConsumerState<TodayCard> createState() => _TodayCardState();
@@ -170,6 +171,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           ],
           current: a.today.record?.workoutId,
           emptyText: action == DayAction.swap ? l10n.swapNoOthers : null,
+          inCycle: {for (final d in cycle.days) ?d.workoutId},
         );
         if (id == null) return;
         await _write(
@@ -342,11 +344,12 @@ class _TodayCardState extends ConsumerState<TodayCard> {
     // LOG-07 AC6.
     final now = ref.read(clockProvider)();
     _watchLeftOpen(inProgress, now);
-    final resume = resumeButton != null && leftOpen(inProgress!, now)
+    final stale = inProgress != null && leftOpen(inProgress, now);
+    final resume = stale
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              resumeButton,
+              ?resumeButton,
               line(
                 l10n.homeOpenSince(openSince(context, inProgress.startedAt)),
                 c.textSecondary,
@@ -354,6 +357,30 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             ],
           )
         : resumeButton;
+    // LOG-07 AC8: on a day already settled, an old open workout is not today's main
+    // action; "Done" beside "Resume" read as reopening today's workout.
+    Widget? leftOpenNotice() {
+      final s = inProgress;
+      if (!stale || s == null) return null;
+      // One read-out, so the button is heard with the workout it closes.
+      return MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: RfSpace.s8),
+            Text(
+              l10n.homeLeftOpenNotice(s.name, openSince(context, s.startedAt)),
+              style: t.body.copyWith(color: c.textSecondary),
+            ),
+            button(
+              TodayCard.leftOpenKey,
+              l10n.homeLeftOpenClose,
+              () => _startWorkout(a, null),
+            ),
+          ],
+        ),
+      );
+    }
 
     final List<Widget> children;
     if (shown == null ||
@@ -377,13 +404,14 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             l10n.homeMovedTo(week.full(r!.linkedDate!.weekday - 1)),
             c.textSecondary,
           ),
-        ?resume,
+        if (!stale) ?resume,
         group([
           if (!locked &&
               (status == DayStatus.unplannedRest || status == DayStatus.moved))
             button(TodayCard.undoKey, l10n.undo, undo),
           actionsButton(),
         ]),
+        ?leftOpenNotice(),
         const SizedBox(height: RfSpace.s12),
         next,
         const SizedBox(height: RfSpace.s12),
@@ -407,7 +435,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
       // UI-07 AC1: the one main action, before the exercise list.
       final open = !locked && !done && !skipped;
       final Widget? primary = !open
-          ? resume
+          ? (stale ? null : resume)
           : resume ??
                 (template == null
                     ? null
@@ -491,6 +519,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           const SizedBox(height: RfSpace.s4),
           button(TodayCard.actionKey, l10n.undo, undo),
         ],
+        if (!open) ?leftOpenNotice(),
         if (open) ...[
           const SizedBox(height: RfSpace.s4),
           group([markDone, actionsButton()]),

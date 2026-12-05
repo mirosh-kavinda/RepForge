@@ -818,7 +818,7 @@
   "musclesMostTrained": "වැඩිපුරම පුහුණු කළේ: {list}.",
   "musclesNotTrained": "පුහුණු නොකළේ: {list}.",
   "musclesNoneTrained": "පුහුණු කළ පේශි නැත.",
-  "musclesFront": "ඉදිරිපස",
+  "musclesFront": "ඉදිරිපස දසුන",
   "musclesRear": "පිටුපස දසුන",
   "musclesLegendNone": "නැත",
   "musclesLegendLight": "5ට අඩු",
@@ -920,5 +920,12 @@
   "goalNeedLift": "සුරැකීමට එසවීමක් තෝරන්න",
   "goalNeedTarget": "සුරැකීමට ඉලක්කයක් ඇතුළත් කරන්න",
   "notificationsSettingsTitle": "දැනුම්දීම් සැකසුම්",
-  "goalsNoneBody": "එසවීමක්, ඔබේ බර, ශරීර මේදය හෝ ඔබ පුහුණු වන වාර ගණන සඳහා ඉලක්කයක් සකසා, ඔබ නියමිත වේගයේ සිටිනවාදැයි බලන්න."
+  "goalsNoneBody": "එසවීමක්, ඔබේ බර, ශරීර මේදය හෝ ඔබ පුහුණු වන වාර ගණන සඳහා ඉලක්කයක් සකසා, ඔබ නියමිත වේගයේ සිටිනවාදැයි බලන්න.",
+  "homeLeftOpenNotice": "{when} සිට {workout} තවමත් විවෘතයි",
+  "homeLeftOpenClose": "අවසන් කරන්න හෝ ඉවත් කරන්න",
+  "librarySearch": "සොයන්න",
+  "librarySearchHint": "නම, මාංශ පේශිය හෝ යන්ත්‍රය",
+  "bodyCheckHeight": "අසාමාන්‍ය ප්‍රතිඵල? ඔබේ උස පරීක්ෂා කරන්න",
+  "adherenceMissedRun": "{from} – {to} · {workout} · මඟ හැරුණි, දින {days}",
+  "cyclePickInCycle": "මෙම චක්‍රයේ ඇත"
 }

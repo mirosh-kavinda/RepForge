@@ -22,7 +22,10 @@ placeholder.
   exercise A–Z (under "All exercises"). With no history only the A–Z list shows.
 - **AC2** — Given I type in search, then results update as I type (name words, muscles and
   equipment, as in the template builder's picker), in < 100 ms offline with the full catalog.
-  "Recent" hides while searching or filtering.
+  "Recent" hides while searching or filtering. The field is labelled "Search" with "Name, muscle
+  or machine" as its hint, so nothing is cut at 200 % text; opening a row or New exercise closes
+  the keyboard, and it stays closed on return (amended 2026-12-05, review round 3 R3, R11: the
+  label read "Search name, muscle or ..." and the keyboard came back over the tab bar).
 - **AC3** — Given the muscle group and equipment filters (the same groups and equipment as the
   picker), when I set one or both, then only matching exercises show; with text too, both apply.
   Clear filters resets them. Nothing matching shows "No exercises match" with Clear filters.
@@ -36,6 +39,8 @@ placeholder.
 - **AC7** — Given finished workouts with this exercise, then the detail shows my best estimated
   1RM and the last 5 times (date in the phone's format and best set, e.g. "Mon, Nov 16 ·
   100 kg × 5"), newest first. With none it says "Not done yet". Weights use my display unit.
+  It comes after the muscles and equipment, before notes and steps (amended 2026-12-05, review
+  round 3 R7: under six steps it was the last thing on the page).
 - **AC8** — Given the detail, when I tap Add to workout and pick one of my workouts, then the
   exercise is added at the end of that workout with the usual defaults and saved (synced as any
   workout edit), and a message names the workout. If it is already in that workout the message

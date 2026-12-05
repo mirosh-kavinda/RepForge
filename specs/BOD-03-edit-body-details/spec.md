@@ -31,6 +31,10 @@ field, and is plain text, not a way there
   then that note shows once under the results as a button that opens the About you screen. The
   rows keep their short note (several rows share one cause).
 - **AC5** — Saved details back up like other profile changes.
+- **AC6** — Given the Progress Body card (the newest snapshot) with results where BMI is under 12 or over 60, or FFMI over 32 (no likely body),
+  then under the results a button "Unusual results? Check your height" opens the About you
+  screen. The values still show (added 2026-12-05, review round 3 R4: 123 cm, likely a typo for
+  173, gave BMI 43.6 and FFMI 40.1 with no word).
 
 ## Edge cases
 
@@ -39,6 +43,10 @@ field, and is plain text, not a way there
 - The newest snapshot came from onboarding (no saved results): nothing to redo; it is worked out
   on view already.
 - Units changed in Profile: the screen shows height in the new units.
+- AC6 and older snapshots: they keep their results (AC3), so the button is not shown there; it
+  would never clear.
+- AC6 from a mistyped weight or scale body fat: the same button shows; a new snapshot fixes it,
+  and the height on About you lets the lifter rule the height out.
 
 ## Constraints
 

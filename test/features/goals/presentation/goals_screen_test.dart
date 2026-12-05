@@ -36,7 +36,7 @@ void main() {
       await openGoals(tester);
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('84.0 kg → 82.0 kg → 80.0 kg'), findsOneWidget);
-      expect(find.text('50 %'), findsOneWidget);
+      expect(find.text('50\u00a0%'), findsOneWidget);
       expect(find.text('Projected: Dec 15, 2026'), findsOneWidget);
       expect(find.text('Deadline: Jan 1, 2027 · On pace'), findsOneWidget);
       expect(find.text('Deadline: Dec 1, 2026 · Behind'), findsOneWidget);

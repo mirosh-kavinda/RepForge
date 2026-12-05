@@ -199,7 +199,7 @@ void main() {
       await type(tester, BodyFormScreen.weightKey, '81');
       await type(tester, BodyFormScreen.scaleKey, '18');
       await save(tester);
-      expect(find.text('18.0 %'), findsOneWidget);
+      expect(find.text('18.0\u00a0%'), findsOneWidget);
       expect(find.text('from scale'), findsOneWidget);
       expect(find.bySemanticsLabel('Weight, 81.0 kilograms'), findsOneWidget);
       expect(
@@ -272,7 +272,7 @@ void main() {
       ];
       expect(dates, ['Mon, Nov 23, 2026', 'Fri, Nov 20, 2026']);
       expect(
-        find.text('82.0 kg · Body fat 19.0 % · from scale'),
+        find.text('82.0 kg · Body fat 19.0\u00a0% · from scale'),
         findsOneWidget,
       );
       await tester.tap(find.text('Fri, Nov 20, 2026'));
