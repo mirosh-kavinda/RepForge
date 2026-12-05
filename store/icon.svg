@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" width="1024" height="1024">
+  <!-- Master app icon: the RepForge mark from the portfolio, on a full-bleed square. -->
+  <rect x="-300" y="-300" width="600" height="600" fill="#17171C"/>
+  <g fill="none" stroke-linecap="round" stroke-width="32">
+    <circle r="200" stroke="#25252D"/>
+    <path d="M0 -200A200 200 0 1 1 -200 0" stroke="#FF8A4C"/>
+  </g>
+  <g fill="#F7F3EF">
+    <rect x="-100" y="-10" width="200" height="20" rx="4"/>
+    <rect x="-84" y="-50" width="28" height="100" rx="5"/>
+    <rect x="56" y="-50" width="28" height="100" rx="5"/>
+  </g>
+</svg>

@@ -75,8 +75,11 @@ action fill is kept for solid shapes with text or an icon on them.
 
 ## Logo and voice
 
-Mark: Ember rounded square (radius 22 on 88) with three rising Graphite bars and an up-right
-arrow — progressive overload. Wordmark "Rep" + "Forge" in Ember, Space Grotesk 700.
+Mark (same as the portfolio listing, 2026-12-05): a barbell inside a ring that is three
+quarters Ember, the rolling cycle. Master: `store/icon.svg` (#17171C ground, #25252D track,
+#FF8A4C arc, #F7F3EF barbell); the PNGs are rendered from it. In app, `logo.svg` uses the
+border, actionInk and textPrimary tokens so it follows the theme. Wordmark "Rep" + "Forge" in
+Ember, Space Grotesk 700.
 Voice: short, direct, coach-like, numbers first ("+2.5 kg today. You've got this.").
 
 ## Type, shape, spacing
