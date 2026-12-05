@@ -7,6 +7,7 @@ import '../features/auth/presentation/account_screen.dart';
 import '../features/auth/presentation/delete_account_screen.dart';
 import '../features/auth/presentation/email_sign_in_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
+import '../features/body/presentation/body_details_screen.dart';
 import '../features/body/presentation/body_form_screen.dart';
 import '../features/body/presentation/body_history_screen.dart';
 import '../features/body/presentation/photo_capture_screen.dart';
@@ -84,6 +85,7 @@ abstract final class Routes {
   static const photoAdd = '/photos/add';
   static const profile = '/profile';
   static const plates = '/profile/plates';
+  static const bodyDetails = '/profile/about';
   static const notificationSettings = '/profile/notifications';
   static const notifications = '/notifications';
   static const centreSettings = '/notifications/settings';
@@ -396,6 +398,10 @@ GoRouter router(Ref ref) {
                   _page(
                     path: 'plates',
                     builder: (context, state) => const PlatesScreen(),
+                  ),
+                  _page(
+                    path: 'about',
+                    builder: (context, state) => const BodyDetailsScreen(),
                   ),
                   _page(
                     path: 'notifications',

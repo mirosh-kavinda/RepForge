@@ -58,6 +58,10 @@ class BodyCard extends ConsumerWidget {
               results: r,
               units: units,
               fatFromScale: latest.fatFromScale,
+              onFixProfile: () => context.push(Routes.bodyDetails),
+              profileMissing: profileMissing(
+                ref.watch(bodyProfileProvider).value,
+              ),
             ),
         ],
         const SizedBox(height: RfSpace.s12),

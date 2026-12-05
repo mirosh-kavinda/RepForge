@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:repforge/core/metrics/body.dart';
 import 'package:repforge/features/body/domain/body_repository.dart';
 import 'package:repforge/features/body/domain/body_snapshot.dart';
 
@@ -46,6 +47,17 @@ class FakeBodyRepository implements BodyRepository {
 
   @override
   Future<BodySnapshot?> byId(String id) async => _all[id];
+
+  @override
+  Future<void> saveDetails({Sex? sex, int? birthYear, double? heightCm}) async {
+    profile = BodyProfile(
+      sex: sex,
+      birthYear: birthYear,
+      heightCm: heightCm,
+      activity: profile.activity,
+    );
+    _changes.add(null);
+  }
 
   @override
   Future<String> saveToday(BodyInput i, BodyResults results) async {

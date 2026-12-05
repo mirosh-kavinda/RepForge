@@ -4957,5 +4957,14 @@
   "authGoogleNotSetUp": "Google sign-in isn't set up in this build. Use email, or skip for now.",
   "@authGoogleNotSetUp": {
     "description": "AUTH-01: no Google client id in the build."
+  },
+  "profileAboutNone": "Add height, sex and birth year",
+  "@profileAboutNone": {
+    "description": "BOD-03 AC1: the About you row in Profile when nothing is set."
+  },
+  "profileFtIn": "{feet} ft {inches} in",
+  "@profileFtIn": {
+    "description": "BOD-03 AC1: a height in feet and inches.",
+    "placeholders": {"feet": {"type": "int"}, "inches": {"type": "int"}}
   }
 }

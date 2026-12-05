@@ -231,6 +231,8 @@ class BodySnapshotScreen extends ConsumerWidget {
                 results: results,
                 units: units,
                 fatFromScale: s.fatFromScale,
+                onFixProfile: () => context.push(Routes.bodyDetails),
+                profileMissing: profileMissing(profile),
               ),
           ],
         ),

@@ -5,6 +5,7 @@ import '../../../app/l10n/generated/app_localizations.dart';
 import '../../../app/theme/rf_scales.dart';
 import '../../../app/theme/rf_tokens.dart';
 import '../../../app/theme/rf_typography.dart';
+import '../../../app/widgets/rf_button.dart';
 import '../../../core/metrics/display.dart';
 import '../../../core/metrics/estimate.dart';
 import '../../../core/metrics/units.dart';
@@ -88,17 +89,30 @@ String reasonText(AppLocalizations l10n, NotEstimable<double> e) =>
     };
 
 // AC3–AC5: every saved result; "—" with the reason when not estimable.
+// BOD-03 AC4: the profile details a fix button can still add.
+Set<Measure> profileMissing(BodyProfile? p) => {
+  if (p != null && p.heightCm == null) Measure.heightCm,
+  if (p != null && p.birthYear == null) Measure.age,
+};
+
 class BodyResultsList extends StatelessWidget {
   const BodyResultsList({
     required this.results,
     required this.units,
     required this.fatFromScale,
+    this.onFixProfile,
+    this.profileMissing = const {},
     super.key,
   });
 
   final BodyResults results;
   final UnitSystem units;
   final bool fatFromScale;
+  // BOD-03 AC4: opens the About you screen from a missing height or age.
+  final VoidCallback? onFixProfile;
+  // What the profile still lacks now: an older snapshot's note for a detail
+  // set since is no longer a way to fix it.
+  final Set<Measure> profileMissing;
 
   @override
   Widget build(BuildContext context) {
@@ -149,6 +163,16 @@ class BodyResultsList extends StatelessWidget {
             ),
           ),
         );
+
+    // BOD-03 AC4: each missing profile detail once, as a button.
+    final fixes = <String>{
+      for (final e in results.values)
+        if (e case NotEstimable<double>(
+          reason: EstimateReason.missing,
+          :final field?,
+        ) when profileMissing.contains(field))
+          reasonText(l10n, e),
+    };
 
     Widget metric(BodyMetric m) {
       final label = metricLabel(l10n, m);
@@ -215,6 +239,20 @@ class BodyResultsList extends StatelessWidget {
             '—',
             spoken: l10n.bodyNotAvailable,
             note: reasonText(l10n, protein),
+          ),
+        if (onFixProfile case final fix? when fixes.isNotEmpty)
+          Wrap(
+            spacing: RfSpace.s8,
+            runSpacing: RfSpace.s8,
+            children: [
+              for (final text in fixes)
+                RfButton(
+                  label: text,
+                  size: RfButtonSize.md,
+                  variant: RfButtonVariant.ghost,
+                  onPressed: fix,
+                ),
+            ],
           ),
       ],
     );

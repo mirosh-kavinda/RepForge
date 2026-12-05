@@ -18,6 +18,8 @@ import '../../../data/sync/providers.dart';
 import '../../auth/data/deletion_providers.dart';
 import '../../auth/data/providers.dart';
 import '../../auth/presentation/account_section.dart';
+import '../../body/data/providers.dart';
+import '../../body/presentation/body_details_screen.dart';
 import '../../notifications/data/providers.dart';
 import '../../workout/presentation/template_format.dart';
 import '../data/providers.dart';
@@ -29,6 +31,7 @@ import 'plates_text.dart';
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
+  static const aboutKey = ValueKey('settings.about');
   static const restKey = ValueKey('settings.rest');
   static const platesKey = ValueKey('settings.plates');
   static const notificationsKey = ValueKey('settings.notifications');
@@ -211,6 +214,17 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: RfSpace.s8),
                 group(l10n.settingsTraining, [
+                  // BOD-03 AC1.
+                  row(
+                    aboutKey,
+                    l10n.onbAboutTitle,
+                    switch (ref.watch(bodyProfileProvider).value) {
+                          final p? => bodyDetailsSummary(l10n, p, u),
+                          null => null,
+                        } ??
+                        l10n.profileAboutNone,
+                    () => context.push(Routes.bodyDetails),
+                  ),
                   row(
                     restKey,
                     l10n.settingsRest,

@@ -1,3 +1,4 @@
+import '../../../core/metrics/body.dart';
 import 'body_snapshot.dart';
 
 abstract interface class BodyRepository {
@@ -12,6 +13,10 @@ abstract interface class BodyRepository {
   // AC3, AC6: today's snapshot, replacing one already saved today; saves the
   // activity level to the profile in the same transaction. Returns its id.
   Future<String> saveToday(BodyInput input, BodyResults results);
+
+  // BOD-03 AC2, AC3: null clears a detail. Redoes the newest snapshot's saved
+  // results with them; older ones keep what was known then. No profile: nothing.
+  Future<void> saveDetails({Sex? sex, int? birthYear, double? heightCm});
 
   Future<void> delete(String id);
 

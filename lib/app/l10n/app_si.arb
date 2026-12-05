@@ -912,5 +912,7 @@
   "goalUnitWorkouts": "සැසි",
   "goalTargetTooHigh": "100 % ට අඩුවෙන් ඇතුළත් කරන්න",
   "goalWorkouts": "{n, plural, =1{සැසි 1ක්} other{සැසි {n}ක්}}",
-  "authGoogleNotSetUp": "මෙම සංස්කරණයේ Google පිරීම සකසා නැත. ඊමේල් භාවිත කරන්න, නැතහොත් දැනට මඟ හරින්න."
+  "authGoogleNotSetUp": "මෙම සංස්කරණයේ Google පිරීම සකසා නැත. ඊමේල් භාවිත කරන්න, නැතහොත් දැනට මඟ හරින්න.",
+  "profileAboutNone": "උස, ස්ත්‍රී/පුරුෂ භාවය සහ උපන් වසර එක් කරන්න",
+  "profileFtIn": "අඩි {feet} අඟල් {inches}"
 }
