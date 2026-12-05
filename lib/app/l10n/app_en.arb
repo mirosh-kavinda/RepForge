@@ -4512,7 +4512,7 @@
   "@musclesNoneTrained": {
     "description": "Figure summary when nothing was trained."
   },
-  "musclesFront": "Front",
+  "musclesFront": "Front view",
   "@musclesFront": {
     "description": "Caption under the front body figure."
   },
