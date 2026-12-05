@@ -20,3 +20,4 @@ Plan: ./plan.md · One commit for the slice once integrated (user preference).
 - [x] T18 Amendment: Account (09b), preferences store, name/photo/initials, flow + `/account` route — test: `account_screen_test.dart` (AC13)
 - [ ] T15 On device — test written, run pending a phone (+ Firebase projects for App Check): `integration_test/auth01_emulator_test.dart`; App Check verified in console; cold start re-measured, noted in docs/roadmap.md (AC7, AC8, AC12, NFR-01)
 - [x] T16 Run spec-reviewer against spec.md; fix gaps (local-guest upgrade before sign-in, email offline check, Google offer on email, sign-out dialog at 200 %) — spec Status: Done and requirements `Done` wait for T15
+- [x] Fix (2026-12-05, N12 of the usability review): Profile waits for the session, so the account card no longer pushes Settings down; untested by hand
