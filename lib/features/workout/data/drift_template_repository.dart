@@ -8,6 +8,7 @@ import '../../../data/local/base_columns.dart';
 import '../../../data/sync/sync_state.dart';
 import '../../../data/sync/synced_writer.dart';
 import '../domain/template_repository.dart';
+import '../domain/template_rules.dart';
 import '../domain/workout_template.dart';
 import 'starter_templates.dart';
 
@@ -130,5 +131,38 @@ class DriftTemplateRepository implements TemplateRepository {
       );
     }
     await _db.writeMeta(startersSeededKey, 'true');
+  });
+
+  // Workouts a cycle day, a moved or swapped day, or a session points at.
+  Future<Set<String>> _inUse() async {
+    final ids = <String>{};
+    for (final c in await _db.selectActive(_db.cycles).get()) {
+      for (final d in jsonDecode(c.days) as List) {
+        if ((d as Map)['workoutId'] case final String id) ids.add(id);
+      }
+    }
+    for (final d in await _db.selectActive(_db.scheduleDays).get()) {
+      if (d.workoutId case final id?) ids.add(id);
+    }
+    final sessions = _db.selectOnly(_db.workoutSessions, distinct: true)
+      ..addColumns([_db.workoutSessions.templateId])
+      ..where(_db.workoutSessions.templateId.isNotNull());
+    for (final r in await sessions.get()) {
+      ids.add(r.read(_db.workoutSessions.templateId)!);
+    }
+    return ids;
+  }
+
+  @override
+  Future<int> mergeStarterCopies() => _db.transaction(() async {
+    final all = [
+      for (final r in await _db.selectActive(_db.workoutTemplates).get())
+        _fromRow(r),
+    ];
+    final remove = starterCopiesToRemove(all, starterTemplates, await _inUse());
+    for (final id in remove) {
+      await _writer.softDelete(table: _table, entity: _entity, id: id);
+    }
+    return remove.length;
   });
 }
