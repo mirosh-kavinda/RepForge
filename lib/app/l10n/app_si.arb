@@ -543,7 +543,6 @@
   "unitInches": "අඟල්",
   "unitPercent": "සියයට",
   "fieldInUnit": "{label}, {unit} වලින්",
-  "bodyOpenHistory": "ශරීරය, පෙර snapshots විවෘත කරන්න",
   "rangeLabel": "කාල පරාසය",
   "range4w": "සති 4",
   "range3m": "මාස 3",
@@ -916,5 +915,8 @@
   "workoutsInCycle": "{cycle} හි",
   "reportWeightFirst": "පළමු බර මැනීම, සසඳන්නට තවම කිසිවක් නැත",
   "summaryHoursMinutes": "පැය {h} මිනි. {m}",
-  "summaryMinutesSeconds": "මිනි. {m} තත්. {s}"
+  "summaryMinutesSeconds": "මිනි. {m} තත්. {s}",
+  "fieldWithUnit": "{label} ({unit})",
+  "goalNeedLift": "සුරැකීමට එසවීමක් තෝරන්න",
+  "goalNeedTarget": "සුරැකීමට ඉලක්කයක් ඇතුළත් කරන්න"
 }

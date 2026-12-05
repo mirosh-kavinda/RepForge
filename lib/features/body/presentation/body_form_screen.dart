@@ -175,9 +175,7 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
       String? error,
     }) => Padding(
       padding: const EdgeInsets.only(top: RfSpace.s12),
-      // NFR-06: the unit in words, not "k g".
       child: Semantics(
-        hint: l10n.fieldInUnit(label, unitWord),
         child: TextField(
           key: key,
           controller: ctl,
@@ -186,7 +184,18 @@ class _BodyFormScreenState extends ConsumerState<BodyFormScreen> {
             FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
           ],
           decoration: InputDecoration(
-            labelText: label,
+            // UI-11 AC1: the unit shows before anything is typed; read once,
+            // in words, not "k g" (NFR-06). A label that names it already
+            // ("Body fat % …") stays as it is.
+            label: Semantics(
+              label: l10n.fieldInUnit(label, unitWord),
+              excludeSemantics: true,
+              child: Text(
+                label.contains(suffix)
+                    ? label
+                    : l10n.fieldWithUnit(label, suffix),
+              ),
+            ),
             suffixText: suffix,
             errorText: error,
           ),

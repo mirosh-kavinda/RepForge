@@ -543,7 +543,6 @@
   "unitInches": "அங்குலம்",
   "unitPercent": "சதவீதம்",
   "fieldInUnit": "{label}, {unit} அலகில்",
-  "bodyOpenHistory": "உடல், முந்தைய snapshots ஐத் திற",
   "rangeLabel": "கால வரம்பு",
   "range4w": "4 வாரம்",
   "range3m": "3 மாதம்",
@@ -916,5 +915,8 @@
   "workoutsInCycle": "{cycle} இல்",
   "reportWeightFirst": "முதல் எடை அளவீடு, ஒப்பிட இன்னும் எதுவும் இல்லை",
   "summaryHoursMinutes": "{h} மணி {m} நிமி",
-  "summaryMinutesSeconds": "{m} நிமி {s} வி"
+  "summaryMinutesSeconds": "{m} நிமி {s} வி",
+  "fieldWithUnit": "{label} ({unit})",
+  "goalNeedLift": "சேமிக்க ஒரு தூக்கலைத் தேர்ந்தெடுக்கவும்",
+  "goalNeedTarget": "சேமிக்க இலக்கை உள்ளிடவும்"
 }

@@ -255,10 +255,7 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      final title = find.descendant(
-        of: find.byKey(BodyCard.openKey),
-        matching: find.text('Body'),
-      );
+      final title = find.byKey(BodyCard.openKey);
       await tester.ensureVisible(title);
       await tester.pumpAndSettle();
       await tester.tap(title);
@@ -304,10 +301,7 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      final title = find.descendant(
-        of: find.byKey(BodyCard.openKey),
-        matching: find.text('Body'),
-      );
+      final title = find.byKey(BodyCard.openKey);
       await tester.ensureVisible(title);
       await tester.pumpAndSettle();
       await tester.tap(title);

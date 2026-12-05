@@ -2925,10 +2925,6 @@
       }
     }
   },
-  "bodyOpenHistory": "Body, open past snapshots",
-  "@bodyOpenHistory": {
-    "description": "Screen reader: the Body card."
-  },
   "rangeLabel": "Time range",
   "@rangeLabel": {
     "description": "Progress range switch label."
@@ -4967,5 +4963,18 @@
   "@summaryMinutesSeconds": {
     "description": "LOG-05 AC2 amendment: a timed total under an hour.",
     "placeholders": {"m": {"type": "int"}, "s": {"type": "int"}}
+  },
+  "fieldWithUnit": "{label} ({unit})",
+  "@fieldWithUnit": {
+    "description": "UI-11 AC1: a number field's label with its unit, e.g. Weight (kg).",
+    "placeholders": {"label": {"type": "String"}, "unit": {"type": "String"}}
+  },
+  "goalNeedLift": "Pick a lift to save",
+  "@goalNeedLift": {
+    "description": "UI-11 AC2: why Save is off on a strength goal."
+  },
+  "goalNeedTarget": "Enter a target to save",
+  "@goalNeedTarget": {
+    "description": "UI-11 AC2: why Save is off with no target."
   }
 }
