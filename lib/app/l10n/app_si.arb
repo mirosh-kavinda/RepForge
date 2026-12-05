@@ -918,5 +918,6 @@
   "summaryMinutesSeconds": "මිනි. {m} තත්. {s}",
   "fieldWithUnit": "{label} ({unit})",
   "goalNeedLift": "සුරැකීමට එසවීමක් තෝරන්න",
-  "goalNeedTarget": "සුරැකීමට ඉලක්කයක් ඇතුළත් කරන්න"
+  "goalNeedTarget": "සුරැකීමට ඉලක්කයක් ඇතුළත් කරන්න",
+  "notificationsSettingsTitle": "දැනුම්දීම් සැකසුම්"
 }

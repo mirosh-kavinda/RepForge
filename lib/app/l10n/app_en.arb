@@ -4976,5 +4976,9 @@
   "goalNeedTarget": "Enter a target to save",
   "@goalNeedTarget": {
     "description": "UI-11 AC2: why Save is off with no target."
+  },
+  "notificationsSettingsTitle": "Notification settings",
+  "@notificationsSettingsTitle": {
+    "description": "N11: the settings screen's title, apart from the centre's."
   }
 }

@@ -918,5 +918,6 @@
   "summaryMinutesSeconds": "{m} நிமி {s} வி",
   "fieldWithUnit": "{label} ({unit})",
   "goalNeedLift": "சேமிக்க ஒரு தூக்கலைத் தேர்ந்தெடுக்கவும்",
-  "goalNeedTarget": "சேமிக்க இலக்கை உள்ளிடவும்"
+  "goalNeedTarget": "சேமிக்க இலக்கை உள்ளிடவும்",
+  "notificationsSettingsTitle": "அறிவிப்பு அமைப்புகள்"
 }

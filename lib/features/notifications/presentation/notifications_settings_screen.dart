@@ -161,7 +161,7 @@ class _NotificationsSettingsScreenState
 
     if (reminder == null || prefs == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.notificationsTitle)),
+        appBar: AppBar(title: Text(l10n.notificationsSettingsTitle)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -173,7 +173,7 @@ class _NotificationsSettingsScreenState
         prefs.goalOn;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.notificationsTitle)),
+      appBar: AppBar(title: Text(l10n.notificationsSettingsTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(RfSpace.s16),
