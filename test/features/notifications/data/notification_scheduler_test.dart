@@ -163,7 +163,7 @@ void main() {
       start(reminder: const ReminderPref());
       await settle();
       expect(notifier.scheduled.map(show), [
-        'streak 11/24 19:00 Push day still open',
+        'streak 11/24 19:00 Push day not done yet',
         'weekly 11/30 8:00 Your week',
       ]);
       expect(
@@ -188,7 +188,7 @@ void main() {
       await days.markDone(cycleId: 'c', date: d(24), dayId: 'a', dayIndex: 0);
       await settle();
       final nudge = notifier.of(NotificationType.streak).single;
-      expect(show(nudge), 'streak 11/26 19:00 Push day still open');
+      expect(show(nudge), 'streak 11/26 19:00 Push day not done yet');
       // 21–24 and Wednesday's rest.
       expect(nudge.body, 'Keep your 5-day streak going.');
     });
@@ -247,7 +247,7 @@ void main() {
       );
       await settle();
       expect(notifier.scheduled.map(show), [
-        'streak 11/24 20:00 Push day still open',
+        'streak 11/24 20:00 Push day not done yet',
       ]);
       await prefs.save(
         const NotificationPrefs(streakOn: false, weeklyOn: false),

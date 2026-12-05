@@ -3881,7 +3881,7 @@
   "@notifStreakHeader": {
     "description": "Settings section."
   },
-  "notifStreakSwitch": "Nudge me if a workout is still open",
+  "notifStreakSwitch": "Nudge me if a training day isn't done yet",
   "@notifStreakSwitch": {
     "description": "Streak nudge switch."
   },
@@ -3959,7 +3959,7 @@
       }
     }
   },
-  "notifStreakTitle": "{workout} day still open",
+  "notifStreakTitle": "{workout} day not done yet",
   "@notifStreakTitle": {
     "description": "Streak nudge title.",
     "placeholders": {

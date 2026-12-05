@@ -89,7 +89,7 @@ void main() {
       'streak:2026-11-22',
       NotificationType.streak,
       DateTime(2026, 11, 22, 19),
-      title: 'Pull day still open',
+      title: 'Pull day not done yet',
     ),
     // Not yet due.
     entry(
@@ -127,7 +127,7 @@ void main() {
         for (final t in tester.widgetList<ListTile>(find.byType(ListTile)))
           (t.title! as Text).data,
       ];
-      expect(titles, ['Push day today', 'Your week', 'Pull day still open']);
+      expect(titles, ['Push day today', 'Your week', 'Pull day not done yet']);
       expect(find.text('Later'), findsNothing);
       expect(find.text('Old'), findsNothing);
     });
