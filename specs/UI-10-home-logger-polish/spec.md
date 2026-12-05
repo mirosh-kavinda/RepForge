@@ -19,7 +19,7 @@ screen, with a filled Finish beside a filled Log from set 0; a 0 kg set read "0 
 
 - **AC1** — Given text above 130 %, then Home shows today's card before the cycle strip.
   Otherwise the order is as before.
-- **AC2** — Given Home while today's plan is still loading, then the stats and goal are not
+- **AC2** — Given Home while today's plan or workouts are first loading, then the stats and goal are not
   shown yet, so nothing jumps when the plan arrives.
 - **AC3** — Given an exercise in the logger, then only its first set not yet logged is open
   (steppers and Log). Each later pending set is one row: its name and target; tapping it opens
@@ -33,6 +33,8 @@ screen, with a filled Finish beside a filled Log from set 0; a 0 kg set read "0 
 
 - Logging a set opens the next one; a set opened by hand stays open.
 - All sets logged: no set is open; "Add set" works as before.
+- A later set with no target shows last time, else what it will log as.
+- AC5's wording is shared, so the summary and exercise detail read the same.
 - Two columns on a tablet: AC1 applies too; the card and strip share the first column.
 
 ## Constraints
