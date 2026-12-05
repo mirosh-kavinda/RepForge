@@ -4984,5 +4984,17 @@
   "goalsNoneBody": "Set a target for a lift, your body weight, body fat or how often you train, and see whether you're on pace.",
   "@goalsNoneBody": {
     "description": "N13: what a goal does, on the empty Goals screen."
+  },
+  "homeLeftOpenNotice": "{workout} from {when} is still open",
+  "@homeLeftOpenNotice": {
+    "description": "LOG-07 AC8: Home, a workout left open on a day already done, skipped or rest.",
+    "placeholders": {
+      "workout": {"type": "String"},
+      "when": {"type": "String"}
+    }
+  },
+  "homeLeftOpenClose": "Finish or discard",
+  "@homeLeftOpenClose": {
+    "description": "LOG-07 AC8: opens the left-open workout, where its sheet offers the choices."
   }
 }
