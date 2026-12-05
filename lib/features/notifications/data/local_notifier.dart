@@ -30,7 +30,7 @@ class LocalNotifier implements Notifier {
       NotificationType.streak => (
         'streak_nudge',
         'Streak nudge',
-        "Evening nudge when a training day's workout is still open.",
+        "Evening nudge when a training day isn't done yet.",
       ),
       NotificationType.weekly => (
         'weekly_report',

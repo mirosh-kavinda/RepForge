@@ -3738,7 +3738,7 @@
   "@exportSummary": {
     "description": "SYN-03: settings row subtitle."
   },
-  "exportMaking": "Preparing your export: {percent} %",
+  "exportMaking": "Preparing your export: {percent}\u00a0%",
   "@exportMaking": {
     "description": "SYN-03: progress while the zip is made.",
     "placeholders": {
@@ -4924,7 +4924,7 @@
   "@goalUnitWorkouts": {
     "description": "GOL-03."
   },
-  "goalTargetTooHigh": "Enter less than 100 %",
+  "goalTargetTooHigh": "Enter less than 100\u00a0%",
   "@goalTargetTooHigh": {
     "description": "GOL-03."
   },

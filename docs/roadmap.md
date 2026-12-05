@@ -73,6 +73,9 @@ Order from [research/2026-12-05-review-round-3.md](research/2026-12-05-review-ro
 200 % text, the app's Dark setting and the screens the usability review did not walk;
 delegated by the owner. The usability-review queue below is built.
 
+All built 2026-12-05, each with its spec-reviewer pass (the small fixes in one pass), hand checks
+open: the LOG-07, PRG-03, EXL-01, BOD-03, PRG-02 and SCH-01 / UI-11 fixes, and R9, R10, R12, R13.
+
 | # | Slice | Findings |
 |---|---|---|
 | 1 | LOG-07 fix: Home on a done day shows a left-open workout as its own line (01) | R1 |
