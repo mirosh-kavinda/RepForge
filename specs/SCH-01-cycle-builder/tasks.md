@@ -9,3 +9,4 @@ Plan: ./plan.md · Batched commit with WKT-01 and the next slices (user preferen
 - [x] T5 Schedule screen 03, My cycles, Home day line, routes — test: `schedule_screen_test.dart` (AC6, AC7, AC9)
 - [x] T6 Onboarding step 3 + step 2 Continue — test: `onboarding_flow_test.dart` (AC10, ONB-01 AC6/AC7)
 - [x] T7 Run spec-reviewer against spec.md; fix gaps
+- [x] Fix (2026-12-05, F9 of the screen ranking): "6 ex" kept on one line; untested by hand

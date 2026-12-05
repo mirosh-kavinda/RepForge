@@ -40,7 +40,8 @@ import '../domain/cycle.dart';
     title: w.name,
     subtitle: [
       if (muscles.isNotEmpty) muscles,
-      l10n.scheduleExercises(w.exercises.length),
+      // F9: "6 ex" never splits, leaving "ex" alone on a line.
+      l10n.scheduleExercises(w.exercises.length).replaceAll(' ', '\u00A0'),
     ].join(' · '),
     missing: false,
   );
