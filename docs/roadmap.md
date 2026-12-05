@@ -67,18 +67,21 @@ Waiting on a phone or a real Firebase project, not on code:
 - UI-05: hand check on a tablet, and on a phone on its side.
 - NFR-09: turn on Crashlytics in both projects; forced error in a release build; Play Data safety form.
 
-## Next up (marked 2026-12-05, from the screen ranking)
+## Next up (marked 2026-12-05, from the usability review)
 
-Order from [research/2026-12-05-screen-ranking.md](research/2026-12-05-screen-ranking.md),
-delegated by the owner.
+Order from [research/2026-12-05-usability-whole-app.md](research/2026-12-05-usability-whole-app.md),
+which follows [the screen ranking](research/2026-12-05-screen-ranking.md); delegated by the owner.
+Done from the first ranking: LOG-07, PRG-03 fix, UI-09.
 
-| # | Slice | Finding |
+| # | Slice | Findings |
 |---|---|---|
-| 1 | LOG-07, a workout left open asks before it goes on (01, 02) | F1 |
-| 2 | PRG-03 fix, a set counts once per muscle group (06, 22) | F3 |
-| 3 | UI-09, waiting not missed: one carried-over line, Progress leads with lifts (01, 06) | F2, F6 |
-| 4 | UI-10, Home and logger polish (01, 02) | F4, F5, F8 |
-| 5 | Small fixes in BOD-01 and SET-01, Schedule wrap | F7, F9, F10 |
+| 1 | UI-10, Home and logger polish, with Home's next step in view at 200 % text (01, 02) | N4, F4, F5, F8 |
+| 2 | BOD-03, edit height, sex and birth year in Profile; BMI hint links there (06, 23) | N3, F7 |
+| 3 | WKT-03, no duplicate starter workouts; workouts in use are marked (13, 18) | N2 |
+| 4 | NTF-01 / PRG-02 fix: report weight wording; "planned" in a rolling cycle (01, 22) | N1, N6 |
+| 5 | LOG-05 fix: summary weights, duration, back arrow (16) | N5 |
+| 6 | UI-11, forms with units and a reason for Save; Body card; tappable cycle days (03, 05, 06, 19) | N7–N9 |
+| 7 | Small fixes in their own slices | F9, F10, N10–N13 |
 
 ## Open questions (decide before the slice that needs it)
 
