@@ -34,7 +34,7 @@ void main() {
       );
       await scrollToCard(tester, find.byKey(GoalCard.cardKey));
       expect(find.text('84.0 kg → 82.0 kg → 81.0 kg'), findsOneWidget);
-      expect(find.text('67 %'), findsOneWidget);
+      expect(find.text('67\u00a0%'), findsOneWidget);
       await tester.tap(find.byKey(GoalCard.cardKey));
       await tester.pumpAndSettle();
       expect(find.byType(GoalsScreen), findsOneWidget);
@@ -72,7 +72,7 @@ void main() {
         tester.getSemantics(find.byKey(GoalCard.cardKey)),
         matchesSemantics(
           label:
-              'Body weight: 84.0 kg → 82.0 kg → 80.0 kg, 50 %. '
+              'Body weight: 84.0 kg → 82.0 kg → 80.0 kg, 50\u00a0%. '
               'Projected: Dec 15, 2026',
           hint: 'Opens Goals',
           isButton: true,

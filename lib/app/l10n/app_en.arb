@@ -2748,9 +2748,9 @@
       }
     }
   },
-  "bodyPct": "{n} %",
+  "bodyPct": "{n}\u00a0%",
   "@bodyPct": {
-    "description": "A percentage.",
+    "description": "No-break space: the number never splits from % at large text. A percentage.",
     "placeholders": {
       "n": {
         "type": "String"
@@ -3322,7 +3322,7 @@
       }
     }
   },
-  "goalPercent": "{n} %",
+  "goalPercent": "{n}\u00a0%",
   "@goalPercent": {
     "description": "Progress toward the target.",
     "placeholders": {
@@ -4928,7 +4928,7 @@
   "@goalTargetTooHigh": {
     "description": "GOL-03."
   },
-  "goalPercentValue": "{n} %",
+  "goalPercentValue": "{n}\u00a0%",
   "@goalPercentValue": {"description": "GOL-03.", "placeholders": {"n": {"type": "String"}}},
   "goalWorkouts": "{n, plural, =1{1 workout} other{{n} workouts}}",
   "@goalWorkouts": {"description": "GOL-03.", "placeholders": {"n": {"type": "int"}}},

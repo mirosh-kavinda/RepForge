@@ -127,7 +127,7 @@ void main() {
       tester,
     ) async {
       await openProgress(tester);
-      expect(inCard(find.text('63 %')), findsOneWidget);
+      expect(inCard(find.text('63\u00a0%')), findsOneWidget);
       expect(inCard(find.text('10 of 16 training days')), findsOneWidget);
       expect(inCard(find.text('Streak: 4 days')), findsOneWidget);
       expect(inCard(find.text('Best: 7 days')), findsOneWidget);
@@ -144,7 +144,7 @@ void main() {
       await openProgress(tester);
       expect(
         labelled(
-          'Adherence, 3 months: 63 %, 10 of 16 training days. '
+          'Adherence, 3 months: 63\u00a0%, 10 of 16 training days. '
           'Streak: 4 days, Best: 7 days',
         ),
         findsOneWidget,
@@ -152,7 +152,7 @@ void main() {
       expect(
         labelled(
           'Each week, 3 months: 5 weeks, 0 with no training planned, '
-          'this week 100 %',
+          'this week 100\u00a0%',
         ),
         findsOneWidget,
       );
@@ -184,7 +184,7 @@ void main() {
       expect(
         labelled(
           'Each week, 3 months: 5 weeks, 1 with no training planned, '
-          'this week 100 %',
+          'this week 100\u00a0%',
         ),
         findsOneWidget,
       );
@@ -206,10 +206,10 @@ void main() {
           ...month(),
         ],
       );
-      expect(inCard(find.text('63 %')), findsOneWidget);
+      expect(inCard(find.text('63\u00a0%')), findsOneWidget);
       await tester.tap(find.text('All'));
       await tester.pumpAndSettle();
-      expect(inCard(find.text('59 %')), findsOneWidget);
+      expect(inCard(find.text('59\u00a0%')), findsOneWidget);
       expect(inCard(find.text('10 of 17 training days')), findsOneWidget);
     });
 
@@ -242,7 +242,7 @@ void main() {
       await openProgress(tester, records: month(plan: const {}));
       await scrollTo(tester, find.text('No missed days'));
       expect(find.text('No missed days'), findsOneWidget);
-      expect(inCard(find.text('100 %')), findsWidgets);
+      expect(inCard(find.text('100\u00a0%')), findsWidgets);
     });
 
     testWidgets('AC7 nothing planned: not enough data, no bars', (

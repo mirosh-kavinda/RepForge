@@ -269,11 +269,11 @@ void main() {
           BodySnapshot(id: 'y', date: d(20), weightKg: 81, scaleBodyFatPct: 19),
         ],
       );
-      await scrollTo(tester, find.text('Body fat: 19.0 %'));
-      expect(find.text('Body fat: 19.0 %'), findsOneWidget);
+      await scrollTo(tester, find.text('Body fat: 19.0\u00a0%'));
+      expect(find.text('Body fat: 19.0\u00a0%'), findsOneWidget);
       expect(
         find.bySemanticsLabel(
-          'Body fat, 3 months: 20.0 % to 19.0 %, −1.0 % in this range',
+          'Body fat, 3 months: 20.0\u00a0% to 19.0\u00a0%, −1.0\u00a0% in this range',
         ),
         findsOneWidget,
       );
