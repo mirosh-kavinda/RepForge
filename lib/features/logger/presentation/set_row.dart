@@ -47,6 +47,10 @@ String shortSetText(
   UnitSystem units,
 ) {
   if (v.seconds case final s?) return l10n.loggerSeconds1(s);
+  // UI-10 AC5: "0 kg × 5" reads as broken; reps say it.
+  if (v.kg == 0 && !row.bodyweight && v.reps != null) {
+    return l10n.loggerReps1(v.reps!);
+  }
   final w = weightText(l10n, v.kg, units, bodyweight: row.bodyweight);
   return v.reps == null ? w : l10n.loggerTimes(w, v.reps!);
 }
@@ -189,6 +193,7 @@ class SetRow extends StatefulWidget {
     this.ghost,
     this.target,
     this.isPr = false,
+    this.open = true,
     super.key,
   });
 
@@ -209,6 +214,8 @@ class SetRow extends StatefulWidget {
   final String? logLabel;
   final SetMark mark;
   final VoidCallback onMark;
+  // UI-10 AC3: false for a pending set after the next one: a one-line row.
+  final bool open;
 
   static ValueKey<String> typeKey(String rowId, int n) =>
       ValueKey('setRow.type.$rowId.$n');
@@ -221,6 +228,7 @@ class _SetRowState extends State<SetRow> {
   late SetValues _values = widget.prefill;
   var _touched = false;
   var _busy = false;
+  var _opened = false;
 
   @override
   void didUpdateWidget(SetRow old) {
@@ -304,6 +312,49 @@ class _SetRowState extends State<SetRow> {
                 if (widget.isPr)
                   RfChip.status(label: l10n.loggerPr, role: RfRole.action),
                 ?(ghost == null ? null : muted(ghost)),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (!widget.open && !_opened) {
+      final plan =
+          target ??
+          ghost ??
+          shortSetText(l10n, widget.row, widget.prefill, widget.units);
+      return Semantics(
+        container: true,
+        button: true,
+        label: [widget.row.name, widget.label, ...words, plan].join(', '),
+        onTap: () => setState(() => _opened = true),
+        onLongPress: widget.onMark,
+        excludeSemantics: true,
+        child: RfTappable(
+          radius: RfRadius.md,
+          onTap: () => setState(() => _opened = true),
+          onLongPressStart: (_) => widget.onMark(),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: RfSize.minTarget),
+            padding: const EdgeInsets.symmetric(
+              horizontal: RfSpace.s12,
+              vertical: RfSpace.s8,
+            ),
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: BorderRadius.circular(RfRadius.md),
+            ),
+            child: Row(
+              children: [
+                Text(widget.label, style: t.labelStrong),
+                if (words.isNotEmpty) ...[
+                  const SizedBox(width: RfSpace.s8),
+                  Flexible(child: wordsChip()),
+                ],
+                const SizedBox(width: RfSpace.s12),
+                Expanded(child: muted(plan)),
+                Icon(Icons.expand_more, color: c.textMuted),
               ],
             ),
           ),

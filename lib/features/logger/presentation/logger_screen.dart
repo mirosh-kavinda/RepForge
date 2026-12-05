@@ -311,6 +311,10 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
               key: LoggerScreen.finishKey,
               label: l10n.loggerFinish,
               size: RfButtonSize.md,
+              // UI-10 AC4: quiet until there is something to finish.
+              variant: s.sets.isEmpty
+                  ? RfButtonVariant.secondary
+                  : RfButtonVariant.primary,
               loading: _finishing,
               onPressed: () => _finish(s),
             ),
@@ -402,6 +406,12 @@ class _ExerciseCard extends ConsumerWidget {
     final last = ref.watch(lastSetsProvider(row.exerciseId)).value ?? const {};
     final logged = session.setsOf(row.id);
     final count = setCount(row, logged, last: last);
+    // UI-10 AC3: the first set not yet logged is the one open.
+    final loggedNos = {for (final x in logged) x.setNo};
+    var next = 1;
+    while (loggedNos.contains(next)) {
+      next++;
+    }
     // LOG-02: worked out on screen, so edits and deletes re-evaluate (AC7).
     final goals = targets(row, last, units);
     final prs = prSets([
@@ -547,6 +557,7 @@ class _ExerciseCard extends ConsumerWidget {
                   ghost: ghostOf(n),
                   target: goals[n],
                   isPr: done.isNotEmpty && prs.contains(done.first.id),
+                  open: n <= next,
                   prefill: prefill(
                     row,
                     n,

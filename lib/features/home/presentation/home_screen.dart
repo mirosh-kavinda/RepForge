@@ -27,22 +27,31 @@ class HomeScreen extends ConsumerWidget {
     ref.listen(cycleSettlerProvider, (_, _) {});
     // Marks goals achieved as data arrives (GOL-01 AC6).
     ref.listen(goalSettlerProvider, (_, _) {});
-    return const Scaffold(
+    // UI-10 AC2: the stats wait for today's plan, so nothing jumps under it.
+    final today = ref.watch(cycleTodayProvider);
+    final ready = today.hasValue || today.hasError;
+    // UI-10 AC1: at large text the stacked strip fills the screen; the next
+    // step comes first.
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.only(bottom: RfSpace.s20),
+          padding: const EdgeInsets.only(bottom: RfSpace.s20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              HomeHeader(),
-              PendingDeletionBanner(),
-              VerifyEmailBanner(),
-              RestoringLine(),
-              HomeRestoreCard(),
-              RfColumns(
-                start: [StreakChip(), CycleStrip(), TodayCard()],
-                end: [HomeStats(), GoalCard()],
-              ),
+              const HomeHeader(),
+              const PendingDeletionBanner(),
+              const VerifyEmailBanner(),
+              const RestoringLine(),
+              const HomeRestoreCard(),
+              if (ready)
+                RfColumns(
+                  start: large
+                      ? const [StreakChip(), TodayCard(), CycleStrip()]
+                      : const [StreakChip(), CycleStrip(), TodayCard()],
+                  end: const [HomeStats(), GoalCard()],
+                ),
             ],
           ),
         ),
