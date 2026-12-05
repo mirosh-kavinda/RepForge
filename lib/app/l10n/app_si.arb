@@ -926,5 +926,6 @@
   "librarySearch": "සොයන්න",
   "librarySearchHint": "නම, මාංශ පේශිය හෝ යන්ත්‍රය",
   "bodyCheckHeight": "අසාමාන්‍ය ප්‍රතිඵල? ඔබේ උස පරීක්ෂා කරන්න",
-  "adherenceMissedRun": "{from} – {to} · {workout} · මඟ හැරුණි, දින {days}"
+  "adherenceMissedRun": "{from} – {to} · {workout} · මඟ හැරුණි, දින {days}",
+  "cyclePickInCycle": "මෙම චක්‍රයේ ඇත"
 }

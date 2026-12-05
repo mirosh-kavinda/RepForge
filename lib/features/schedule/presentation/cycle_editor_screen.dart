@@ -24,7 +24,7 @@ enum _DayAction { change, toRest, toTraining, moveUp, moveDown, remove }
 
 // Screen 18 (AC1–AC5, AC8, AC11, AC12).
 class CycleEditorScreen extends ConsumerStatefulWidget {
-  const CycleEditorScreen({this.id, this.copyOf, super.key});
+  const CycleEditorScreen({this.id, this.copyOf, this.openDay, super.key});
 
   static const nameKey = ValueKey('cycle.name');
   static const saveKey = ValueKey('cycle.save');
@@ -35,6 +35,8 @@ class CycleEditorScreen extends ConsumerStatefulWidget {
 
   final String? id;
   final String? copyOf;
+  // UI-11 AC4: the stored index of a day tapped on Schedule; its picker opens.
+  final int? openDay;
 
   @override
   ConsumerState<CycleEditorScreen> createState() => _CycleEditorScreenState();
@@ -48,6 +50,7 @@ class _CycleEditorScreenState extends ConsumerState<CycleEditorScreen> {
   TextEditingController? _name;
   var _leaving = false;
   var _saving = false;
+  var _openedDay = false;
 
   @override
   void dispose() {
@@ -108,8 +111,13 @@ class _CycleEditorScreenState extends ConsumerState<CycleEditorScreen> {
     }
   }
 
+  Set<String> _inCycle() => {
+    for (final d in ref.read(_provider).value?.days ?? const <CycleDay>[])
+      ?d.workoutId,
+  };
+
   Future<void> _addTraining(List<WorkoutTemplate> workouts) async {
-    final id = await pickWorkout(context, workouts);
+    final id = await pickWorkout(context, workouts, inCycle: _inCycle());
     if (id != null) _editor.addTraining(id);
   }
 
@@ -125,7 +133,12 @@ class _CycleEditorScreenState extends ConsumerState<CycleEditorScreen> {
   ) async {
     switch (a) {
       case _DayAction.change || _DayAction.toTraining:
-        final id = await pickWorkout(context, workouts, current: day.workoutId);
+        final id = await pickWorkout(
+          context,
+          workouts,
+          current: day.workoutId,
+          inCycle: _inCycle(),
+        );
         if (id != null) _editor.setWorkout(stored, id);
       case _DayAction.toRest:
         _editor.setWorkout(stored, null);
@@ -182,6 +195,23 @@ class _CycleEditorScreenState extends ConsumerState<CycleEditorScreen> {
     final shown = d.weekdays ? rules.rotate(d.days, firstDay) : d.days;
     int stored(int i) => d.weekdays ? rules.storedIndex(i, firstDay) : i;
     final canWeekdays = rules.canUseWeekdays(d.days);
+    // Once per open: a stale index must not fire later as days are added.
+    final k = _openedDay ? null : widget.openDay;
+    _openedDay = true;
+    if (k != null && k >= 0 && k < d.days.length) {
+      final day = d.days[k];
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _onAction(
+          day.isRest ? _DayAction.toTraining : _DayAction.change,
+          k,
+          k,
+          firstDay,
+          day,
+          workouts,
+        );
+      });
+    }
     final needSeven = l10n.cycleWeekdaysNeedSeven;
 
     final header = Column(

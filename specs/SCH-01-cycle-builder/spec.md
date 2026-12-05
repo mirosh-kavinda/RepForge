@@ -19,6 +19,10 @@ RepForge plans training as an N-day cycle, not a week. Users need to lay out tha
 - **AC1** — Given the builder, when I add days with "+ Training day" (pick one of my workouts) or
   "+ Rest day", then each shows its number, workout name (or Rest) and the workout's muscles;
   the header shows "n days · t train, r rest". The same workout may appear on several days.
+  In the workout picker (here and on Home), a workout already on one of the cycle's days says
+  "In this cycle". In the editor the day's current workout is the picked radio; on Home the
+  day's own workout is not offered and a workout already swapped in is the picked one (amended 2026-12-05, review
+  round 3 R6: two "Legs" told apart only by their counts).
 - **AC2** — Given the builder, then Save is enabled only with a name (1–40 characters, trimmed),
   1–14 days and at least one training day; otherwise a line under the days says what is missing.
   "+ Training day" and "+ Rest day" are disabled at 14 days.

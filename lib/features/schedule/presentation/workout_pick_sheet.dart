@@ -13,6 +13,7 @@ Future<String?> pickWorkout(
   List<WorkoutTemplate> workouts, {
   String? current,
   String? emptyText,
+  Set<String> inCycle = const {},
 }) {
   final l10n = AppLocalizations.of(context);
   return showModalBottomSheet<String>(
@@ -60,6 +61,8 @@ Future<String?> pickWorkout(
                               l10n.workoutsMinutes(
                                 estimateMinutes(w.exercises),
                               ),
+                              // SCH-01 AC1: tells same-named workouts apart.
+                              if (inCycle.contains(w.id)) l10n.cyclePickInCycle,
                             ].join(' · '),
                           ),
                         ),

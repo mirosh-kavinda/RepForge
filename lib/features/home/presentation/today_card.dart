@@ -171,6 +171,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           ],
           current: a.today.record?.workoutId,
           emptyText: action == DayAction.swap ? l10n.swapNoOthers : null,
+          inCycle: {for (final d in cycle.days) ?d.workoutId},
         );
         if (id == null) return;
         await _write(

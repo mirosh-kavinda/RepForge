@@ -104,7 +104,8 @@ abstract final class Routes {
   static const onboardingPlan = '/onboarding/plan';
   static const cycles = '/schedule/cycles';
   static const cycleNew = '/schedule/cycles/new';
-  static String cycleEdit(String id) => '/schedule/cycles/$id';
+  static String cycleEdit(String id, {int? day}) =>
+      '/schedule/cycles/$id${day == null ? '' : '?day=$day'}';
   static String cycleCopy(String id) =>
       Uri(path: cycleNew, queryParameters: {'copyOf': id}).toString();
 }
@@ -274,8 +275,12 @@ GoRouter router(Ref ref) {
                       ),
                       _page(
                         path: ':id',
-                        builder: (context, state) =>
-                            CycleEditorScreen(id: state.pathParameters['id']),
+                        builder: (context, state) => CycleEditorScreen(
+                          id: state.pathParameters['id'],
+                          openDay: int.tryParse(
+                            state.uri.queryParameters['day'] ?? '',
+                          ),
+                        ),
                       ),
                     ],
                   ),
