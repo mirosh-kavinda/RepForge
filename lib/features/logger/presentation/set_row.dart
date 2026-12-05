@@ -24,7 +24,14 @@ String weightText(
   required bool bodyweight,
 }) {
   if (bodyweight && kg == 0) return l10n.loggerBodyweight;
-  final v = _num(displayWeight(kg, units));
+  // LOG-05 fix: a weight logged in lb reads "4.5 kg", not "4.54 kg"; plate
+  // steps such as 1.25 keep their two decimals. Judged on the stored kg: one
+  // typed in kg is exact, one converted from lb (70 lb = 31.7515) never is.
+  final quarter = ((kg * 4).round() - kg * 4).abs() < 1e-6;
+  final shown = units == UnitSystem.imperial || quarter
+      ? displayWeight(kg, units)
+      : (kg * 10).round() / 10;
+  final v = _num(shown);
   return units == UnitSystem.metric ? l10n.loggerKg(v) : l10n.loggerLb(v);
 }
 

@@ -181,7 +181,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
       shareText = l10n.summaryShareText(
         summary.session.name,
         date,
-        durationText(l10n, summary.duration),
+        workoutLengthText(l10n, summary.duration),
         summary.volumeKg == null
             ? l10n.summaryNone
             : volumeText(l10n, summary.volumeKg!, units),
@@ -213,7 +213,8 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
       },
       child: Scaffold(
         appBar: AppBar(
-          automaticallyImplyLeading: false,
+          // Same as Done: Home after a finish, else back where it opened.
+          leading: BackButton(onPressed: _leave),
           title: Text(l10n.summaryTitle),
           actions: [
             if (summary != null)
@@ -310,9 +311,13 @@ class _SummaryBody extends StatelessWidget {
                     children: [
                       _Stat(
                         label: l10n.summaryTime,
-                        value: durationText(l10n, s.duration),
+                        value: workoutLengthText(l10n, s.duration),
                         change: prev
-                            ? minutesChange(l10n, s.durationChange!)
+                            ? minutesChange(
+                                l10n,
+                                s.durationChange!,
+                                now: s.duration,
+                              )
                             : null,
                       ),
                       _Stat(

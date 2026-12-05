@@ -414,8 +414,6 @@
   "summarySets": "සෙට්",
   "summaryVolume": "පරිමාව",
   "summaryNoneLabel": "බර සහිත සෙට් නැත",
-  "summaryMinSec": "මිනි. {v}",
-  "summaryHourMin": "පැය {v}",
   "summaryMinutes": "මිනි. {n}",
   "summarySeconds": "තත්. {n}",
   "summaryReps": "වාර {n}",
@@ -916,5 +914,7 @@
   "profileAboutNone": "උස, ස්ත්‍රී/පුරුෂ භාවය සහ උපන් වසර එක් කරන්න",
   "profileFtIn": "අඩි {feet} අඟල් {inches}",
   "workoutsInCycle": "{cycle} හි",
-  "reportWeightFirst": "පළමු බර මැනීම, සසඳන්නට තවම කිසිවක් නැත"
+  "reportWeightFirst": "පළමු බර මැනීම, සසඳන්නට තවම කිසිවක් නැත",
+  "summaryHoursMinutes": "පැය {h} මිනි. {m}",
+  "summaryMinutesSeconds": "මිනි. {m} තත්. {s}"
 }

@@ -10,3 +10,8 @@ Plan: ./plan.md · One commit `LOG-05: …` after T8 (no per-task commits).
 - [x] T6 Note (save on leave / pause, only if changed, error snackbar) and Share (card to PNG, cancel, error) — test: `summary_screen_test.dart` "AC6 …", "AC7 …" (AC6, AC7, AC9)
 - [x] T7 Calendar "View summary"; NFR-06 at 200 %, semantics; NFR-01 timing with 2 years seeded; docs/architecture.md — test: `calendar_view_test.dart` "LOG-05 AC8 …", `summary_screen_test.dart` "NFR-06 …", `drift_session_repository_test.dart` "LOG-05 NFR-01 …" (AC8, NFR-01, NFR-06)
 - [x] T8 Run spec-reviewer against spec.md; fix gaps — fixed: Share after scrolling (non-lazy body), first note rides in the queued create (NFR-10), notes only for finished workouts, one note save at a time, no change across different measures, "not comparable" volume, m:ss timed totals, plural sets; added the missing edge tests
+- [x] Fix (2026-12-05, N5 of the usability review): duration in words, converted kg to one
+      decimal, back arrow (AC2 amended); reviewed, fixed: "1 h 05 min" padding, length
+      rounded once, change line from the shown minutes, weight judged on stored kg, old
+      test expectations reworded, unused strings removed; untested by hand: owner checks a summary from the
+      calendar and one logged in lb

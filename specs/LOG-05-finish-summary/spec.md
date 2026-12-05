@@ -21,8 +21,12 @@ records you set and how it compares with last time is the payoff that keeps peop
   today (WKT-02 AC9) and the summary opens; Done returns to Home showing today done. Back from
   the summary also goes to Home, never back into the logger.
 - **AC2** — Given the summary, then it shows the workout name and date, the duration (start to
-  end, h:mm or m:ss), the number of sets logged, and total volume (kg × reps of weighted sets,
+  end), the number of sets logged, and total volume (kg × reps of weighted sets,
   in the user's display unit).
+  *Amended 2026-12-05 (usability review N5; delegated by the owner):* the duration reads in
+  words, "33 min" or "1 h 05 min", not "0:33 min"; a timed total reads "45 s" or "2 min 30 s".
+  A weight in kg that isn't a quarter step (logged in lb) shows one decimal, "4.5 kg", not
+  "4.54 kg". The summary has a back arrow that does what Done does (AC1, AC8).
 - **AC3** — Given the summary, then each exercise done shows its sets (weight × reps, reps or
   time), and its volume; a bodyweight exercise shows total reps and a timed one total time
   instead of volume.
@@ -44,7 +48,7 @@ records you set and how it compares with last time is the payoff that keeps peop
 ## Edge cases
 
 - Only bodyweight or timed sets: total volume shows "—", sets and time still shown.
-- A workout over 24 h (left open): duration shows hours (e.g. 26:05 h), no cap.
+- A workout over 24 h (left open): duration shows hours (e.g. 26 h 05 min), no cap.
 - An exercise in the workout with no logged sets is left out of the summary.
 - The previous session's template was edited since: the comparison is by workout, not by
   identical exercises; exercises not done last time show no change.

@@ -8,13 +8,32 @@ const _minus = '−';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
-// AC2, edge: "42:10 min" under an hour, else "1:02 h" (no cap: "26:05 h").
+// AC2 amendment: a timed total, "45 s", "2 min 30 s", "1 h 05 min".
 String durationText(AppLocalizations l10n, Duration d) {
   final s = d.isNegative ? Duration.zero : d;
-  if (s.inHours < 1) {
-    return l10n.summaryMinSec('${s.inMinutes}:${_two(s.inSeconds % 60)}');
+  if (s.inHours >= 1) {
+    return l10n.summaryHoursMinutes(s.inHours, _two(s.inMinutes % 60));
   }
-  return l10n.summaryHourMin('${s.inHours}:${_two(s.inMinutes % 60)}');
+  if (s.inMinutes < 1) return l10n.loggerSeconds1(s.inSeconds);
+  final sec = s.inSeconds % 60;
+  return sec == 0
+      ? l10n.summaryMinutes('${s.inMinutes}')
+      : l10n.summaryMinutesSeconds(s.inMinutes, sec);
+}
+
+// The whole minutes a workout's length is shown as; a short one is 1, not 0.
+int _shownMinutes(Duration d) {
+  if (d <= Duration.zero) return 0;
+  final m = (d.inSeconds / 60).round();
+  return m == 0 ? 1 : m;
+}
+
+// AC2 amendment: a workout's length, "33 min", "1 h 05 min"; rounded once,
+// so 59:40 is "1 h 00 min"; no cap (edge: "26 h 05 min").
+String workoutLengthText(AppLocalizations l10n, Duration d) {
+  final m = _shownMinutes(d);
+  if (m < 60) return l10n.summaryMinutes('$m');
+  return l10n.summaryHoursMinutes(m ~/ 60, _two(m % 60));
 }
 
 String _whole(num v) => NumberFormat.decimalPattern().format(v.round());
@@ -55,8 +74,19 @@ ChangeText weightChange(
   units == UnitSystem.metric ? l10n.loggerKg : l10n.loggerLb,
 );
 
-ChangeText minutesChange(AppLocalizations l10n, Duration delta) =>
-    _change(l10n, delta.inSeconds / 60, l10n.summaryMinutes);
+// With [now], the change between the two lengths as shown, so "33 min" and
+// "31 min" last time never read "+3 min".
+ChangeText minutesChange(
+  AppLocalizations l10n,
+  Duration delta, {
+  Duration? now,
+}) => _change(
+  l10n,
+  now == null
+      ? delta.inSeconds / 60
+      : _shownMinutes(now) - _shownMinutes(now - delta),
+  l10n.summaryMinutes,
+);
 
 ChangeText setsChange(AppLocalizations l10n, int delta) =>
     _change(l10n, delta, (_) => l10n.summarySetsN(delta.abs()));
