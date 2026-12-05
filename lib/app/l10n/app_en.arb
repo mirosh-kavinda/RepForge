@@ -4996,5 +4996,13 @@
   "homeLeftOpenClose": "Finish or discard",
   "@homeLeftOpenClose": {
     "description": "LOG-07 AC8: opens the left-open workout, where its sheet offers the choices."
+  },
+  "librarySearch": "Search",
+  "@librarySearch": {
+    "description": "EXL-01 AC2: Library search field label, short so it fits at 200 % text."
+  },
+  "librarySearchHint": "Name, muscle or machine",
+  "@librarySearchHint": {
+    "description": "EXL-01 AC2: Library search field hint."
   }
 }

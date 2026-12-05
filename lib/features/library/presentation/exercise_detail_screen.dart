@@ -186,6 +186,9 @@ class ExerciseDetailScreen extends ConsumerWidget {
               fact(l10n.exerciseLevel, levelLabel(l10n, e.level)),
               fact(l10n.exerciseType, categoryLabel(l10n, e.category)),
             ],
+            // AC7: the lifter's own numbers before notes and steps.
+            heading(l10n.exerciseHistory),
+            _History(exercise: e),
             if (e.notes case final notes?) ...[
               heading(l10n.customNotesHeading),
               Text(notes, style: t.body.copyWith(color: c.textPrimary)),
@@ -221,8 +224,6 @@ class ExerciseDetailScreen extends ConsumerWidget {
                   ),
                 ),
             ],
-            heading(l10n.exerciseHistory),
-            _History(exercise: e),
           ],
         ),
       ),
