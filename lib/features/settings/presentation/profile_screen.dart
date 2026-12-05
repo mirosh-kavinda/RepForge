@@ -144,6 +144,13 @@ class ProfileScreen extends ConsumerWidget {
           onTap: onTap,
         );
 
+    Widget caption(String text) => ExcludeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: RfSpace.s4),
+        child: Text(text, style: t.label.copyWith(color: c.textSecondary)),
+      ),
+    );
+
     // A Material, so the rows' ink shows on the card (UI-02 AC9).
     Widget group(String title, List<Widget> rows) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -179,6 +186,9 @@ class ProfileScreen extends ConsumerWidget {
                   child: Text(l10n.settingsTitle, style: t.heading),
                 ),
                 const SizedBox(height: RfSpace.s12),
+                // F10: say what each switch sets; the control reads its own
+                // label, so this one is visual only.
+                caption(l10n.settingsUnits),
                 RfSegmented<UnitSystem>(
                   label: l10n.settingsUnits,
                   allowNone: false,
@@ -194,6 +204,7 @@ class ProfileScreen extends ConsumerWidget {
                   },
                 ),
                 const SizedBox(height: RfSpace.s16),
+                caption(l10n.settingsTheme),
                 RfSegmented<ThemeMode>(
                   label: l10n.settingsTheme,
                   allowNone: false,
