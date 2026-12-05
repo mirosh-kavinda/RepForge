@@ -184,7 +184,7 @@ void main() {
       await addTraining(tester, 'Push');
       expect(find.text('3 days · 2 train, 1 rest'), findsOneWidget);
       expect(dayTitles(tester), ['Rest', 'Push', 'Push']);
-      expect(find.text('Quads · Glutes · 1 ex'), findsNWidgets(2));
+      expect(find.text('Quads · Glutes · 1 ex'), findsNWidgets(2));
       expect(saveEnabled(tester), isTrue);
       handle.dispose();
     });
