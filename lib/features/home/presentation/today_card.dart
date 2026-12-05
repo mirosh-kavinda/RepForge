@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,8 @@ import '../../library/domain/exercise.dart';
 import '../../library/presentation/pose_art.dart';
 import '../../logger/data/providers.dart';
 import '../../logger/domain/logger_rules.dart';
+import '../../logger/domain/workout_session.dart';
+import '../../logger/presentation/left_open_sheet.dart';
 import '../../schedule/data/providers.dart';
 import '../../schedule/domain/cycle.dart';
 import '../../schedule/domain/cycle_rules.dart' show weekdayRow;
@@ -49,6 +53,33 @@ class TodayCard extends ConsumerStatefulWidget {
 class _TodayCardState extends ConsumerState<TodayCard> {
   // A second tap during the write would mark or undo twice.
   bool _busy = false;
+
+  // LOG-07 AC6: "Open since" appears when the 3 h pass, or on return to the app.
+  Timer? _leftOpenTimer;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _leftOpenTimer?.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _watchLeftOpen(WorkoutSession? s, DateTime now) {
+    _leftOpenTimer?.cancel();
+    if (s == null) return;
+    final due = (s.lastSetAt ?? s.startedAt).add(leftOpenAfter);
+    if (!due.isAfter(now)) return;
+    _leftOpenTimer = Timer(due.difference(now), () {
+      if (mounted) setState(() {});
+    });
+  }
 
   Future<void> _write(Future<void> Function() action) async {
     if (_busy) return;
@@ -300,7 +331,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
     }
 
     // AC8: a workout in progress can always be resumed from Home.
-    final resume = inProgress == null
+    final resumeButton = inProgress == null
         ? null
         : button(
             TodayCard.startKey,
@@ -308,6 +339,21 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             () => _startWorkout(a, null),
             variant: RfButtonVariant.primary,
           );
+    // LOG-07 AC6.
+    final now = ref.read(clockProvider)();
+    _watchLeftOpen(inProgress, now);
+    final resume = resumeButton != null && leftOpen(inProgress!, now)
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              resumeButton,
+              line(
+                l10n.homeOpenSince(openSince(context, inProgress.startedAt)),
+                c.textSecondary,
+              ),
+            ],
+          )
+        : resumeButton;
 
     final List<Widget> children;
     if (shown == null ||

@@ -1742,6 +1742,50 @@
   "@loggerNeedSet": {
     "description": "Finish with no sets."
   },
+  "loggerLeftOpenTitle": "This workout is still open",
+  "@loggerLeftOpenTitle": {
+    "description": "LOG-07 sheet title: a workout left open for hours."
+  },
+  "loggerLeftOpenStarted": "Started {when}",
+  "@loggerLeftOpenStarted": {
+    "description": "LOG-07 sheet: when the open workout started.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenLastSet": "Last set at {time}",
+  "@loggerLeftOpenLastSet": {
+    "description": "LOG-07 sheet: time of its latest set.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenFinishAt": "Finish at {time}",
+  "@loggerLeftOpenFinishAt": {
+    "description": "LOG-07 sheet: finish, ending at the last set's time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loggerLeftOpenDiscard": "Discard it",
+  "@loggerLeftOpenDiscard": {
+    "description": "LOG-07 sheet: remove an open workout with no sets."
+  },
+  "homeOpenSince": "Open since {when}",
+  "@homeOpenSince": {
+    "description": "LOG-07: Home line under Resume for a workout left open.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "loggerWeight": "Weight",
   "@loggerWeight": {
     "description": "Stepper label."

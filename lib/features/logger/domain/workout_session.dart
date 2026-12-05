@@ -79,6 +79,8 @@ abstract class WorkoutSession with _$WorkoutSession {
     String? dayId,
     int? dayIndex,
     DateTime? endedAt,
+    // LOG-07: when the latest set was logged, for a workout left open.
+    DateTime? lastSetAt,
     // LOG-03: the rest in progress, if any (rules in rest_timer.dart).
     Rest? rest,
     // LOG-05: added on the summary after Finish.

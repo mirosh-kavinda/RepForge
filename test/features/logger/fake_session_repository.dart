@@ -311,7 +311,7 @@ class FakeSessionRepository implements SessionRepository {
   }
 
   @override
-  Future<void> finish(String sessionId) async {
+  Future<void> finish(String sessionId, {DateTime? endedAt}) async {
     _fail();
     final s = _active!;
     if (s.sets.isEmpty) throw NoSetsLogged();
@@ -324,7 +324,7 @@ class FakeSessionRepository implements SessionRepository {
         fromWorkout: true,
       );
     }
-    finishedList.add(s.copyWith(endedAt: endAt));
+    finishedList.add(s.copyWith(endedAt: endedAt ?? endAt));
     _set(null);
   }
 }

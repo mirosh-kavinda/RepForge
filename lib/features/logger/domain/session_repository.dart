@@ -111,5 +111,6 @@ abstract interface class SessionRepository {
   // AC9: ends it, stores each set's PR flag (LOG-02), queues it once and marks
   // its day done, together. Throws
   // [NoSetsLogged] and writes nothing when no set was logged.
-  Future<void> finish(String sessionId);
+  // LOG-07 AC3: [endedAt] ends a left-open workout at its last set.
+  Future<void> finish(String sessionId, {DateTime? endedAt});
 }
