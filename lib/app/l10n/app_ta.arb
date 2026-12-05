@@ -925,5 +925,6 @@
   "homeLeftOpenClose": "முடிக்கவும் அல்லது நீக்கவும்",
   "librarySearch": "தேடு",
   "librarySearchHint": "பெயர், தசை அல்லது இயந்திரம்",
-  "bodyCheckHeight": "வழக்கத்துக்கு மாறான முடிவுகளா? உங்கள் உயரத்தைச் சரிபாருங்கள்"
+  "bodyCheckHeight": "வழக்கத்துக்கு மாறான முடிவுகளா? உங்கள் உயரத்தைச் சரிபாருங்கள்",
+  "adherenceMissedRun": "{from} – {to} · {workout} · தவறியது, {days} நாட்கள்"
 }

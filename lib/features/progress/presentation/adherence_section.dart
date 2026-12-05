@@ -134,11 +134,20 @@ class _AdherenceSectionState extends ConsumerState<AdherenceSection> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: RfSpace.s4),
               child: Text(
-                l10n.adherenceMissedRow(
-                  DateFormat.MMMEd(locale).format(m.date),
-                  names[m.workoutId] ?? l10n.adherenceWorkout,
-                  m.skipped ? l10n.adherenceSkipped : l10n.adherenceMissed,
-                ),
+                m.days > 1
+                    ? l10n.adherenceMissedRun(
+                        DateFormat.MMMEd(locale).format(m.since),
+                        DateFormat.MMMEd(locale).format(m.date),
+                        names[m.workoutId] ?? l10n.adherenceWorkout,
+                        m.days,
+                      )
+                    : l10n.adherenceMissedRow(
+                        DateFormat.MMMEd(locale).format(m.date),
+                        names[m.workoutId] ?? l10n.adherenceWorkout,
+                        m.skipped
+                            ? l10n.adherenceSkipped
+                            : l10n.adherenceMissed,
+                      ),
                 style: t.body.copyWith(color: c.textPrimary),
               ),
             ),

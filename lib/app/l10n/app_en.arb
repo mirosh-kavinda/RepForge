@@ -5008,5 +5008,15 @@
   "bodyCheckHeight": "Unusual results? Check your height",
   "@bodyCheckHeight": {
     "description": "BOD-03 AC6: button under body results no body is likely to have; opens About you."
+  },
+  "adherenceMissedRun": "{from} – {to} · {workout} · Missed, {days} days",
+  "@adherenceMissedRun": {
+    "description": "PRG-02 AC6: one workout missed several days in a row.",
+    "placeholders": {
+      "from": {"type": "String"},
+      "to": {"type": "String"},
+      "workout": {"type": "String"},
+      "days": {"type": "int"}
+    }
   }
 }

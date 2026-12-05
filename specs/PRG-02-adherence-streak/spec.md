@@ -31,7 +31,10 @@ honest adherence figure, reward consistency without punishing planned recovery.
   planned", not 0 %.
 - **AC6** — Given missed or skipped training days in the range, then the card lists them newest
   first with date, the planned workout's name and "Missed" or "Skipped" in words; it shows
-  the latest 5 with "Show all" for the rest. With none it reads "No missed days".
+  the latest 5 with "Show all" for the rest. With none it reads "No missed days". Missed days
+  in a row of the same workout are one row with the dates and the count ("Sat, 28 Nov – Mon,
+  30 Nov · Pull · Missed, 3 days"); the counts above are unchanged (amended 2026-12-05, review
+  round 3 R5: in a rolling cycle one workout that waited read as three misses).
 - **AC7** — Given no planned training days in the range, then adherence reads "Not enough data"
   instead of a percentage, and no bars are drawn.
 - **AC8** — Given a bar, when I touch it, then its week and value show; the card has a text
