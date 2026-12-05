@@ -39,8 +39,9 @@ drawn with a `CustomPainter`, legend) is used by the Progress card and the Weekl
   `displaySets(x)` = `(x + 0.5).floor()` style round half up, used for bars, summary and tip;
   the heat step uses the unrounded value.
 - **Windows (AC3).** Progress: [today − 6, today + 1). Report: [Monday, Monday + 7).
-- **Order (AC4).** Rounded sets descending, ties by AC2 order. Bar length relative to the
-  largest group (a full bar when the max is 0 is not drawn). "under 10" text when rounded < 10.
+- **Order (AC4).** Rounded sets descending, ties by AC2 order. Bar length on one scale,
+  the larger of 10 and the top group; past 10 a mark taller than the bar shows 10 (amended
+  2026-12-05). "under 10" text when rounded < 10.
 - **Heat steps (AC5).** 0 → none, < 5 → light, < 10 → medium, ≥ 10 → full, per muscle.
   Colours from existing tokens: none `border`, light `actionTint`, medium = lerp(actionTint,
   actionFill, ½), full `actionFill`; every shape outlined in `textMuted` so shapes meet 3:1 in

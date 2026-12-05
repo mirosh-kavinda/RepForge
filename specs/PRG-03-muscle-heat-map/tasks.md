@@ -12,3 +12,5 @@ Plan: ./plan.md · One commit `PRG-03: …` after T7 (no per-task commits).
 - [x] Fix (2026-12-05, F3 of the screen ranking): a set counts once per group (AC2 amended);
       untested by hand: owner checks Legs after squats reads one per set
 - [x] Fix (2026-12-05, N10 of the usability review): the focus tip says it picks among trained groups (AC6 wording amended); si/ta drafts carry the same prefix; untested by hand
+- [x] Fix (2026-12-05, review round 3 R2): bars on one scale of at least 10 sets, with a 10-set mark once a group passes 10 (AC4 amended); spec-reviewer: mark had no height
+      and hid in the orange fill, now taller than the bar; plan updated; untested by hand

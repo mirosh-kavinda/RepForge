@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -86,7 +88,9 @@ class MuscleSection extends StatelessWidget {
           ProgressNote(emptyText),
           const SizedBox(height: RfSpace.s12),
         ] else
-          for (final g in ranked) _Bar(count: g, max: ranked.first.sets),
+          // AC4: one scale reaching at least the target, so a full bar means 10+.
+          for (final g in ranked)
+            _Bar(count: g, max: math.max(ranked.first.sets, setTarget)),
         const SizedBox(height: RfSpace.s12),
         Semantics(
           key: summaryKey,
@@ -152,7 +156,7 @@ class _Bar extends StatelessWidget {
       color: c.textPrimary,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    final bar = ClipRRect(
+    final track = ClipRRect(
       borderRadius: BorderRadius.circular(RfRadius.xs),
       child: SizedBox(
         height: RfSpace.s8,
@@ -162,13 +166,39 @@ class _Bar extends StatelessWidget {
             ColoredBox(color: c.bg),
             FractionallySizedBox(
               alignment: Alignment.centerLeft,
-              widthFactor: max == 0 ? 0 : count.sets / max,
+              widthFactor: count.sets / max,
               child: ColoredBox(color: under ? c.textMuted : c.actionInk),
             ),
           ],
         ),
       ),
     );
+    // AC4: past 10 the scale grows, so a mark shows where 10 is. It is taller
+    // than the bar, so its ends read on the card even across an orange fill.
+    // Otherwise the bar's end is 10.
+    final bar = max <= setTarget
+        ? track
+        : SizedBox(
+            height: RfSpace.s16,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Center(child: track),
+                FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: setTarget / max,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: SizedBox(
+                      width: RfStroke.thick,
+                      height: double.infinity,
+                      child: ColoredBox(color: c.textSecondary),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
     final label = Text.rich(
       TextSpan(
         children: [

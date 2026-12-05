@@ -30,7 +30,10 @@ on a body figure and in numbers, makes gaps easy to spot, and a short tip says w
   Monday–Sunday week.
 - **AC4** — Given the section, then it lists all six groups, most sets first (ties in the
   order of AC2), each with its name, a bar and the number; a group under 10 sets also says
-  "under 10" in words, not only by colour.
+  "under 10" in words, not only by colour. Bars share one scale, the larger of 10 sets and the
+  top group; when a group passes 10, a mark crosses each bar at 10, otherwise a bar's end is 10
+  (amended 2026-12-05, review round 3 R2: scaled to
+  the top group, 8 sets filled the bar beside "under 10").
 - **AC5** — Given the section, then a front and a back body figure shade each muscle by its
   own sets in four steps: none (0), light (under 5), medium (5 to under 10), full (10+). A
   legend names the steps. Screen readers get one summary instead of the figures ("Most
