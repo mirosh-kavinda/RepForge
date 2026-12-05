@@ -17,12 +17,10 @@ const row = (
 
 Map<MuscleGroup, double> groups(Map<String, int> setsPerExercise) {
   final muscles = {'bench': bench, 'squat': squat, 'row': row};
-  return groupSets(
-    muscleSets([
-      for (final MapEntry(:key, :value) in setsPerExercise.entries)
-        for (var i = 0; i < value; i++) key,
-    ], muscles),
-  );
+  return groupSets([
+    for (final MapEntry(:key, :value) in setsPerExercise.entries)
+      for (var i = 0; i < value; i++) key,
+  ], muscles);
 }
 
 void main() {
@@ -58,18 +56,18 @@ void main() {
   });
 
   group('PRG-03 AC2 groups', () {
-    test('muscles roll up; neck belongs to none', () {
-      final g = groupSets({
-        Muscle.lats: 2,
-        Muscle.traps: 1,
-        Muscle.biceps: 1.5,
-        Muscle.calves: 1,
-        Muscle.neck: 4,
-      });
-      expect(g[MuscleGroup.back], 3);
-      expect(g[MuscleGroup.arms], 1.5);
-      expect(g[MuscleGroup.legs], 1);
-      expect(g.values.fold(0.0, (a, b) => a + b), 5.5);
+    test('a set counts once per group; neck belongs to none', () {
+      // Row: middle back primary, lats secondary (same group), biceps ½.
+      final g = groupSets(
+        ['row', 'row', 'neck'],
+        {
+          'row': row,
+          'neck': (primary: const [Muscle.neck], secondary: const <Muscle>[]),
+        },
+      );
+      expect(g[MuscleGroup.back], 2);
+      expect(g[MuscleGroup.arms], 1);
+      expect(g.values.fold(0.0, (a, b) => a + b), 3);
       expect(groupOf(Muscle.neck), isNull);
     });
 
@@ -89,13 +87,13 @@ void main() {
 
   group('PRG-03 AC4 order', () {
     test('ranks by rounded sets, ties keep AC2 order', () {
-      // chest 4; legs 4 + ½·4·2 = 8; arms ½·4 = 2; shoulders 2.
+      // chest 4; legs 4 (once per set); arms ½·4 = 2; shoulders 2.
       final r = rankedGroups(groups({'bench': 4, 'squat': 4}));
       expect(
         [for (final g in r) (g.group, g.sets)],
         [
-          (MuscleGroup.legs, 8),
           (MuscleGroup.chest, 4),
+          (MuscleGroup.legs, 4),
           (MuscleGroup.shoulders, 2),
           (MuscleGroup.arms, 2),
           (MuscleGroup.back, 0),

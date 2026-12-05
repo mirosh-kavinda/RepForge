@@ -9,3 +9,5 @@ Plan: ./plan.md · One commit `PRG-03: …` after T7 (no per-task commits).
 - [x] T5 Weekly report section + focus tip, follows week swipes — test: `week_report_screen_test.dart` "PRG-03 …" (AC3, AC6, AC7)
 - [x] T6 NFR-06 pass (200 %, contrast both themes); docs/architecture.md — test: NFR-06 cases in T3–T5 files
 - [x] T7 Run spec-reviewer against spec.md; fix gaps; set PRG-03 Done — reviewed, no correctness bugs; gaps fixed (bounded set query, in-progress / midnight / 200 % stacking tests, number column, legend wording and wrap, figure height token); AC7 and NFR-06 wording amended to match the build
+- [x] Fix (2026-12-05, F3 of the screen ranking): a set counts once per group (AC2 amended);
+      untested by hand: owner checks Legs after squats reads one per set

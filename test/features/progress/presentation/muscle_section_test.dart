@@ -19,10 +19,22 @@ const week = <Muscle, double>{
   Muscle.triceps: 7.5,
 };
 
+// Groups as the plain sum of their muscles, enough for these widget checks.
+MuscleCounts counts(Map<Muscle, double> sets) => (
+  muscles: sets,
+  groups: {
+    for (final g in MuscleGroup.values)
+      g: [
+        for (final MapEntry(:key, :value) in sets.entries)
+          if (groupOf(key) == g) value,
+      ].fold(0.0, (a, b) => a + b),
+  },
+);
+
 Widget section(Map<Muscle, double> sets, {bool tip = false}) => MuscleSection(
   title: 'Sets per muscle',
   emptyText: 'No sets this week',
-  sets: sets,
+  sets: counts(sets),
   showTip: tip,
 );
 

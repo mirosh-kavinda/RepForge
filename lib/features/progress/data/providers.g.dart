@@ -486,13 +486,11 @@ final muscleSetsInProvider = MuscleSetsInFamily._();
 final class MuscleSetsInProvider
     extends
         $FunctionalProvider<
-          AsyncValue<Map<Muscle, double>>,
-          Map<Muscle, double>,
-          FutureOr<Map<Muscle, double>>
+          AsyncValue<MuscleCounts>,
+          MuscleCounts,
+          FutureOr<MuscleCounts>
         >
-    with
-        $FutureModifier<Map<Muscle, double>>,
-        $FutureProvider<Map<Muscle, double>> {
+    with $FutureModifier<MuscleCounts>, $FutureProvider<MuscleCounts> {
   MuscleSetsInProvider._({
     required MuscleSetsInFamily super.from,
     required (DateTime, DateTime) super.argument,
@@ -516,12 +514,12 @@ final class MuscleSetsInProvider
 
   @$internal
   @override
-  $FutureProviderElement<Map<Muscle, double>> $createElement(
+  $FutureProviderElement<MuscleCounts> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<Map<Muscle, double>> create(Ref ref) {
+  FutureOr<MuscleCounts> create(Ref ref) {
     final argument = this.argument as (DateTime, DateTime);
     return muscleSetsIn(ref, argument.$1, argument.$2);
   }
@@ -537,12 +535,12 @@ final class MuscleSetsInProvider
   }
 }
 
-String _$muscleSetsInHash() => r'7be623c54b99ad91bba4bf7724da761b0a45be24';
+String _$muscleSetsInHash() => r'c8e8a917eaf39479af62b0443f7a29abbf6e57a6';
 
 final class MuscleSetsInFamily extends $Family
     with
         $FunctionalFamilyOverride<
-          FutureOr<Map<Muscle, double>>,
+          FutureOr<MuscleCounts>,
           (DateTime, DateTime)
         > {
   MuscleSetsInFamily._()

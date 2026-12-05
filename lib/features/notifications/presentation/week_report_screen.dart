@@ -13,6 +13,7 @@ import '../../body/presentation/body_results.dart';
 import '../../logger/presentation/summary_format.dart';
 import '../../onboarding/data/providers.dart';
 import '../../progress/data/providers.dart';
+import '../../progress/domain/muscle_rules.dart';
 import '../../progress/domain/progress_rules.dart';
 import '../../progress/presentation/muscle_section.dart';
 import '../data/providers.dart';
@@ -263,7 +264,7 @@ class _WeekMuscles extends ConsumerWidget {
     return MuscleSection(
       title: l10n.musclesTitleWeek,
       emptyText: l10n.musclesEmptyWeek,
-      sets: async.value ?? const {},
+      sets: async.value ?? noMuscleCounts,
       showTip: true,
     );
   }
